@@ -1,0 +1,2506 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isha-athussunna Dawa Dars | Online Quiz Portal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Poppins (English) & Manjari (Malayalam) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'Manjari', 'sans-serif'],
+            ml: ['Manjari', 'Poppins', 'sans-serif'],
+            en: ['Poppins', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Poppins', 'Manjari', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ml-text {
+      font-family: 'Manjari', 'Poppins', sans-serif;
+      line-height: 1.65;
+    }
+    @keyframes pulseRed {
+      0%, 100% { background-color: #fee2e2; border-color: #ef4444; color: #b91c1c; transform: scale(1); }
+      50% { background-color: #ef4444; border-color: #991b1b; color: #ffffff; transform: scale(1.03); }
+    }
+    .timer-urgent {
+      animation: pulseRed 1s infinite;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-emerald-950 text-white shadow-lg border-b border-emerald-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand Logo & Title -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-emerald-950 font-extrabold text-xl shadow-md shrink-0">
+          <i class="fa-solid fa-book-quran"></i>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-lg font-bold tracking-tight leading-tight text-white ml-text">
+            ഇശാഅത്തുസ്സുന്ന ദഅ്‌വ ദർസ് ഓൺലൈൻ ക്വിസ് പോർട്ടൽ
+          </h1>
+          <p class="text-[11px] sm:text-xs text-emerald-300 font-medium tracking-wide">
+            Isha-athussunna Dawa Dars &bull; Newspaper &amp; GK Assessment
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Live Clock, Sync Status & Navigation -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <!-- Live 12h Clock -->
+        <div class="hidden md:flex items-center gap-2 bg-emerald-900/80 border border-emerald-700/70 px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-100">
+          <i class="fa-regular fa-clock text-amber-400"></i>
+          <span id="liveHeaderClock">--:--:-- --</span>
+        </div>
+
+        <!-- Cloud Sync Pill -->
+        <button onclick="syncWithGoogleSheet(true)" title="Sync Now with Google Sheet" class="flex items-center gap-1.5 bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 px-2.5 py-1.5 rounded-xl text-xs font-medium text-emerald-200 transition">
+          <span id="syncIndicatorDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="syncIndicatorText" class="hidden sm:inline">Syncing...</span>
+          <i class="fa-solid fa-rotate text-[11px]"></i>
+        </button>
+
+        <!-- Nav Buttons -->
+        <button id="navHomeBtn" onclick="navigateTo('home')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-700 text-white hover:bg-emerald-600 transition">
+          <i class="fa-solid fa-house mr-1"></i> Home
+        </button>
+        <button id="navToppersBtn" onclick="navigateTo('leaderboard')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-900/90 text-emerald-100 hover:bg-emerald-800 border border-emerald-700 transition">
+          <i class="fa-solid fa-trophy text-amber-400 mr-1"></i> Toppers
+        </button>
+        <button id="navAdminBtn" onclick="navigateTo('adminLogin')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-emerald-950 hover:bg-amber-400 shadow transition">
+          <i class="fa-solid fa-shield-halved mr-1"></i> Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Custom Modal Dialog (Replaces alert / confirm) -->
+  <div id="customModalBackdrop" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 transform transition-all">
+      <div class="flex items-start gap-3 mb-4">
+        <div id="modalIconWrap" class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">
+          <i id="modalIcon" class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div>
+          <h3 id="modalTitle" class="text-lg font-bold text-slate-900 ml-text">അറിയിപ്പ്</h3>
+          <p id="modalMessage" class="text-sm text-slate-600 mt-1 ml-text leading-relaxed"></p>
+        </div>
+      </div>
+      <div id="modalActions" class="flex justify-end gap-2 mt-6"></div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
+
+    <!-- ==================== VIEW 1: STUDENT HOME & LOGIN ==================== -->
+    <section id="viewHome" class="space-y-6">
+      <!-- Top Status Banner -->
+      <div class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 rounded-3xl p-5 sm:p-8 text-white shadow-xl relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-emerald-200">
+              <span id="examLiveStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span id="examLiveStatusBadge">ACTIVE &bull; Live Cloud Assessment</span>
+            </div>
+            <h2 id="heroQuizTitle" class="text-xl sm:text-3xl font-extrabold tracking-tight ml-text">
+              Daily Newspaper &amp; General Knowledge Quiz
+            </h2>
+            <p class="text-xs sm:text-sm text-emerald-100/90 ml-text max-w-2xl">
+              ഓരോ വിദ്യാർത്ഥിക്കും സ്വന്തം ID (ST001 – ST028) ഉപയോഗിച്ച് ഒരു തവണ മാത്രമേ പരീക്ഷ എഴുതാൻ സാധിക്കുകയുള്ളൂ. സമയം: <strong id="heroDurationLabel">5 മിനിറ്റ്</strong> | ആകെ ചോദ്യങ്ങൾ: <strong id="heroQuestionCountLabel">10</strong> | ആകെ മാർക്ക്: <strong id="heroTotalMarksLabel">25</strong>.
+            </p>
+          </div>
+          <div class="flex flex-wrap sm:flex-nowrap gap-3 shrink-0">
+            <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-4 py-3 text-center min-w-[100px]">
+              <div class="text-[11px] uppercase tracking-wider text-emerald-200">Session ID</div>
+              <div id="heroSessionId" class="text-sm sm:text-base font-bold text-amber-300 mt-0.5">SES-1</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-4 py-3 text-center min-w-[110px]">
+              <div class="text-[11px] uppercase tracking-wider text-emerald-200">Submitted</div>
+              <div id="heroSubmittedCount" class="text-sm sm:text-base font-bold text-white mt-0.5">0 / 28</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-Column Layout: Left = Student Login Card, Right = Weekly Toppers Preview & Rules -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Student Login & Verification Card -->
+        <div class="lg:col-span-7 bg-white rounded-3xl shadow-md border border-slate-200/80 p-5 sm:p-7">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 ml-text">
+                <i class="fa-solid fa-user-graduate text-emerald-600 mr-2"></i>വിദ്യാർത്ഥി ലോഗിൻ (Student Login)
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5 ml-text">
+                നിങ്ങളുടെ സ്റ്റുഡന്റ് ഐഡി (ST001 – ST028) നൽകുക അല്ലെങ്കിൽ ലിസ്റ്റിൽ നിന്ന് തിരഞ്ഞെടുക്കുക.
+              </p>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+              28 Students
+            </span>
+          </div>
+
+          <!-- ID Input & Dropdown Selector -->
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="studentIdInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Enter Student ID
+                </label>
+                <div class="relative">
+                  <input
+                    type="text"
+                    id="studentIdInput"
+                    placeholder="e.g. ST001"
+                    maxlength="6"
+                    oninput="handleStudentIdInput(this.value)"
+                    class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 outline-none font-bold text-base uppercase tracking-wider text-slate-900 transition"
+                  />
+                  <button onclick="verifyStudentCloudStatus()" title="Check Cloud Lock Status" class="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-xs font-semibold transition">
+                    Verify
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label for="studentSelectDropdown" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Or Select Your Name
+                </label>
+                <select
+                  id="studentSelectDropdown"
+                  onchange="handleStudentDropdownSelect(this.value)"
+                  class="w-full px-3.5 py-3 rounded-2xl border-2 border-slate-200 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 outline-none font-medium text-sm text-slate-800 bg-white transition"
+                >
+                  <option value="">-- Select Student (ST001 - ST028) --</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Auto-Detected Student Profile Card -->
+            <div id="studentProfilePreview" class="hidden rounded-2xl bg-gradient-to-br from-slate-50 to-emerald-50/60 border-2 border-emerald-200 p-4 sm:p-5 transition-all">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-emerald-200/60">
+                <div class="flex items-center gap-3">
+                  <div id="previewAvatar" class="w-12 h-12 rounded-2xl bg-emerald-700 text-white font-bold text-base flex items-center justify-center shadow">
+                    ST
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span id="previewIdBadge" class="px-2 py-0.5 rounded-md bg-emerald-800 text-white text-xs font-bold">ST001</span>
+                      <span id="previewStreakBadge" class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-xs font-bold">
+                        🔥 0 Day Streak
+                      </span>
+                    </div>
+                    <h4 id="previewName" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">MUHAMMED RAFI</h4>
+                  </div>
+                </div>
+                <div id="previewLockStatusBadge" class="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-300">
+                  <i class="fa-solid fa-circle-check mr-1"></i> Eligible to Start
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 sm:gap-4 mt-3 text-center">
+                <div class="bg-white rounded-xl p-2.5 border border-slate-200/70">
+                  <div class="text-[11px] text-slate-400 font-semibold uppercase">Category</div>
+                  <div id="previewCategory" class="text-xs sm:text-sm font-bold text-emerald-800 mt-0.5">Senior</div>
+                </div>
+                <div class="bg-white rounded-xl p-2.5 border border-slate-200/70">
+                  <div class="text-[11px] text-slate-400 font-semibold uppercase">Team</div>
+                  <div id="previewTeam" class="text-xs sm:text-sm font-bold text-indigo-800 mt-0.5 truncate">Fatih's Force</div>
+                </div>
+                <div class="bg-white rounded-xl p-2.5 border border-slate-200/70">
+                  <div class="text-[11px] text-slate-400 font-semibold uppercase">Batch</div>
+                  <div id="previewBatch" class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">Batch A</div>
+                </div>
+              </div>
+
+              <!-- Global Attempt Lock Warning Box (Shown if already attempted on ANY device) -->
+              <div id="alreadyAttemptedAlert" class="hidden mt-4 p-4 rounded-2xl bg-red-50 border-2 border-red-300 text-red-900">
+                <div class="flex items-start gap-3">
+                  <i class="fa-solid fa-lock text-red-600 text-xl mt-0.5"></i>
+                  <div>
+                    <h5 class="font-bold text-sm sm:text-base ml-text">ഈ പരീക്ഷ നിങ്ങൾ ഇതിനകം അറ്റൻഡ് ചെയ്തതാണ്!</h5>
+                    <p id="alreadyAttemptedDetails" class="text-xs sm:text-sm text-red-700 mt-1 ml-text">
+                      ഒരു വിദ്യാർത്ഥിക്ക് ഒരു തവണ മാത്രമേ പരീക്ഷ എഴുതാൻ അനുവാദമുള്ളൂ. മറ്റൊരു ഫോണിൽ നിന്നോ ബ്രൗസറിൽ നിന്നോ വീണ്ടും എഴുതാൻ സാധിക്കില്ല. അബദ്ധത്തിൽ മുടങ്ങിപ്പോയതാണെങ്കിൽ അഡ്മിനുമായി ബന്ധപ്പെടുക.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Start Quiz Button -->
+              <div class="mt-5">
+                <button
+                  id="startQuizBtn"
+                  onclick="initiateStudentExam()"
+                  class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-base shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <i class="fa-solid fa-play"></i>
+                  <span class="ml-text">പരീക്ഷ ആരംഭിക്കുക (Start Quiz Now)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Anti-Cheating Instructions Card -->
+            <div class="rounded-2xl bg-amber-50/90 border border-amber-200 p-4 text-xs sm:text-sm text-amber-950 space-y-1.5 ml-text">
+              <div class="font-bold text-amber-900 flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-amber-600"></i>
+                <span>പരീക്ഷാ നിയമങ്ങൾ (Anti-Cheating Rules):</span>
+              </div>
+              <ul class="list-disc list-inside space-y-1 text-amber-900/90 text-xs sm:text-sm">
+                <li><strong>Start Quiz</strong> അമർത്തിയാൽ ഉടൻ നിങ്ങളുടെ ID ലോക്ക് ആകും; പിന്നീട് മറ്റൊരു ഫോണിലോ ബ്രൗസറിലോ വീണ്ടും എഴുതാൻ കഴിയില്ല.</li>
+                <li>പരീക്ഷ നടക്കുമ്പോൾ <strong>മറ്റൊരു ആപ്പിലേക്കോ ടാബിലേക്കോ മാറിയാൽ</strong> ആദ്യ തവണ മുന്നറിയിപ്പും, രണ്ടാമതും മാറിയാൽ പരീക്ഷ താനേ സബ്മിറ്റ് ആവുകയും ചെയ്യും.</li>
+                <li>സബ്മിറ്റ് ചെയ്ത ശേഷം ശരിയുത്തരങ്ങൾ സ്ക്രീനിൽ കാണിക്കില്ല.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Auto-Selected Weekly Category Champions -->
+        <div class="lg:col-span-5 bg-white rounded-3xl shadow-md border border-slate-200/80 p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 ml-text">
+                <i class="fa-solid fa-crown text-amber-500 mr-1.5"></i>ഈ ആഴ്ചയിലെ വിജയികൾ
+              </h3>
+              <p id="weeklyRangeSubtitle" class="text-xs text-slate-500">Auto-Selected Weekly Category Toppers</p>
+            </div>
+            <button onclick="navigateTo('leaderboard')" class="text-xs font-bold text-emerald-700 hover:text-emerald-900 underline">
+              Full Board &rarr;
+            </button>
+          </div>
+
+          <!-- Category Topper Cards (Senior, Junior, Sub Junior) -->
+          <div id="homeWeeklyToppersContainer" class="space-y-3">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE EXAM ENGINE ==================== -->
+    <section id="viewExam" class="hidden max-w-3xl mx-auto space-y-4">
+      <!-- Sticky Exam Header Bar -->
+      <div class="sticky top-16 z-30 bg-white/95 backdrop-blur-md rounded-2xl shadow-md border border-slate-200 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-xs flex items-center justify-center">
+            <span id="examStudentIdDisplay">ST001</span>
+          </div>
+          <div>
+            <h3 id="examStudentNameDisplay" class="text-sm sm:text-base font-bold text-slate-900 leading-tight">STUDENT NAME</h3>
+            <p id="examStudentMetaDisplay" class="text-xs text-slate-500">Senior &bull; Fatih's Force</p>
+          </div>
+        </div>
+
+        <!-- Live Countdown Timer -->
+        <div id="examTimerBox" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white font-mono text-lg sm:text-xl font-extrabold shadow">
+          <i class="fa-solid fa-hourglass-half text-amber-400 text-sm"></i>
+          <span id="examTimerText">05:00</span>
+        </div>
+      </div>
+
+      <!-- Tab Switch Violation Banner -->
+      <div id="tabWarningBanner" class="hidden rounded-2xl bg-red-600 text-white p-4 shadow-lg flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-triangle-exclamation text-2xl text-amber-300"></i>
+          <div class="ml-text">
+            <div class="font-bold text-sm sm:text-base">മുന്നറിയിപ്പ്! പരീക്ഷാ പേജിൽ നിന്നും പുറത്തുപോകാൻ പാടില്ല!</div>
+            <div class="text-xs text-red-100">ഇനി ഒരു തവണ കൂടി ടാബ് അല്ലെങ്കിൽ ആപ്പ് മാറിയാൽ പരീക്ഷ താനേ സബ്മിറ്റ് ആകുന്നതാണ് (1/2 Warnings).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Indicator -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-2">
+          <span id="examProgressText">Answered: 0 / 10 Questions</span>
+          <span id="examMarksBadge" class="text-emerald-700">Total Marks: 25</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="examProgressBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Randomized Questions Container -->
+      <div id="examQuestionsList" class="space-y-4">
+        <!-- Questions injected here -->
+      </div>
+
+      <!-- Submit Exam Footer -->
+      <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs sm:text-sm text-slate-600 ml-text">
+          എല്ലാ ചോദ്യങ്ങൾക്കും ഉത്തരം നൽകിയെന്ന് ഉറപ്പുവരുത്തിയ ശേഷം മാത്രം <strong>Submit Exam</strong> അമർത്തുക.
+        </p>
+        <button
+          onclick="confirmManualSubmit()"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-base shadow-lg shadow-emerald-700/20 flex items-center justify-center gap-2 transition"
+        >
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Submit Exam</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SUBMISSION RECEIPT (NO ANSWERS REVEALED) ==================== -->
+    <section id="viewSubmitted" class="hidden max-w-xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-8 text-center space-y-5">
+        <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-4xl mx-auto shadow-inner">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+        <div class="space-y-1">
+          <span id="receiptModeBadge" class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+            Submitted Successfully
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900 ml-text pt-1">
+            പരീക്ഷ വിജയകരമായി സമർപ്പിച്ചു!
+          </h2>
+          <p id="receiptStudentInfo" class="text-sm text-slate-600 font-medium">
+            ST001 &bull; MUHAMMED RAFI (Senior)
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+          <div>
+            <div class="text-xs text-slate-500 font-semibold uppercase">Your Score</div>
+            <div id="receiptScoreText" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">20 / 25</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 font-semibold uppercase">Time Taken</div>
+            <div id="receiptTimeText" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">02m 15s</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs sm:text-sm text-amber-900 ml-text">
+          <i class="fa-solid fa-eye-slash text-amber-600 mr-1.5"></i>
+          മറ്റു വിദ്യാർത്ഥികൾക്ക് ഉത്തരങ്ങൾ കൈമാറുന്നത് തടയുന്നതിനായി, ശരിയുത്തരങ്ങൾ ഇവിടെ പ്രദർശിപ്പിക്കുന്നതല്ല.
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button onclick="navigateTo('leaderboard')" class="flex-1 py-3 px-5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow transition">
+            <i class="fa-solid fa-trophy text-amber-300 mr-1.5"></i> View Leaderboard
+          </button>
+          <button onclick="navigateTo('home')" class="flex-1 py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+            Back to Home
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: WEEKLY TOPPERS & LEADERBOARD ==================== -->
+    <section id="viewLeaderboard" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-5 sm:p-7 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 ml-text">
+              <i class="fa-solid fa-trophy text-amber-500 mr-2"></i>ലീഡർബോർഡ് &amp; പ്രതിവാര വിജയികൾ
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Weekly Category Champions &amp; Live Standings (Ties broken by fastest completion time)
+            </p>
+          </div>
+          <button onclick="syncWithGoogleSheet(true)" class="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200 transition">
+            <i class="fa-solid fa-rotate mr-1"></i> Refresh Cloud Results
+          </button>
+        </div>
+
+        <!-- Weekly Toppers Cards Grid -->
+        <div id="leaderboardWeeklyCards" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Senior, Junior, Sub Junior Topper Cards -->
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="flex flex-wrap items-center gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+          <select id="lbScopeFilter" onchange="renderLeaderboardView()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800">
+            <option value="today">Current Quiz Session</option>
+            <option value="weekly">This Week (Cumulative)</option>
+          </select>
+
+          <select id="lbCategoryFilter" onchange="renderLeaderboardView()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800">
+            <option value="ALL">All Categories</option>
+            <option value="Senior">Senior</option>
+            <option value="Junior">Junior</option>
+            <option value="Sub Junior">Sub Junior</option>
+          </select>
+
+          <select id="lbTeamFilter" onchange="renderLeaderboardView()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800">
+            <option value="ALL">All Teams</option>
+            <option value="Fatih's Force">Fatih's Force</option>
+            <option value="Cordoba Knights">Cordoba Knights</option>
+            <option value="Samarqand Avengers">Samarqand Avengers</option>
+            <option value="Baghdad Gild">Baghdad Gild</option>
+          </select>
+
+          <select id="lbBatchFilter" onchange="renderLeaderboardView()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800">
+            <option value="ALL">All Batches</option>
+            <option value="Batch A">Batch A</option>
+            <option value="Batch B">Batch B</option>
+            <option value="Batch C">Batch C</option>
+            <option value="Batch D">Batch D</option>
+            <option value="Batch E">Batch E</option>
+            <option value="Batch F">Batch F</option>
+            <option value="Batch G">Batch G</option>
+          </select>
+        </div>
+
+        <!-- Standings Table -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-4">Rank</th>
+                <th class="py-3 px-4">Student</th>
+                <th class="py-3 px-4">Category</th>
+                <th class="py-3 px-4">Team / Batch</th>
+                <th class="py-3 px-4 text-center">Streak</th>
+                <th class="py-3 px-4 text-right">Score</th>
+                <th class="py-3 px-4 text-right">Time</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+              <!-- Rows injected dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: ADMIN LOGIN ==================== -->
+    <section id="viewAdminLogin" class="hidden max-w-md mx-auto">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-8 space-y-5">
+        <div class="text-center space-y-1">
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mx-auto mb-2">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">Admin Control Panel</h2>
+          <p class="text-xs text-slate-500">Enter administrator credentials to manage quiz &amp; cloud locks</p>
+        </div>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Admin ID</label>
+            <input type="text" id="adminUserInput" required placeholder="admin" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-emerald-600 outline-none text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Password</label>
+            <input type="password" id="adminPassInput" required placeholder="••••••••" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-emerald-600 outline-none text-sm font-semibold" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm shadow-lg transition">
+            Login to Dashboard
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: ADMIN DASHBOARD ==================== -->
+    <section id="viewAdminDashboard" class="hidden space-y-6">
+      <!-- Admin Top Metrics Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-400 uppercase">Live Time (12h)</div>
+          <div id="adminLiveClockCard" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">--:--:-- --</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-400 uppercase">Session Submissions</div>
+          <div id="adminLiveSubCount" class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-1">0 / 28</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-400 uppercase">Active Questions</div>
+          <div id="adminQuestionCountCard" class="text-lg sm:text-xl font-extrabold text-indigo-700 mt-1">10 (25 Marks)</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-400 uppercase">Current Session ID</div>
+          <div id="adminSessionIdCard" class="text-sm sm:text-base font-extrabold text-amber-600 mt-1 truncate">SES-1</div>
+        </div>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 px-4 py-3 text-white">
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="switchAdminTab('questions')" id="tabBtnQuestions" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white transition">
+              <i class="fa-solid fa-list-check mr-1.5"></i>Manage Questions
+            </button>
+            <button onclick="switchAdminTab('results')" id="tabBtnResults" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              <i class="fa-solid fa-users-viewfinder mr-1.5"></i>Live Results &amp; Locks
+            </button>
+            <button onclick="switchAdminTab('settings')" id="tabBtnSettings" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              <i class="fa-solid fa-sliders mr-1.5"></i>Quiz Settings &amp; Reset
+            </button>
+            <button onclick="switchAdminTab('sync')" id="tabBtnSync" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Google Sheet / AppSheet Sync
+            </button>
+          </div>
+          <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold">
+            <i class="fa-solid fa-right-from-bracket mr-1"></i>Logout
+          </button>
+        </div>
+
+        <!-- TAB 1: MANAGE QUESTIONS & SMART BULK IMPORTER -->
+        <div id="adminTabQuestions" class="p-5 sm:p-7 space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Smart Bulk Importer -->
+            <div class="lg:col-span-7 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 ml-text">
+                  <i class="fa-solid fa-wand-magic-sparkles text-emerald-600 mr-1.5"></i>Smart Bulk Question Importer
+                </h3>
+                <button onclick="insertBulkTemplate()" class="text-xs font-bold text-emerald-700 hover:underline">
+                  Paste Format Guide
+                </button>
+              </div>
+              <p class="text-xs text-slate-500 ml-text">
+                ചോദ്യങ്ങളും ഓപ്ഷനുകളും ഉത്തരവും താഴെ പേസ്റ്റ് ചെയ്ത് <strong>Replace &amp; Sync Questions</strong> അമർത്തുക. പഴയ ചോദ്യങ്ങൾ മാറി പുതിയവ Google Sheet-ലേക്ക് താനേ അപ്‌ഡേറ്റ് ആകും.
+              </p>
+              <textarea
+                id="bulkQuestionTextarea"
+                rows="10"
+                placeholder="1. ഇന്ത്യൻ ഭരണഘടനയുടെ ശില്പി ആര്?
+A) ജവഹർലാൽ നെഹ്റു
+B) ഡോ. ബി.ആർ. അംബേദ്കർ
+C) മഹാത്മാഗാന്ധി
+D) സർദാർ പട്ടേൽ
+Ans: B
+
+2. കേരളത്തിലെ ഏറ്റവും നീളം കൂടിയ നദി ഏത്?
+A) ഭാരതപ്പുഴ
+B) പമ്പ
+C) പെരിയാർ
+D) ചാലിയാർ
+Ans: C"
+                class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-emerald-600 outline-none text-xs sm:text-sm font-mono bg-slate-50/70 ml-text"
+              ></textarea>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <label class="text-xs font-bold text-slate-600">Marks / Question:</label>
+                  <input type="number" id="bulkDefaultMarks" step="0.5" value="2.5" class="w-20 px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-center" />
+                </div>
+                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <input type="checkbox" id="bulkReplaceToggle" checked class="rounded text-emerald-600 w-4 h-4" />
+                  <span>Replace all existing questions</span>
+                </label>
+              </div>
+
+              <button onclick="parseAndImportBulkQuestions()" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>Parse, Replace &amp; Sync Questions to Sheet</span>
+              </button>
+            </div>
+
+            <!-- Active Questions Preview & Editor -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900">
+                  Active Questions (<span id="activeQCountHeader">0</span>)
+                </h3>
+                <button onclick="openAddSingleQuestionModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">
+                  + Add Single
+                </button>
+              </div>
+              <div id="adminQuestionsList" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
+                <!-- Active questions rendered here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: LIVE RESULTS & GLOBAL LOCK MANAGEMENT -->
+        <div id="adminTabResults" class="hidden p-5 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 ml-text">തത്സമയ ഫലങ്ങളും അറ്റംപ്റ്റ് ലോക്കുകളും (Live Submissions &amp; Locks)</h3>
+              <p class="text-xs text-slate-500">
+                Any student listed below is globally locked from re-entering the current quiz across all devices until you click <strong>Allow Re-attempt</strong>.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="syncWithGoogleSheet(true)" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200">
+                <i class="fa-solid fa-rotate mr-1"></i> Sync Live Locks
+              </button>
+              <button onclick="exportResultsCSV()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+                <i class="fa-solid fa-file-csv mr-1"></i> Export CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                  <th class="py-3 px-3">ID &amp; Name</th>
+                  <th class="py-3 px-3">Category / Team</th>
+                  <th class="py-3 px-3">Status / Mode</th>
+                  <th class="py-3 px-3">Score</th>
+                  <th class="py-3 px-3">Time Taken</th>
+                  <th class="py-3 px-3">Submitted At</th>
+                  <th class="py-3 px-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminSubmissionsTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                <!-- Rows injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: QUIZ SETTINGS & DAILY SESSION RESET -->
+        <div id="adminTabSettings" class="hidden p-5 sm:p-7 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- General Exam Settings -->
+            <div class="space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+              <h3 class="text-base font-bold text-slate-900">Exam Configuration</h3>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Quiz Title</label>
+                <input type="text" id="settingQuizTitle" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Duration (Minutes)</label>
+                  <input type="number" id="settingDuration" min="1" max="60" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">Exam Status</label>
+                  <select id="settingIsActive" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
+                    <option value="true">ACTIVE (Open)</option>
+                    <option value="false">INACTIVE (Closed)</option>
+                  </select>
+                </div>
+              </div>
+              <button onclick="saveQuizSettings()" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow transition">
+                Save &amp; Sync Settings to Sheet
+              </button>
+            </div>
+
+            <!-- Daily Quiz Reset / New Session -->
+            <div class="space-y-4 bg-amber-50/70 p-5 rounded-2xl border border-amber-200">
+              <h3 class="text-base font-bold text-amber-950 ml-text">
+                <i class="fa-solid fa-calendar-plus text-amber-600 mr-1.5"></i>ദിവസേനയുള്ള പുതിയ ക്വിസ് സെഷൻ (Archive &amp; Reset)
+              </h3>
+              <p class="text-xs sm:text-sm text-amber-900/90 ml-text leading-relaxed">
+                അടുത്ത ദിവസത്തെ പുതിയ ക്വിസ് തുടങ്ങുമ്പോൾ താഴെ കാണുന്ന <strong>Start New Quiz Session</strong> അമർത്തുക. ഇതോടെ പഴയ സബ്മിഷൻ ലോക്കുകൾ മാറുകയും എല്ലാ 28 കുട്ടികൾക്കും പുതിയ ക്വിസ് എഴുതാൻ സാധിക്കുകയും ചെയ്യും (പഴയ മാർക്കുകൾ Weekly Topper കണക്കാക്കാൻ സുരക്ഷിതമായി നിലനിൽക്കും).
+              </p>
+              <button onclick="confirmArchiveAndResetSession()" class="w-full py-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-md transition">
+                <i class="fa-solid fa-rotate-right mr-1.5"></i> Archive &amp; Reset Today's Quiz (New Session)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: GOOGLE SHEET / APPSHEET SYNC & CODE.GS -->
+        <div id="adminTabSync" class="hidden p-5 sm:p-7 space-y-5">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-emerald-950">Connected Google Apps Script Web App URL</h3>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold">Cross-Device Lock Active</span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="settingWebhookUrl" class="flex-1 px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-xs font-mono text-slate-800" />
+              <button onclick="saveWebhookUrl()" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">
+                Save URL
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-sm sm:text-base font-bold text-slate-900">Updated Google Apps Script (`Code.gs`)</h4>
+                <p class="text-xs text-slate-500">
+                  Paste this into <strong>Extensions &gt; Apps Script</strong> in your Google Sheet and Deploy as Web App (Access: <strong>Anyone</strong>).
+                </p>
+              </div>
+              <button onclick="copyAppsScriptCode()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 shadow">
+                <i class="fa-regular fa-copy"></i> Copy Code.gs
+              </button>
+            </div>
+
+            <pre id="appsScriptCodeBlock" class="bg-slate-950 text-emerald-300 p-4 rounded-2xl text-xs font-mono overflow-x-auto max-h-96 leading-relaxed select-all">function doGet(e) {
+  var action = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action) ? e.parameter.action : 'getState';
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  if (action === 'getState' || action === 'getQuestions') {
+    var qSheet = ss.getSheetByName('Questions') || ss.insertSheet('Questions');
+    var qLast = qSheet.getLastRow();
+    var questions = [];
+    if (qLast &gt;= 2) {
+      var qData = qSheet.getRange(2, 1, qLast - 1, 7).getValues();
+      questions = qData.filter(function(r) { return String(r[0]).trim() !== ''; }).map(function(r, idx) {
+        return {
+          id: 'sq_' + (idx + 1),
+          text: String(r[0]),
+          options: [String(r[1]), String(r[2]), String(r[3]), String(r[4])],
+          correctIndex: Number(r[5]) || 0,
+          marks: Number(r[6]) || 2.5
+        };
+      });
+    }
+
+    var settings = getOrCreateSettings(ss);
+    var activeSessionId = String(settings.quizSessionId);
+
+    var rSheet = ss.getSheetByName('Results') || ss.insertSheet('Results');
+    if (rSheet.getLastRow() === 0) {
+      rSheet.appendRow(['Date', 'SessionID', 'StudentID', 'Name', 'Category', 'Team', 'Batch', 'Score', 'MaxMarks', 'TimeTakenSec', 'SubmittedAt', 'Status']);
+    }
+
+    var rLast = rSheet.getLastRow();
+    var sessionSubmissions = [];
+    var allHistory = [];
+
+    if (rLast &gt;= 2) {
+      var rData = rSheet.getRange(2, 1, rLast - 1, 12).getValues();
+      rData.forEach(function(r) {
+        var sid = String(r[2]).trim().toUpperCase();
+        if (!sid) return;
+        var rec = {
+          dateStr: String(r[0]),
+          quizSessionId: String(r[1]),
+          studentId: sid,
+          name: String(r[3]),
+          category: String(r[4]),
+          team: String(r[5]),
+          batch: String(r[6]),
+          score: Number(r[7]) || 0,
+          maxMarks: Number(r[8]) || 25,
+          timeTakenSeconds: Number(r[9]) || 0,
+          submittedAtFormatted: String(r[10]),
+          mode: String(r[11] || 'COMPLETED')
+        };
+        allHistory.push(rec);
+        if (rec.quizSessionId === activeSessionId &amp;&amp; rec.mode !== 'UNLOCKED') {
+          sessionSubmissions.push(rec);
+        }
+      });
+    }
+
+    return jsonResponse({
+      status: 'ok',
+      questions: questions,
+      settings: settings,
+      submissions: sessionSubmissions,
+      history: allHistory
+    });
+  }
+
+  return jsonResponse({ status: 'ok' });
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.tryLock(10000);
+  try {
+    var payload = JSON.parse(e.postData.contents);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var action = payload.action;
+
+    if (action === 'saveQuestions') {
+      var qSheet = ss.getSheetByName('Questions') || ss.insertSheet('Questions');
+      qSheet.getRange(1, 1, 1, 7).setValues([['Question', 'OptionA', 'OptionB', 'OptionC', 'OptionD', 'CorrectIndex', 'Marks']]);
+      var lastRow = qSheet.getLastRow();
+      if (lastRow &gt;= 2) {
+        qSheet.getRange(2, 1, lastRow - 1, 7).clearContent();
+      }
+      var qs = payload.questions || [];
+      if (qs.length &gt; 0) {
+        var rows = qs.map(function(q) {
+          return [q.text, q.options[0] || '', q.options[1] || '', q.options[2] || '', q.options[3] || '', q.correctIndex, q.marks];
+        });
+        qSheet.getRange(2, 1, rows.length, 7).setValues(rows);
+      }
+      if (payload.settings) saveSettings(ss, payload.settings);
+      return jsonResponse({ status: 'ok', savedCount: qs.length });
+    }
+
+    if (action === 'saveSettings' || action === 'resetSession') {
+      if (payload.settings) saveSettings(ss, payload.settings);
+      return jsonResponse({ status: 'ok', settings: payload.settings });
+    }
+
+    if (action === 'startAttempt' || action === 'submitResult') {
+      var rSheet = ss.getSheetByName('Results') || ss.insertSheet('Results');
+      if (rSheet.getLastRow() === 0) {
+        rSheet.appendRow(['Date', 'SessionID', 'StudentID', 'Name', 'Category', 'Team', 'Batch', 'Score', 'MaxMarks', 'TimeTakenSec', 'SubmittedAt', 'Status']);
+      }
+      var r = payload.result;
+      var targetSession = String(r.quizSessionId);
+      var targetStudent = String(r.studentId).trim().toUpperCase();
+      var rLast = rSheet.getLastRow();
+      var existingRowIdx = -1;
+
+      if (rLast &gt;= 2) {
+        var rData = rSheet.getRange(2, 1, rLast - 1, 12).getValues();
+        for (var i = 0; i &lt; rData.length; i++) {
+          if (String(rData[i][1]) === targetSession &amp;&amp; String(rData[i][2]).trim().toUpperCase() === targetStudent) {
+            existingRowIdx = i + 2;
+            // If starting attempt and already locked in sheet, reject duplicate start
+            if (action === 'startAttempt' &amp;&amp; String(rData[i][11]) !== 'UNLOCKED') {
+              return jsonResponse({ status: 'locked', message: 'Already attempted on another device' });
+            }
+            break;
+          }
+        }
+      }
+
+      var rowValues = [[
+        r.dateStr,
+        targetSession,
+        targetStudent,
+        r.name,
+        r.category,
+        r.team,
+        r.batch,
+        Number(r.score) || 0,
+        Number(r.maxMarks) || 25,
+        Number(r.timeTakenSeconds) || 0,
+        r.submittedAtFormatted,
+        action === 'startAttempt' ? 'IN_PROGRESS' : (r.mode || 'COMPLETED')
+      ]];
+
+      if (existingRowIdx &gt; 0) {
+        rSheet.getRange(existingRowIdx, 1, 1, 12).setValues(rowValues);
+      } else {
+        rSheet.appendRow(rowValues[0]);
+      }
+      return jsonResponse({ status: 'ok' });
+    }
+
+    if (action === 'allowReattempt') {
+      var rSheet = ss.getSheetByName('Results') || ss.insertSheet('Results');
+      var rLast = rSheet.getLastRow();
+      var targetSession = String(payload.quizSessionId);
+      var targetStudent = String(payload.studentId).trim().toUpperCase();
+      if (rLast &gt;= 2) {
+        var rData = rSheet.getRange(2, 1, rLast - 1, 12).getValues();
+        for (var i = rData.length - 1; i &gt;= 0; i--) {
+          if (String(rData[i][1]) === targetSession &amp;&amp; String(rData[i][2]).trim().toUpperCase() === targetStudent) {
+            rSheet.deleteRow(i + 2);
+          }
+        }
+      }
+      return jsonResponse({ status: 'ok' });
+    }
+
+    return jsonResponse({ status: 'unknown_action' });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function getOrCreateSettings(ss) {
+  var sSheet = ss.getSheetByName('Settings') || ss.insertSheet('Settings');
+  if (sSheet.getLastRow() &lt; 2) {
+    var def = { title: 'Daily Newspaper &amp; General Knowledge Quiz', durationMinutes: 5, isActive: true, quizSessionId: 'SES-1' };
+    saveSettings(ss, def);
+    return def;
+  }
+  var row = sSheet.getRange(2, 1, 1, 4).getValues()[0];
+  return {
+    title: String(row[0] || 'Daily Newspaper &amp; General Knowledge Quiz'),
+    durationMinutes: Number(row[1]) || 5,
+    isActive: row[2] === true || String(row[2]).toUpperCase() === 'TRUE',
+    quizSessionId: String(row[3] || 'SES-1')
+  };
+}
+
+function saveSettings(ss, s) {
+  var sSheet = ss.getSheetByName('Settings') || ss.insertSheet('Settings');
+  sSheet.getRange(1, 1, 1, 4).setValues([['Title', 'DurationMinutes', 'IsActive', 'QuizSessionId']]);
+  sSheet.getRange(2, 1, 1, 4).setValues([[s.title, Number(s.durationMinutes) || 5, Boolean(s.isActive), String(s.quizSessionId || 'SES-1')]]);
+}
+
+function jsonResponse(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-4 px-4 text-center text-xs border-t border-slate-800 mt-auto">
+    <p class="ml-text">ഇശാഅത്തുസ്സുന്ന ദഅ്‌വ ദർസ് (Isha-athussunna Dawa Dars) &bull; Digital Quiz &amp; Assessment System</p>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. HARDCODED GOOGLE APPS SCRIPT WEB APP URL
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyUSKnyokpuCE8W9P4siZMUCT5h9LpcxtQGHtSxlrAx9TXW0sen3lgHXAGOE0E5QSudLg/exec";
+
+    // 2. EXACT 28-STUDENT ROSTER (ST001 - ST028)
+    const STUDENTS = [
+      { id: "ST001", name: "MUHAMMED RAFI", category: "Senior", team: "Fatih's Force", batch: "Batch A" },
+      { id: "ST002", name: "AHAMMED KABEER", category: "Senior", team: "Cordoba Knights", batch: "Batch A" },
+      { id: "ST003", name: "LUKHMAN.VK", category: "Senior", team: "Fatih's Force", batch: "Batch B" },
+      { id: "ST004", name: "MUHAMMED.K", category: "Senior", team: "Samarqand Avengers", batch: "Batch B" },
+      { id: "ST005", name: "MUHAMMED FASALURAHMAN.P", category: "Senior", team: "Baghdad Gild", batch: "Batch B" },
+      { id: "ST006", name: "MUHAMMED FADHAL.P", category: "Junior", team: "Baghdad Gild", batch: "Batch C" },
+      { id: "ST007", name: "MUHAMMED SHAMMAS.N", category: "Junior", team: "Baghdad Gild", batch: "Batch C" },
+      { id: "ST008", name: "MUHAMMED MIDLAJ.N", category: "Junior", team: "Cordoba Knights", batch: "Batch C" },
+      { id: "ST009", name: "MUHAMMED RAEES.TK", category: "Junior", team: "Samarqand Avengers", batch: "Batch C" },
+      { id: "ST010", name: "MUHAMMED RABEEH.MT", category: "Junior", team: "Samarqand Avengers", batch: "Batch D" },
+      { id: "ST011", name: "MUHAMMED THWAYYIB", category: "Junior", team: "Cordoba Knights", batch: "Batch D" },
+      { id: "ST012", name: "MUHAMMED SINAN.NC", category: "Junior", team: "Samarqand Avengers", batch: "Batch D" },
+      { id: "ST013", name: "MUHAMMED MUSHAB", category: "Junior", team: "Fatih's Force", batch: "Batch D" },
+      { id: "ST014", name: "MASHHOORUL HAQ", category: "Junior", team: "Fatih's Force", batch: "Batch D" },
+      { id: "ST015", name: "MUHAMMED RAHOOF.P", category: "Junior", team: "Cordoba Knights", batch: "Batch E" },
+      { id: "ST016", name: "MUHAMMED SHIHAL.T", category: "Sub Junior", team: "Baghdad Gild", batch: "Batch E" },
+      { id: "ST017", name: "MUHAMMED SAEED.VK", category: "Sub Junior", team: "Samarqand Avengers", batch: "Batch E" },
+      { id: "ST018", name: "MUHAMMED HADHI.VP", category: "Sub Junior", team: "Samarqand Avengers", batch: "Batch E" },
+      { id: "ST019", name: "MUHAMMED SINAN.E", category: "Sub Junior", team: "Fatih's Force", batch: "Batch E" },
+      { id: "ST020", name: "MUHAMMED MARZOOQ.VK", category: "Sub Junior", team: "Cordoba Knights", batch: "Batch F" },
+      { id: "ST021", name: "MUHAMMED AZHARUDHEEN.N", category: "Sub Junior", team: "Baghdad Gild", batch: "Batch F" },
+      { id: "ST022", name: "MUHAMMED RAZI", category: "Sub Junior", team: "Baghdad Gild", batch: "Batch F" },
+      { id: "ST023", name: "MUHAMMED MISBAH.P", category: "Sub Junior", team: "Cordoba Knights", batch: "Batch F" },
+      { id: "ST024", name: "MUHHAMMED SINAN.EK", category: "Sub Junior", team: "Cordoba Knights", batch: "Batch F" },
+      { id: "ST025", name: "MUHAMMED RAFEEH", category: "Sub Junior", team: "Baghdad Gild", batch: "Batch F" },
+      { id: "ST026", name: "MUHAMMED NIZAMUDHEEN", category: "Sub Junior", team: "Cordoba Knights", batch: "Batch F" },
+      { id: "ST027", name: "MUHAMMED FUWAD", category: "Sub Junior", team: "Fatih's Force", batch: "Batch G" },
+      { id: "ST028", name: "MUHAMMED KHIDASH", category: "Sub Junior", team: "Cordoba Knights", batch: "Batch G" }
+    ];
+
+    const DEFAULT_QUESTIONS = [
+      { id: "q1", text: "ഇന്ത്യൻ ഭരണഘടന നിലവിൽ വന്ന വർഷം ഏത്?", options: ["1947", "1949", "1950", "1952"], correctIndex: 2, marks: 2.5 },
+      { id: "q2", text: "കേരളത്തിലെ ഏറ്റവും നീളം കൂടിയ നദി ഏത്?", options: ["ഭാരതപ്പുഴ", "പെരിയാർ", "പമ്പ", "ചാലിയാർ"], correctIndex: 1, marks: 2.5 },
+      { id: "q3", text: "ഐക്യരാഷ്ട്രസഭയുടെ ആസ്ഥാനം എവിടെയാണ്?", options: ["ജനീവ", "പാരീസ്", "ന്യൂയോർക്ക്", "ലണ്ടൻ"], correctIndex: 2, marks: 2.5 },
+      { id: "q4", text: "ലോക പരിസ്ഥിതി ദിനം എന്നാണ് ആചരിക്കുന്നത്?", options: ["ജൂൺ 5", "ഏപ്രിൽ 22", "മാർച്ച് 21", "സെപ്റ്റംബർ 16"], correctIndex: 0, marks: 2.5 },
+      { id: "q5", text: "സൗരയൂഥത്തിലെ ഏറ്റവും വലിയ ഗ്രഹം ഏത്?", options: ["ശനി", "ഭൂമി", "വ്യാഴം", "ചൊവ്വ"], correctIndex: 2, marks: 2.5 },
+      { id: "q6", text: "ഇന്ത്യയുടെ ദേശീയ പതാക രൂപകൽപ്പന ചെയ്തത് ആര്?", options: ["രവീന്ദ്രനാഥ ടാഗോർ", "പിംഗലി വെങ്കയ്യ", "ബങ്കിം ചന്ദ്ര ചാറ്റർജി", "മഹാത്മാഗാന്ധി"], correctIndex: 1, marks: 2.5 },
+      { id: "q7", text: "കേരളത്തിന്റെ ഔദ്യോഗിക മൃഗം ഏത്?", options: ["കടുവ", "ആന", "സിംഹവാലൻ കുരങ്ങ്", "മലയണ്ണാൻ"], correctIndex: 1, marks: 2.5 },
+      { id: "q8", text: "മനുഷ്യശരീരത്തിലെ ഏറ്റവും വലിയ അവയവം ഏത്?", options: ["കരൾ", "ഹൃദയം", "ത്വക്ക്", "തലച്ചോർ"], correctIndex: 2, marks: 2.5 },
+      { id: "q9", text: "കമ്പ്യൂട്ടറിന്റെ പിതാവ് എന്നറിയപ്പെടുന്നത് ആര്?", options: ["ബിൽ ഗേറ്റ്സ്", "ചാൾസ് ബാബേജ്", "അലൻ ട്യൂറിംഗ്", "സ്റ്റീവ് ജോബ്സ്"], correctIndex: 1, marks: 2.5 },
+      { id: "q10", text: "ഇന്ത്യയിലെ ആദ്യത്തെ ഉപഗ്രഹം ഏതാണ്?", options: ["രോഹിണി", "ഭാസ്കര", "ആര്യഭട്ട", "ഇൻസാറ്റ്"], correctIndex: 2, marks: 2.5 }
+    ];
+
+    const STORAGE_KEY = "isha_dars_quiz_portal_v3";
+
+    let appState = {
+      settings: {
+        title: "Daily Newspaper & General Knowledge Quiz",
+        durationMinutes: 5,
+        isActive: true,
+        quizSessionId: "SES-1",
+        webhookUrl: DEFAULT_SCRIPT_URL
+      },
+      questions: [...DEFAULT_QUESTIONS],
+      sessionSubmissions: [], // Active session locks & results
+      historyLogs: [] // Historical logs for weekly toppers & streaks
+    };
+
+    let isAdminLoggedIn = false;
+    let selectedStudent = null;
+
+    // Active Exam Runtime State
+    let activeExam = {
+      inProgress: false,
+      student: null,
+      questions: [],
+      answers: {}, // { qIndex: selectedOriginalOptionIndex }
+      remainingSeconds: 300,
+      totalSeconds: 300,
+      startTimeMs: 0,
+      timerInterval: null,
+      tabWarnings: 0,
+      submitting: false
+    };
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener("DOMContentLoaded", async () => {
+      loadLocalState();
+      populateStudentDropdown();
+      startLiveClocks();
+      refreshAllViews();
+      setupAntiCheatingListeners();
+      // Immediately fetch latest questions & cross-device locks from Google Sheet
+      await syncWithGoogleSheet(false);
+    });
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.settings) {
+            appState.settings = { ...appState.settings, ...parsed.settings };
+          }
+          if (!appState.settings.webhookUrl) {
+            appState.settings.webhookUrl = DEFAULT_SCRIPT_URL;
+          }
+          if (Array.isArray(parsed.questions) && parsed.questions.length > 0) {
+            appState.questions = parsed.questions;
+          }
+          if (Array.isArray(parsed.sessionSubmissions)) {
+            appState.sessionSubmissions = parsed.sessionSubmissions;
+          }
+          if (Array.isArray(parsed.historyLogs)) {
+            appState.historyLogs = parsed.historyLogs;
+          }
+        }
+      } catch (e) {
+        console.warn("Local state parse error:", e);
+      }
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("Local state save error:", e);
+      }
+    }
+
+    // ==================== CLOUD SYNC ENGINE (GOOGLE SHEET) ====================
+    function setSyncStatus(state, label) {
+      const dot = document.getElementById("syncIndicatorDot");
+      const txt = document.getElementById("syncIndicatorText");
+      if (!dot || !txt) return;
+      txt.textContent = label;
+      dot.className = "w-2 h-2 rounded-full ";
+      if (state === "syncing") dot.className += "bg-amber-400 animate-ping";
+      else if (state === "ok") dot.className += "bg-emerald-400";
+      else dot.className += "bg-red-400";
+    }
+
+    async function syncWithGoogleSheet(showNotification = false) {
+      const url = appState.settings.webhookUrl || DEFAULT_SCRIPT_URL;
+      if (!url) return false;
+
+      setSyncStatus("syncing", "Syncing...");
+      try {
+        const response = await fetch(`${url}?action=getState&t=${Date.now()}`, {
+          method: "GET",
+          cache: "no-store"
+        });
+        const data = await response.json();
+
+        if (data && data.status === "ok") {
+          if (Array.isArray(data.questions) && data.questions.length > 0) {
+            appState.questions = data.questions;
+          }
+          if (data.settings) {
+            appState.settings.title = data.settings.title || appState.settings.title;
+            appState.settings.durationMinutes = Number(data.settings.durationMinutes) || appState.settings.durationMinutes;
+            appState.settings.isActive = Boolean(data.settings.isActive);
+            if (data.settings.quizSessionId) {
+              appState.settings.quizSessionId = String(data.settings.quizSessionId);
+            }
+          }
+
+          // Merge Cloud Session Submissions (Global Cross-Device Attempt Locks)
+          if (Array.isArray(data.submissions)) {
+            const activeSid = appState.settings.quizSessionId;
+            const cloudMap = new Map();
+            data.submissions.forEach(item => {
+              if (String(item.quizSessionId) === activeSid && item.mode !== "UNLOCKED") {
+                cloudMap.set(String(item.studentId).toUpperCase(), item);
+              }
+            });
+            // Also keep any local pending submission for this session that hasn't echoed yet
+            appState.sessionSubmissions.forEach(localItem => {
+              const sid = String(localItem.studentId).toUpperCase();
+              if (String(localItem.quizSessionId) === activeSid && !cloudMap.has(sid)) {
+                cloudMap.set(sid, localItem);
+              }
+            });
+            appState.sessionSubmissions = Array.from(cloudMap.values());
+          }
+
+          // Merge History Logs for Weekly Toppers & Streaks
+          if (Array.isArray(data.history) && data.history.length > 0) {
+            const histMap = new Map();
+            appState.historyLogs.forEach(h => histMap.set(`${h.quizSessionId}_${h.studentId}`, h));
+            data.history.forEach(h => {
+              if (h.mode !== "UNLOCKED") {
+                histMap.set(`${h.quizSessionId}_${h.studentId}`, h);
+              }
+            });
+            appState.historyLogs = Array.from(histMap.values());
+          }
+
+          saveLocalState();
+          refreshAllViews();
+          if (selectedStudent) {
+            renderStudentPreviewCard(selectedStudent);
+          }
+          setSyncStatus("ok", "Cloud Synced");
+          if (showNotification) {
+            showToast(`Synced ${appState.questions.length} questions & ${appState.sessionSubmissions.length} live locks from Google Sheet!`, "success");
+          }
+          return true;
+        }
+      } catch (err) {
+        console.warn("Cloud sync warning:", err);
+        setSyncStatus("error", "Offline / Retry");
+        if (showNotification) {
+          showToast("Could not connect to Google Sheet. Check internet or script permissions.", "error");
+        }
+      }
+      return false;
+    }
+
+    async function postToGoogleSheet(payload) {
+      const url = appState.settings.webhookUrl || DEFAULT_SCRIPT_URL;
+      if (!url) return { status: "no_url" };
+      try {
+        // Using text/plain avoids CORS preflight issues while still delivering JSON body to Apps Script
+        const response = await fetch(`${url}?t=${Date.now()}`, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        return result;
+      } catch (err) {
+        console.warn("POST to sheet fallback/warning:", err);
+        return { status: "network_fallback" };
+      }
+    }
+
+    // ==================== NAVIGATION & VIEWS ====================
+    function navigateTo(viewName) {
+      if (activeExam.inProgress && viewName !== "exam") {
+        showToast("പരീക്ഷ നടക്കുന്നതിനിടയിൽ പേജ് മാറ്റാൻ കഴിയില്ല!", "warning");
+        return;
+      }
+
+      const views = ["viewHome", "viewExam", "viewSubmitted", "viewLeaderboard", "viewAdminLogin", "viewAdminDashboard"];
+      views.forEach(v => document.getElementById(v).classList.add("hidden"));
+
+      if (viewName === "home") {
+        document.getElementById("viewHome").classList.remove("hidden");
+        refreshHomeView();
+      } else if (viewName === "exam") {
+        document.getElementById("viewExam").classList.remove("hidden");
+      } else if (viewName === "submitted") {
+        document.getElementById("viewSubmitted").classList.remove("hidden");
+      } else if (viewName === "leaderboard") {
+        document.getElementById("viewLeaderboard").classList.remove("hidden");
+        renderLeaderboardView();
+      } else if (viewName === "adminLogin") {
+        if (isAdminLoggedIn) {
+          document.getElementById("viewAdminDashboard").classList.remove("hidden");
+          refreshAdminDashboard();
+        } else {
+          document.getElementById("viewAdminLogin").classList.remove("hidden");
+        }
+      } else if (viewName === "adminDashboard") {
+        document.getElementById("viewAdminDashboard").classList.remove("hidden");
+        refreshAdminDashboard();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function refreshAllViews() {
+      refreshHomeView();
+      if (!document.getElementById("viewLeaderboard").classList.contains("hidden")) {
+        renderLeaderboardView();
+      }
+      if (isAdminLoggedIn && !document.getElementById("viewAdminDashboard").classList.contains("hidden")) {
+        refreshAdminDashboard();
+      }
+    }
+
+    // ==================== LIVE 12-HOUR CLOCK ====================
+    function format12HourClock(dateObj = new Date()) {
+      let hours = dateObj.getHours();
+      const minutes = String(dateObj.getMinutes()).padStart(2, "0");
+      const seconds = String(dateObj.getSeconds()).padStart(2, "0");
+      const ampm = hours >= 12 ? "PM" : "AM";
+      hours = hours % 12 || 12;
+      return `${String(hours).padStart(2, "0")}:${minutes}:${seconds} ${ampm}`;
+    }
+
+    function getTodayDateStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function startLiveClocks() {
+      const update = () => {
+        const str = format12HourClock(new Date());
+        const hClock = document.getElementById("liveHeaderClock");
+        const aClock = document.getElementById("adminLiveClockCard");
+        if (hClock) hClock.textContent = str;
+        if (aClock) aClock.textContent = str;
+      };
+      update();
+      setInterval(update, 1000);
+    }
+
+    // ==================== STUDENT LOOKUP & CROSS-DEVICE LOCK CHECK ====================
+    function populateStudentDropdown() {
+      const sel = document.getElementById("studentSelectDropdown");
+      if (!sel) return;
+      sel.innerHTML = `<option value="">-- Select Student (ST001 - ST028) --</option>`;
+      STUDENTS.forEach(st => {
+        const opt = document.createElement("option");
+        opt.value = st.id;
+        opt.textContent = `${st.id} - ${st.name} (${st.category})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function handleStudentIdInput(val) {
+      const clean = String(val || "").trim().toUpperCase();
+      const found = STUDENTS.find(s => s.id === clean);
+      const dropdown = document.getElementById("studentSelectDropdown");
+      if (found) {
+        if (dropdown) dropdown.value = found.id;
+        selectAndCheckStudent(found);
+      } else {
+        selectedStudent = null;
+        document.getElementById("studentProfilePreview").classList.add("hidden");
+      }
+    }
+
+    function handleStudentDropdownSelect(id) {
+      const input = document.getElementById("studentIdInput");
+      if (input) input.value = id;
+      const found = STUDENTS.find(s => s.id === id);
+      if (found) {
+        selectAndCheckStudent(found);
+      } else {
+        selectedStudent = null;
+        document.getElementById("studentProfilePreview").classList.add("hidden");
+      }
+    }
+
+    async function selectAndCheckStudent(student) {
+      selectedStudent = student;
+      renderStudentPreviewCard(student);
+      // Immediately verify latest lock state from Google Sheet so another phone's attempt is caught!
+      await syncWithGoogleSheet(false);
+    }
+
+    async function verifyStudentCloudStatus() {
+      const val = document.getElementById("studentIdInput").value.trim().toUpperCase();
+      const found = STUDENTS.find(s => s.id === val);
+      if (!found) {
+        showToast("ദയവായി ST001 മുതൽ ST028 വരെയുള്ള കൃത്യമായ ID നൽകുക.", "error");
+        return;
+      }
+      showToast("Checking Google Sheet lock status...", "info");
+      await selectAndCheckStudent(found);
+    }
+
+    function isStudentLockedForCurrentSession(studentId) {
+      const sid = String(studentId).toUpperCase();
+      const activeSession = appState.settings.quizSessionId;
+      return appState.sessionSubmissions.find(
+        s => String(s.studentId).toUpperCase() === sid && String(s.quizSessionId) === activeSession && s.mode !== "UNLOCKED"
+      );
+    }
+
+    function calculateStudentStreak(studentId) {
+      const sid = String(studentId).toUpperCase();
+      const dates = new Set();
+      appState.historyLogs.forEach(h => {
+        if (String(h.studentId).toUpperCase() === sid && h.dateStr) {
+          dates.add(h.dateStr);
+        }
+      });
+      return dates.size;
+    }
+
+    function renderStudentPreviewCard(student) {
+      const card = document.getElementById("studentProfilePreview");
+      card.classList.remove("hidden");
+
+      const initials = student.name.split(" ").map(p => p[0]).join("").slice(0, 2);
+      document.getElementById("previewAvatar").textContent = initials;
+      document.getElementById("previewIdBadge").textContent = student.id;
+      document.getElementById("previewName").textContent = student.name;
+      document.getElementById("previewCategory").textContent = student.category;
+      document.getElementById("previewTeam").textContent = student.team;
+      document.getElementById("previewBatch").textContent = student.batch;
+
+      const streak = calculateStudentStreak(student.id);
+      document.getElementById("previewStreakBadge").textContent = `🔥 ${streak} Day Streak`;
+
+      const existingAttempt = isStudentLockedForCurrentSession(student.id);
+      const lockBadge = document.getElementById("previewLockStatusBadge");
+      const alertBox = document.getElementById("alreadyAttemptedAlert");
+      const alertDetails = document.getElementById("alreadyAttemptedDetails");
+      const startBtn = document.getElementById("startQuizBtn");
+
+      if (!appState.settings.isActive) {
+        lockBadge.className = "px-3 py-1 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold";
+        lockBadge.innerHTML = `<i class="fa-solid fa-pause mr-1"></i> Exam Closed`;
+        alertBox.classList.remove("hidden");
+        alertDetails.textContent = "അഡ്മിൻ ഇപ്പോൾ പരീക്ഷ താൽക്കാലികമായി നിർത്തിവെച്ചിരിക്കുകയാണ്.";
+        startBtn.disabled = true;
+      } else if (existingAttempt) {
+        lockBadge.className = "px-3 py-1 rounded-xl bg-red-100 text-red-800 text-xs font-bold border border-red-300";
+        lockBadge.innerHTML = `<i class="fa-solid fa-lock mr-1"></i> Attempt Locked`;
+        alertBox.classList.remove("hidden");
+        alertDetails.innerHTML = `<strong>${student.name} (${student.id})</strong> ഈ സെഷനിലെ (${appState.settings.quizSessionId}) പരീക്ഷ ഇതിനകം ആരംഭിച്ചതോ പൂർത്തിയാക്കിയതോ ആണ് (${existingAttempt.submittedAtFormatted || "Recorded"}). മറ്റൊരു ഫോണിലോ ബ്രൗസറിലോ വീണ്ടും എഴുതാൻ സാധിക്കില്ല.`;
+        startBtn.disabled = true;
+      } else {
+        lockBadge.className = "px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-300";
+        lockBadge.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Ready to Start`;
+        alertBox.classList.add("hidden");
+        startBtn.disabled = false;
+      }
+    }
+
+    function refreshHomeView() {
+      const totalMarks = appState.questions.reduce((sum, q) => sum + (Number(q.marks) || 0), 0);
+      document.getElementById("heroQuizTitle").textContent = appState.settings.title;
+      document.getElementById("heroDurationLabel").textContent = `${appState.settings.durationMinutes} മിനിറ്റ്`;
+      document.getElementById("heroQuestionCountLabel").textContent = appState.questions.length;
+      document.getElementById("heroTotalMarksLabel").textContent = totalMarks;
+      document.getElementById("heroSessionId").textContent = appState.settings.quizSessionId;
+
+      const activeSubs = appState.sessionSubmissions.filter(
+        s => String(s.quizSessionId) === appState.settings.quizSessionId && s.mode !== "UNLOCKED"
+      );
+      document.getElementById("heroSubmittedCount").textContent = `${activeSubs.length} / ${STUDENTS.length}`;
+
+      const statusDot = document.getElementById("examLiveStatusDot");
+      const statusBadge = document.getElementById("examLiveStatusBadge");
+      if (appState.settings.isActive) {
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse";
+        statusBadge.textContent = "ACTIVE • Live Cloud Assessment";
+      } else {
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-red-400";
+        statusBadge.textContent = "INACTIVE • Closed by Admin";
+      }
+
+      renderHomeWeeklyToppers();
+    }
+
+    // ==================== START EXAM & GLOBAL CROSS-DEVICE LOCK ====================
+    async function initiateStudentExam() {
+      if (!selectedStudent) {
+        showToast("ദയവായി നിങ്ങളുടെ സ്റ്റുഡന്റ് ഐഡി തിരഞ്ഞെടുക്കുക.", "error");
+        return;
+      }
+      if (!appState.settings.isActive) {
+        showToast("പരീക്ഷ ഇപ്പോൾ ആക്റ്റീവ് അല്ല.", "error");
+        return;
+      }
+      if (appState.questions.length === 0) {
+        showToast("ചോദ്യങ്ങൾ ഒന്നും ചേർത്തിട്ടില്ല. അഡ്മിനുമായി ബന്ധപ്പെടുക.", "error");
+        return;
+      }
+
+      const startBtn = document.getElementById("startQuizBtn");
+      startBtn.disabled = true;
+      startBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Verifying Cloud Lock &amp; Loading Questions...</span>`;
+
+      // Step 1: Pull latest state from Google Sheet before starting
+      await syncWithGoogleSheet(false);
+
+      // Step 2: Check if locked in Sheet or Local
+      if (isStudentLockedForCurrentSession(selectedStudent.id)) {
+        renderStudentPreviewCard(selectedStudent);
+        showToast("നിങ്ങൾ ഇതിനകം മറ്റൊരു ഡിവൈസിൽ പരീക്ഷ എഴുതിയതാണ്!", "error");
+        startBtn.innerHTML = `<i class="fa-solid fa-play"></i> <span class="ml-text">പരീക്ഷ ആരംഭിക്കുക (Start Quiz Now)</span>`;
+        return;
+      }
+
+      // Step 3: Immediately write IN_PROGRESS lock to Google Sheet so another phone cannot start simultaneously
+      const now = new Date();
+      const totalMaxMarks = appState.questions.reduce((sum, q) => sum + (Number(q.marks) || 0), 0);
+      const lockRecord = {
+        dateStr: getTodayDateStr(),
+        quizSessionId: appState.settings.quizSessionId,
+        studentId: selectedStudent.id,
+        name: selectedStudent.name,
+        category: selectedStudent.category,
+        team: selectedStudent.team,
+        batch: selectedStudent.batch,
+        score: 0,
+        maxMarks: totalMaxMarks,
+        timeTakenSeconds: 0,
+        submittedAtFormatted: format12HourClock(now),
+        mode: "IN_PROGRESS"
+      };
+
+      const cloudLockRes = await postToGoogleSheet({
+        action: "startAttempt",
+        result: lockRecord
+      });
+
+      if (cloudLockRes && cloudLockRes.status === "locked") {
+        await syncWithGoogleSheet(false);
+        renderStudentPreviewCard(selectedStudent);
+        showToast("നിങ്ങളുടെ ID ഇതിനകം മറ്റൊരു ഫോണിൽ ലോക്ക് ചെയ്തിട്ടുണ്ട്!", "error");
+        startBtn.innerHTML = `<i class="fa-solid fa-play"></i> <span class="ml-text">പരീക്ഷ ആരംഭിക്കുക (Start Quiz Now)</span>`;
+        return;
+      }
+
+      // Save local lock immediately
+      appState.sessionSubmissions.push(lockRecord);
+      saveLocalState();
+
+      // Step 4: Prepare Randomized Questions & Shuffled Options
+      const shuffledQuestions = shuffleArray([...appState.questions]).map((q, idx) => {
+        const optionPairs = q.options.map((optText, origIdx) => ({
+          text: optText,
+          origIdx: origIdx
+        }));
+        return {
+          ...q,
+          displayNumber: idx + 1,
+          shuffledOptions: shuffleArray(optionPairs)
+        };
+      });
+
+      const durationSec = (Number(appState.settings.durationMinutes) || 5) * 60;
+
+      activeExam = {
+        inProgress: true,
+        student: selectedStudent,
+        questions: shuffledQuestions,
+        answers: {},
+        remainingSeconds: durationSec,
+        totalSeconds: durationSec,
+        startTimeMs: Date.now(),
+        timerInterval: null,
+        tabWarnings: 0,
+        submitting: false
+      };
+
+      // Reset start button UI for later
+      startBtn.innerHTML = `<i class="fa-solid fa-play"></i> <span class="ml-text">പരീക്ഷ ആരംഭിക്കുക (Start Quiz Now)</span>`;
+
+      renderExamScreen();
+      navigateTo("exam");
+      startExamCountdown();
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderExamScreen() {
+      const st = activeExam.student;
+      document.getElementById("examStudentIdDisplay").textContent = st.id;
+      document.getElementById("examStudentNameDisplay").textContent = st.name;
+      document.getElementById("examStudentMetaDisplay").textContent = `${st.category} • ${st.team} • ${st.batch}`;
+      document.getElementById("tabWarningBanner").classList.add("hidden");
+
+      const totalMarks = activeExam.questions.reduce((s, q) => s + (Number(q.marks) || 0), 0);
+      document.getElementById("examMarksBadge").textContent = `Total Marks: ${totalMarks}`;
+      updateExamProgressUI();
+
+      const container = document.getElementById("examQuestionsList");
+      container.innerHTML = "";
+
+      const letters = ["A", "B", "C", "D"];
+
+      activeExam.questions.forEach((q, qIdx) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4";
+
+        let optionsHtml = "";
+        q.shuffledOptions.forEach((optObj, optDisplayIdx) => {
+          const isSelected = activeExam.answers[qIdx] === optObj.origIdx;
+          optionsHtml += `
+            <button
+              type="button"
+              onclick="selectExamOption(${qIdx}, ${optObj.origIdx})"
+              id="q_${qIdx}_opt_${optObj.origIdx}"
+              class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition flex items-center gap-3 ${
+                isSelected
+                  ? "border-emerald-600 bg-emerald-50 text-emerald-950 font-bold shadow-sm"
+                  : "border-slate-200 hover:border-emerald-300 hover:bg-slate-50 text-slate-800"
+              }"
+            >
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                isSelected ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-600"
+              }">
+                ${letters[optDisplayIdx] || optDisplayIdx + 1}
+              </span>
+              <span class="text-sm sm:text-base ml-text">${escapeHtml(optObj.text)}</span>
+            </button>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-2.5">
+              <span class="px-2.5 py-1 rounded-xl bg-emerald-900 text-white text-xs font-extrabold shrink-0 mt-0.5">
+                Q${q.displayNumber}
+              </span>
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 ml-text leading-snug">
+                ${escapeHtml(q.text)}
+              </h4>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold shrink-0">
+              ${q.marks} Marks
+            </span>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5 pt-1">
+            ${optionsHtml}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectExamOption(qIdx, origOptIdx) {
+      if (!activeExam.inProgress) return;
+      activeExam.answers[qIdx] = origOptIdx;
+
+      // Update option styling without full re-render
+      const q = activeExam.questions[qIdx];
+      q.shuffledOptions.forEach(optObj => {
+        const btn = document.getElementById(`q_${qIdx}_opt_${optObj.origIdx}`);
+        if (!btn) return;
+        const badge = btn.querySelector("span:first-child");
+        if (optObj.origIdx === origOptIdx) {
+          btn.className = "w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition flex items-center gap-3 border-emerald-600 bg-emerald-50 text-emerald-950 font-bold shadow-sm";
+          if (badge) badge.className = "w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 bg-emerald-600 text-white";
+        } else {
+          btn.className = "w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition flex items-center gap-3 border-slate-200 hover:border-emerald-300 hover:bg-slate-50 text-slate-800";
+          if (badge) badge.className = "w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 bg-slate-100 text-slate-600";
+        }
+      });
+
+      updateExamProgressUI();
+    }
+
+    function updateExamProgressUI() {
+      const answeredCount = Object.keys(activeExam.answers).length;
+      const total = activeExam.questions.length;
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById("examProgressText").textContent = `Answered: ${answeredCount} / ${total} Questions`;
+      document.getElementById("examProgressBar").style.width = `${pct}%`;
+    }
+
+    // ==================== COUNTDOWN TIMER & ANTI-CHEATING ====================
+    function startExamCountdown() {
+      if (activeExam.timerInterval) clearInterval(activeExam.timerInterval);
+      updateTimerDisplay();
+
+      activeExam.timerInterval = setInterval(() => {
+        if (!activeExam.inProgress) {
+          clearInterval(activeExam.timerInterval);
+          return;
+        }
+        activeExam.remainingSeconds--;
+        updateTimerDisplay();
+
+        if (activeExam.remainingSeconds <= 0) {
+          clearInterval(activeExam.timerInterval);
+          finalizeAndSubmitExam("Time Expired (Auto-Submitted)");
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const sec = Math.max(0, activeExam.remainingSeconds);
+      const mins = String(Math.floor(sec / 60)).padStart(2, "0");
+      const remSec = String(sec % 60).padStart(2, "0");
+      const timerText = document.getElementById("examTimerText");
+      const timerBox = document.getElementById("examTimerBox");
+      if (timerText) timerText.textContent = `${mins}:${remSec}`;
+
+      if (timerBox) {
+        if (sec <= 30) {
+          timerBox.className = "flex items-center gap-2 px-4 py-2 rounded-xl border-2 font-mono text-lg sm:text-xl font-extrabold shadow timer-urgent";
+        } else {
+          timerBox.className = "flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white font-mono text-lg sm:text-xl font-extrabold shadow";
+        }
+      }
+    }
+
+    function setupAntiCheatingListeners() {
+      document.addEventListener("visibilitychange", () => {
+        if (!activeExam.inProgress || activeExam.submitting) return;
+        if (document.hidden) {
+          activeExam.tabWarnings++;
+          if (activeExam.tabWarnings === 1) {
+            document.getElementById("tabWarningBanner").classList.remove("hidden");
+            showToast("⚠️ മുന്നറിയിപ്പ്: പരീക്ഷ നടക്കുമ്പോൾ മറ്റൊരു ടാബിലേക്കോ ആപ്പിലേക്കോ മാറാൻ പാടില്ല!", "warning");
+          } else if (activeExam.tabWarnings >= 2) {
+            finalizeAndSubmitExam("Tab Switch Violation (Auto-Submitted)");
+          }
+        }
+      });
+    }
+
+    function confirmManualSubmit() {
+      const answeredCount = Object.keys(activeExam.answers).length;
+      const total = activeExam.questions.length;
+      const msg =
+        answeredCount < total
+          ? `നിങ്ങൾ ${total} ചോദ്യങ്ങളിൽ ${answeredCount} എണ്ണത്തിന് മാത്രമാണ് ഉത്തരം നൽകിയിട്ടുള്ളത്. ഇപ്പോൾ തന്നെ സബ്മിറ്റ് ചെയ്യണമോ?`
+          : `എല്ലാ ${total} ചോദ്യങ്ങൾക്കും ഉത്തരം നൽകിയിട്ടുണ്ട്. പരീക്ഷ സബ്മിറ്റ് ചെയ്യട്ടെ?`;
+
+      showConfirmDialog("പരീക്ഷ സമർപ്പിക്കുക (Submit Exam)", msg, () => {
+        finalizeAndSubmitExam("Completed");
+      });
+    }
+
+    async function finalizeAndSubmitExam(submissionMode) {
+      if (activeExam.submitting) return;
+      activeExam.submitting = true;
+      activeExam.inProgress = false;
+      if (activeExam.timerInterval) clearInterval(activeExam.timerInterval);
+
+      // Calculate score
+      let earnedScore = 0;
+      let maxMarks = 0;
+      activeExam.questions.forEach((q, idx) => {
+        const qMarks = Number(q.marks) || 0;
+        maxMarks += qMarks;
+        if (activeExam.answers[idx] === Number(q.correctIndex)) {
+          earnedScore += qMarks;
+        }
+      });
+
+      const elapsedSec = Math.max(1, Math.min(activeExam.totalSeconds, Math.round((Date.now() - activeExam.startTimeMs) / 1000)));
+      const now = new Date();
+      const st = activeExam.student;
+
+      const finalRecord = {
+        dateStr: getTodayDateStr(),
+        quizSessionId: appState.settings.quizSessionId,
+        studentId: st.id,
+        name: st.name,
+        category: st.category,
+        team: st.team,
+        batch: st.batch,
+        score: earnedScore,
+        maxMarks: maxMarks,
+        timeTakenSeconds: elapsedSec,
+        submittedAtFormatted: format12HourClock(now),
+        mode: submissionMode
+      };
+
+      // Update local state
+      appState.sessionSubmissions = appState.sessionSubmissions.filter(
+        s => !(String(s.studentId).toUpperCase() === st.id && String(s.quizSessionId) === appState.settings.quizSessionId)
+      );
+      appState.sessionSubmissions.push(finalRecord);
+
+      appState.historyLogs = appState.historyLogs.filter(
+        h => !(String(h.studentId).toUpperCase() === st.id && String(h.quizSessionId) === appState.settings.quizSessionId)
+      );
+      appState.historyLogs.push(finalRecord);
+      saveLocalState();
+
+      // Push completed result to Google Sheet
+      await postToGoogleSheet({
+        action: "submitResult",
+        result: finalRecord
+      });
+
+      // Render Receipt Screen (Zero answers shown!)
+      document.getElementById("receiptModeBadge").textContent = submissionMode;
+      document.getElementById("receiptStudentInfo").textContent = `${st.id} • ${st.name} (${st.category} • ${st.team})`;
+      document.getElementById("receiptScoreText").textContent = `${earnedScore} / ${maxMarks}`;
+      document.getElementById("receiptTimeText").textContent = formatDurationSeconds(elapsedSec);
+
+      navigateTo("submitted");
+      refreshHomeView();
+    }
+
+    function formatDurationSeconds(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+    }
+
+    // ==================== WEEKLY CATEGORY TOPPERS & LEADERBOARD ====================
+    function getWeekStartDateStr() {
+      const now = new Date();
+      const day = now.getDay(); // 0=Sun ... 6=Sat
+      const diffToSat = day === 6 ? 0 : day + 1;
+      const sat = new Date(now);
+      sat.setDate(now.getDate() - diffToSat);
+      return `${sat.getFullYear()}-${String(sat.getMonth() + 1).padStart(2, "0")}-${String(sat.getDate()).padStart(2, "0")}`;
+    }
+
+    function computeWeeklyCategoryWinners() {
+      const weekStart = getWeekStartDateStr();
+      const categories = ["Senior", "Junior", "Sub Junior"];
+      const winners = {};
+
+      categories.forEach(cat => {
+        const studentTotals = new Map();
+        STUDENTS.filter(s => s.category === cat).forEach(s => {
+          studentTotals.set(s.id, {
+            student: s,
+            totalScore: 0,
+            totalTime: 0,
+            attempts: 0
+          });
+        });
+
+        appState.historyLogs.forEach(log => {
+          if (log.category === cat && log.mode !== "UNLOCKED" && log.mode !== "IN_PROGRESS" && log.dateStr >= weekStart) {
+            const entry = studentTotals.get(String(log.studentId).toUpperCase());
+            if (entry) {
+              entry.totalScore += Number(log.score) || 0;
+              entry.totalTime += Number(log.timeTakenSeconds) || 0;
+              entry.attempts += 1;
+            }
+          }
+        });
+
+        const ranked = Array.from(studentTotals.values())
+          .filter(item => item.attempts > 0)
+          .sort((a, b) => {
+            if (b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
+            return a.totalTime - b.totalTime; // Fastest time wins tie-breaker
+          });
+
+        winners[cat] = ranked.length > 0 ? ranked[0] : null;
+      });
+
+      return winners;
+    }
+
+    function renderHomeWeeklyToppers() {
+      const container = document.getElementById("homeWeeklyToppersContainer");
+      if (!container) return;
+      const winners = computeWeeklyCategoryWinners();
+      const categories = [
+        { key: "Senior", badge: "bg-indigo-100 text-indigo-800", icon: "fa-medal text-indigo-600" },
+        { key: "Junior", badge: "bg-emerald-100 text-emerald-800", icon: "fa-award text-emerald-600" },
+        { key: "Sub Junior", badge: "bg-amber-100 text-amber-800", icon: "fa-star text-amber-500" }
+      ];
+
+      container.innerHTML = categories
+        .map(c => {
+          const w = winners[c.key];
+          if (!w) {
+            return `
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${c.badge}">${c.key}</span>
+                  <div class="text-xs text-slate-400 font-medium mt-1">Awaiting this week's quiz results...</div>
+                </div>
+                <i class="fa-solid ${c.icon} text-xl opacity-30"></i>
+              </div>
+            `;
+          }
+          return `
+            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-50/80 to-white border border-amber-200 flex items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${c.badge}">${c.key}</span>
+                  <span class="text-[11px] font-bold text-slate-500">${w.student.id} &bull; ${w.student.team}</span>
+                </div>
+                <div class="text-sm font-extrabold text-slate-900 mt-1">${w.student.name}</div>
+                <div class="text-xs text-emerald-700 font-bold mt-0.5">
+                  Total: ${w.totalScore} Marks &bull; ${formatDurationSeconds(w.totalTime)}
+                </div>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0 shadow-sm">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderLeaderboardView() {
+      // Top Weekly Cards
+      const cardsWrap = document.getElementById("leaderboardWeeklyCards");
+      const winners = computeWeeklyCategoryWinners();
+      cardsWrap.innerHTML = ["Senior", "Junior", "Sub Junior"]
+        .map(cat => {
+          const w = winners[cat];
+          return `
+            <div class="rounded-2xl p-4 bg-gradient-to-br from-emerald-900 to-teal-900 text-white shadow-md">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-lg bg-white/15 text-xs font-bold text-amber-300">${cat} Champion</span>
+                <i class="fa-solid fa-crown text-amber-400"></i>
+              </div>
+              ${
+                w
+                  ? `<div class="mt-3">
+                      <div class="text-base font-extrabold truncate">${w.student.name}</div>
+                      <div class="text-xs text-emerald-200">${w.student.id} &bull; ${w.student.team} (${w.student.batch})</div>
+                      <div class="mt-2 pt-2 border-t border-white/15 flex justify-between text-xs font-bold">
+                        <span>Score: ${w.totalScore}</span>
+                        <span>Time: ${formatDurationSeconds(w.totalTime)}</span>
+                      </div>
+                    </div>`
+                  : `<div class="mt-4 text-xs text-emerald-200/80">No completed attempts yet this week.</div>`
+              }
+            </div>
+          `;
+        })
+        .join("");
+
+      // Filter Table
+      const scope = document.getElementById("lbScopeFilter").value;
+      const catFilter = document.getElementById("lbCategoryFilter").value;
+      const teamFilter = document.getElementById("lbTeamFilter").value;
+      const batchFilter = document.getElementById("lbBatchFilter").value;
+
+      const sourceLogs =
+        scope === "today"
+          ? appState.sessionSubmissions.filter(s => String(s.quizSessionId) === appState.settings.quizSessionId && s.mode !== "UNLOCKED")
+          : appState.historyLogs.filter(h => h.dateStr >= getWeekStartDateStr() && h.mode !== "UNLOCKED");
+
+      const agg = new Map();
+      sourceLogs.forEach(item => {
+        const sid = String(item.studentId).toUpperCase();
+        const stObj = STUDENTS.find(s => s.id === sid);
+        if (!stObj) return;
+        if (!agg.has(sid)) {
+          agg.set(sid, {
+            student: stObj,
+            score: 0,
+            time: 0,
+            attempts: 0
+          });
+        }
+        const rec = agg.get(sid);
+        rec.score += Number(item.score) || 0;
+        rec.time += Number(item.timeTakenSeconds) || 0;
+        rec.attempts += 1;
+      });
+
+      let rows = Array.from(agg.values());
+      if (catFilter !== "ALL") rows = rows.filter(r => r.student.category === catFilter);
+      if (teamFilter !== "ALL") rows = rows.filter(r => r.student.team === teamFilter);
+      if (batchFilter !== "ALL") rows = rows.filter(r => r.student.batch === batchFilter);
+
+      rows.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.time - b.time;
+      });
+
+      const tbody = document.getElementById("leaderboardTableBody");
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400 font-medium">No results match the selected filters yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows
+        .map((r, idx) => {
+          const rankBadge =
+            idx === 0
+              ? `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-extrabold">#1 🥇</span>`
+              : idx === 1
+              ? `<span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-800 font-extrabold">#2 🥈</span>`
+              : idx === 2
+              ? `<span class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-800 font-extrabold">#3 🥉</span>`
+              : `<span class="font-bold text-slate-500">#${idx + 1}</span>`;
+          const streak = calculateStudentStreak(r.student.id);
+
+          return `
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-3 px-4">${rankBadge}</td>
+              <td class="py-3 px-4">
+                <div class="font-bold text-slate-900">${r.student.name}</div>
+                <div class="text-[11px] text-slate-500 font-semibold">${r.student.id}</div>
+              </td>
+              <td class="py-3 px-4 font-semibold text-emerald-800">${r.student.category}</td>
+              <td class="py-3 px-4">
+                <div class="font-medium text-slate-800">${r.student.team}</div>
+                <div class="text-[11px] text-slate-500">${r.student.batch}</div>
+              </td>
+              <td class="py-3 px-4 text-center font-bold text-amber-600">🔥 ${streak}</td>
+              <td class="py-3 px-4 text-right font-extrabold text-emerald-700">${r.score}</td>
+              <td class="py-3 px-4 text-right font-mono text-slate-600">${formatDurationSeconds(r.time)}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    // ==================== ADMIN LOGIN & DASHBOARD ====================
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById("adminUserInput").value.trim();
+      const pass = document.getElementById("adminPassInput").value.trim();
+      if (user === "admin" && pass === "admin123") {
+        isAdminLoggedIn = true;
+        showToast("Admin login successful!", "success");
+        navigateTo("adminDashboard");
+        syncWithGoogleSheet(false);
+      } else {
+        showToast("Invalid Admin ID or Password!", "error");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      navigateTo("home");
+    }
+
+    function switchAdminTab(tabName) {
+      const tabs = ["Questions", "Results", "Settings", "Sync"];
+      tabs.forEach(t => {
+        document.getElementById(`adminTab${t}`).classList.add("hidden");
+        const btn = document.getElementById(`tabBtn${t}`);
+        btn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
+      });
+
+      const cap = tabName.charAt(0).toUpperCase() + tabName.slice(1);
+      document.getElementById(`adminTab${cap}`).classList.remove("hidden");
+      document.getElementById(`tabBtn${cap}`).className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white transition";
+
+      if (tabName === "results") renderAdminSubmissionsTable();
+    }
+
+    function refreshAdminDashboard() {
+      const totalMarks = appState.questions.reduce((s, q) => s + (Number(q.marks) || 0), 0);
+      const activeSubs = appState.sessionSubmissions.filter(
+        s => String(s.quizSessionId) === appState.settings.quizSessionId && s.mode !== "UNLOCKED"
+      );
+
+      document.getElementById("adminLiveSubCount").textContent = `${activeSubs.length} / ${STUDENTS.length}`;
+      document.getElementById("adminQuestionCountCard").textContent = `${appState.questions.length} (${totalMarks} Marks)`;
+      document.getElementById("adminSessionIdCard").textContent = appState.settings.quizSessionId;
+      document.getElementById("activeQCountHeader").textContent = appState.questions.length;
+
+      document.getElementById("settingQuizTitle").value = appState.settings.title;
+      document.getElementById("settingDuration").value = appState.settings.durationMinutes;
+      document.getElementById("settingIsActive").value = String(appState.settings.isActive);
+      document.getElementById("settingWebhookUrl").value = appState.settings.webhookUrl || DEFAULT_SCRIPT_URL;
+
+      renderAdminQuestionsList();
+      renderAdminSubmissionsTable();
+    }
+
+    // ==================== SMART BULK QUESTION IMPORTER ====================
+    function insertBulkTemplate() {
+      const sample = `1. ഇന്ത്യൻ ഭരണഘടനയുടെ ശില്പി ആര്?
+A) ജവഹർലാൽ നെഹ്റു
+B) ഡോ. ബി.ആർ. അംബേദ്കർ
+C) മഹാത്മാഗാന്ധി
+D) സർദാർ പട്ടേൽ
+Ans: B
+
+2. കേരളത്തിലെ ഏറ്റവും നീളം കൂടിയ നദി ഏത്?
+A) ഭാരതപ്പുഴ
+B) പമ്പ
+C) പെരിയാർ
+D) ചാലിയാർ
+Ans: C`;
+      document.getElementById("bulkQuestionTextarea").value = sample;
+    }
+
+    async function parseAndImportBulkQuestions() {
+      const rawText = document.getElementById("bulkQuestionTextarea").value.trim();
+      if (!rawText) {
+        showToast("ദയവായി ചോദ്യങ്ങൾ ടെക്സ്റ്റ് ബോക്സിൽ പേസ്റ്റ് ചെയ്യുക.", "error");
+        return;
+      }
+
+      const defaultMarks = parseFloat(document.getElementById("bulkDefaultMarks").value) || 2.5;
+      const replaceExisting = document.getElementById("bulkReplaceToggle").checked;
+
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+      const parsedQuestions = [];
+      let currentQ = null;
+
+      const letterToIndex = { A: 0, B: 1, C: 2, D: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+
+      lines.forEach(line => {
+        // Match Option line: A) ..., a. ..., (A) ..., [A] ...
+        const optMatch = line.match(/^[\(\[]?([A-Da-d])[\)\.\:\-]\s*(.+)$/);
+        // Match Answer line: Ans: B, Answer: B, ഉത്തരം: B
+        const ansMatch = line.match(/^(?:Ans|Answer|Correct|ഉത്തരം)\s*[\:\-\=]?\s*[\(\[]?([A-Da-d1-4])[\)\]]?/i);
+
+        if (ansMatch && currentQ) {
+          const key = ansMatch[1].toUpperCase();
+          if (letterToIndex[key] !== undefined) {
+            currentQ.correctIndex = letterToIndex[key];
+          }
+        } else if (optMatch && currentQ) {
+          const idx = letterToIndex[optMatch[1].toUpperCase()];
+          if (idx !== undefined) {
+            currentQ.options[idx] = optMatch[2].trim();
+          }
+        } else {
+          // Start of a new question (strip leading "1.", "Q1:", "1)" etc.)
+          if (currentQ && currentQ.text && currentQ.options.filter(Boolean).length >= 2) {
+            parsedQuestions.push(currentQ);
+          }
+          const cleanQuestionText = line.replace(/^(?:Q\s*)?\d+[\.\)\:\-]\s*/i, "").trim();
+          currentQ = {
+            id: `q_${Date.now()}_${parsedQuestions.length + 1}`,
+            text: cleanQuestionText,
+            options: ["", "", "", ""],
+            correctIndex: 0,
+            marks: defaultMarks
+          };
+        }
+      });
+
+      if (currentQ && currentQ.text && currentQ.options.filter(Boolean).length >= 2) {
+        parsedQuestions.push(currentQ);
+      }
+
+      if (parsedQuestions.length === 0) {
+        showToast("ചോദ്യങ്ങൾ വേർതിരിച്ചെടുക്കാൻ സാധിച്ചില്ല. ഫോർമാറ്റ് പരിശോധിക്കുക.", "error");
+        return;
+      }
+
+      if (replaceExisting) {
+        appState.questions = parsedQuestions;
+      } else {
+        appState.questions = [...appState.questions, ...parsedQuestions];
+      }
+
+      saveLocalState();
+      refreshAllViews();
+      document.getElementById("bulkQuestionTextarea").value = "";
+
+      showToast(`Importing & syncing ${parsedQuestions.length} questions to Google Sheet...`, "info");
+      await postToGoogleSheet({
+        action: "saveQuestions",
+        questions: appState.questions,
+        settings: appState.settings
+      });
+      showToast(`✅ ${parsedQuestions.length} ചോദ്യങ്ങൾ വിജയകരമായി Google Sheet-ലേക്ക് അപ്‌ഡേറ്റ് ചെയ്തു!`, "success");
+    }
+
+    function renderAdminQuestionsList() {
+      const wrap = document.getElementById("adminQuestionsList");
+      if (!wrap) return;
+      if (appState.questions.length === 0) {
+        wrap.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 border border-dashed border-slate-300 rounded-2xl">No active questions.</div>`;
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      wrap.innerHTML = appState.questions
+        .map((q, idx) => {
+          return `
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="text-xs font-bold text-slate-900 ml-text">
+                  <span class="text-emerald-700">Q${idx + 1}.</span> ${escapeHtml(q.text)}
+                </div>
+                <button onclick="deleteSingleQuestion(${idx})" class="text-red-500 hover:text-red-700 text-xs px-1.5" title="Delete">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+                ${q.options
+                  .map(
+                    (opt, oIdx) => `
+                  <div class="px-2 py-1 rounded-lg ${
+                    oIdx === Number(q.correctIndex)
+                      ? "bg-emerald-100 text-emerald-900 font-bold border border-emerald-300"
+                      : "bg-white text-slate-600 border border-slate-200"
+                  } truncate">
+                    ${letters[oIdx]}) ${escapeHtml(opt)}
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    async function deleteSingleQuestion(idx) {
+      appState.questions.splice(idx, 1);
+      saveLocalState();
+      refreshAllViews();
+      await postToGoogleSheet({
+        action: "saveQuestions",
+        questions: appState.questions,
+        settings: appState.settings
+      });
+      showToast("Question deleted & synced to Sheet.", "info");
+    }
+
+    function openAddSingleQuestionModal() {
+      const backdrop = document.getElementById("customModalBackdrop");
+      document.getElementById("modalIconWrap").className = "w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shrink-0";
+      document.getElementById("modalIcon").className = "fa-solid fa-plus";
+      document.getElementById("modalTitle").textContent = "Add New Question";
+      document.getElementById("modalMessage").innerHTML = `
+        <div class="space-y-2.5 mt-2 text-left">
+          <input id="sqText" type="text" placeholder="Question text..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
+          <input id="sqOpt0" type="text" placeholder="Option A" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          <input id="sqOpt1" type="text" placeholder="Option B" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          <input id="sqOpt2" type="text" placeholder="Option C" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          <input id="sqOpt3" type="text" placeholder="Option D" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="sqCorrect" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">
+              <option value="0">Correct: Option A</option>
+              <option value="1">Correct: Option B</option>
+              <option value="2">Correct: Option C</option>
+              <option value="3">Correct: Option D</option>
+            </select>
+            <input id="sqMarks" type="number" step="0.5" value="2.5" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+          </div>
+        </div>
+      `;
+      document.getElementById("modalActions").innerHTML = `
+        <button onclick="closeCustomModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+        <button onclick="saveSingleModalQuestion()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">Add &amp; Sync</button>
+      `;
+      backdrop.classList.remove("hidden");
+      backdrop.classList.add("flex");
+    }
+
+    async function saveSingleModalQuestion() {
+      const text = document.getElementById("sqText").value.trim();
+      const opts = [
+        document.getElementById("sqOpt0").value.trim(),
+        document.getElementById("sqOpt1").value.trim(),
+        document.getElementById("sqOpt2").value.trim(),
+        document.getElementById("sqOpt3").value.trim()
+      ];
+      const correctIndex = parseInt(document.getElementById("sqCorrect").value, 10) || 0;
+      const marks = parseFloat(document.getElementById("sqMarks").value) || 2.5;
+
+      if (!text || opts.some(o => !o)) {
+        showToast("Please fill question and all 4 options.", "error");
+        return;
+      }
+
+      appState.questions.push({
+        id: `q_${Date.now()}`,
+        text,
+        options: opts,
+        correctIndex,
+        marks
+      });
+      closeCustomModal();
+      saveLocalState();
+      refreshAllViews();
+      await postToGoogleSheet({
+        action: "saveQuestions",
+        questions: appState.questions,
+        settings: appState.settings
+      });
+      showToast("Question added & synced to Sheet!", "success");
+    }
+
+    // ==================== LIVE SUBMISSIONS, RE-ATTEMPT & MARK EDITING ====================
+    function renderAdminSubmissionsTable() {
+      const tbody = document.getElementById("adminSubmissionsTableBody");
+      if (!tbody) return;
+
+      const activeSubs = appState.sessionSubmissions
+        .filter(s => String(s.quizSessionId) === appState.settings.quizSessionId && s.mode !== "UNLOCKED")
+        .sort((a, b) => (b.score - a.score) || (a.timeTakenSeconds - b.timeTakenSeconds));
+
+      if (activeSubs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">No students have started or submitted in session <strong>${appState.settings.quizSessionId}</strong> yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = activeSubs
+        .map(sub => {
+          const isInProgress = sub.mode === "IN_PROGRESS";
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-3">
+                <div class="font-bold text-slate-900">${sub.name}</div>
+                <div class="text-[11px] font-bold text-emerald-700">${sub.studentId}</div>
+              </td>
+              <td class="py-3 px-3">
+                <div class="font-semibold text-slate-800">${sub.category}</div>
+                <div class="text-[11px] text-slate-500">${sub.team} (${sub.batch})</div>
+              </td>
+              <td class="py-3 px-3">
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${
+                  isInProgress ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"
+                }">
+                  ${sub.mode}
+                </span>
+              </td>
+              <td class="py-3 px-3 font-extrabold text-slate-900">${sub.score} / ${sub.maxMarks}</td>
+              <td class="py-3 px-3 font-mono text-xs text-slate-600">${formatDurationSeconds(sub.timeTakenSeconds || 0)}</td>
+              <td class="py-3 px-3 text-xs text-slate-600">${sub.submittedAtFormatted || "-"}</td>
+              <td class="py-3 px-3 text-right space-x-1 whitespace-nowrap">
+                <button onclick="openEditMarkModal('${sub.studentId}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold" title="Edit Marks">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button onclick="confirmAllowReattempt('${sub.studentId}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold" title="Unlock & Allow Re-attempt across all devices">
+                  <i class="fa-solid fa-unlock mr-1"></i>Allow Re-attempt
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function confirmAllowReattempt(studentId) {
+      showConfirmDialog(
+        "Allow Re-attempt (വീണ്ടും എഴുതാൻ അനുവദിക്കുക)",
+        `${studentId}-ന്റെ ക്ലൗഡ് ലോക്ക് നീക്കം ചെയ്ത് വീണ്ടും പരീക്ഷ എഴുതാൻ അനുവദിക്കട്ടെ?`,
+        async () => {
+          const activeSid = appState.settings.quizSessionId;
+          appState.sessionSubmissions = appState.sessionSubmissions.filter(
+            s => !(String(s.studentId).toUpperCase() === studentId && String(s.quizSessionId) === activeSid)
+          );
+          appState.historyLogs = appState.historyLogs.filter(
+            h => !(String(h.studentId).toUpperCase() === studentId && String(h.quizSessionId) === activeSid)
+          );
+          saveLocalState();
+          refreshAllViews();
+
+          await postToGoogleSheet({
+            action: "allowReattempt",
+            quizSessionId: activeSid,
+            studentId: studentId
+          });
+          showToast(`🔓 ${studentId}-ന് വീണ്ടും പരീക്ഷ എഴുതാനുള്ള അനുമതി നൽകി!`, "success");
+        }
+      );
+    }
+
+    function openEditMarkModal(studentId) {
+      const sub = appState.sessionSubmissions.find(
+        s => String(s.studentId).toUpperCase() === studentId && String(s.quizSessionId) === appState.settings.quizSessionId
+      );
+      if (!sub) return;
+
+      const backdrop = document.getElementById("customModalBackdrop");
+      document.getElementById("modalIconWrap").className = "w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-lg shrink-0";
+      document.getElementById("modalIcon").className = "fa-solid fa-pen-to-square";
+      document.getElementById("modalTitle").textContent = `Edit Score: ${sub.name} (${sub.studentId})`;
+      document.getElementById("modalMessage").innerHTML = `
+        <div class="mt-2">
+          <label class="block text-xs font-bold text-slate-600 mb-1">New Score (Max: ${sub.maxMarks})</label>
+          <input id="editScoreInput" type="number" step="0.5" value="${sub.score}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
+        </div>
+      `;
+      document.getElementById("modalActions").innerHTML = `
+        <button onclick="closeCustomModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+        <button onclick="saveEditedMark('${studentId}')" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">Update &amp; Sync</button>
+      `;
+      backdrop.classList.remove("hidden");
+      backdrop.classList.add("flex");
+    }
+
+    async function saveEditedMark(studentId) {
+      const newVal = parseFloat(document.getElementById("editScoreInput").value);
+      if (isNaN(newVal)) return;
+      const activeSid = appState.settings.quizSessionId;
+      const sub = appState.sessionSubmissions.find(
+        s => String(s.studentId).toUpperCase() === studentId && String(s.quizSessionId) === activeSid
+      );
+      if (sub) {
+        sub.score = newVal;
+        sub.mode = "COMPLETED (Edited)";
+        const hist = appState.historyLogs.find(
+          h => String(h.studentId).toUpperCase() === studentId && String(h.quizSessionId) === activeSid
+        );
+        if (hist) {
+          hist.score = newVal;
+          hist.mode = "COMPLETED (Edited)";
+        }
+        saveLocalState();
+        refreshAllViews();
+        closeCustomModal();
+        await postToGoogleSheet({ action: "submitResult", result: sub });
+        showToast(`Score updated to ${newVal} & synced to Sheet!`, "success");
+      }
+    }
+
+    function exportResultsCSV() {
+      const activeSid = appState.settings.quizSessionId;
+      const rows = appState.sessionSubmissions.filter(s => String(s.quizSessionId) === activeSid);
+      if (rows.length === 0) {
+        showToast("No submissions to export.", "warning");
+        return;
+      }
+      const header = ["Date", "SessionID", "StudentID", "Name", "Category", "Team", "Batch", "Score", "MaxMarks", "TimeTakenSec", "SubmittedAt", "Status"];
+      const csvLines = [header.join(",")];
+      rows.forEach(r => {
+        csvLines.push(
+          [
+            r.dateStr,
+            r.quizSessionId,
+            r.studentId,
+            `"${r.name}"`,
+            r.category,
+            `"${r.team}"`,
+            r.batch,
+            r.score,
+            r.maxMarks,
+            r.timeTakenSeconds,
+            `"${r.submittedAtFormatted}"`,
+            `"${r.mode}"`
+          ].join(",")
+        );
+      });
+      const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `Isha_Quiz_${activeSid}_${getTodayDateStr()}.csv`;
+      link.click();
+    }
+
+    // ==================== SETTINGS & DAILY SESSION RESET ====================
+    async function saveQuizSettings() {
+      appState.settings.title = document.getElementById("settingQuizTitle").value.trim() || "Daily Newspaper & General Knowledge Quiz";
+      appState.settings.durationMinutes = parseInt(document.getElementById("settingDuration").value, 10) || 5;
+      appState.settings.isActive = document.getElementById("settingIsActive").value === "true";
+      saveLocalState();
+      refreshAllViews();
+      await postToGoogleSheet({
+        action: "saveSettings",
+        settings: appState.settings
+      });
+      showToast("Settings saved & synced to Google Sheet!", "success");
+    }
+
+    function confirmArchiveAndResetSession() {
+      showConfirmDialog(
+        "Start New Quiz Session",
+        "പുതിയ സെഷൻ ആരംഭിക്കുമ്പോൾ എല്ലാ 28 വിദ്യാർത്ഥികളുടെയും നിലവിലുള്ള അറ്റംപ്റ്റ് ലോക്കുകൾ നീങ്ങുകയും പുതിയ ക്വിസ് എഴുതാൻ സാധിക്കുകയും ചെയ്യും. തുടരണമോ?",
+        async () => {
+          const newSessionId = `SES-${Date.now().toString().slice(-5)}`;
+          appState.settings.quizSessionId = newSessionId;
+          appState.sessionSubmissions = [];
+          saveLocalState();
+          refreshAllViews();
+
+          await postToGoogleSheet({
+            action: "resetSession",
+            settings: appState.settings
+          });
+          showToast(`✅ പുതിയ സെഷൻ (${newSessionId}) ആരംഭിച്ചു! എല്ലാ കുട്ടികൾക്കും ഇനി ക്വിസ് എഴുതാം.`, "success");
+        }
+      );
+    }
+
+    function saveWebhookUrl() {
+      const val = document.getElementById("settingWebhookUrl").value.trim();
+      if (!val) return;
+      appState.settings.webhookUrl = val;
+      saveLocalState();
+      syncWithGoogleSheet(true);
+    }
+
+    function copyAppsScriptCode() {
+      const code = document.getElementById("appsScriptCodeBlock").textContent;
+      const ta = document.createElement("textarea");
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("Code.gs copied to clipboard!", "success");
+    }
+
+    // ==================== UI HELPERS (MODALS & TOASTS) ====================
+    function showConfirmDialog(title, message, onConfirm) {
+      const backdrop = document.getElementById("customModalBackdrop");
+      document.getElementById("modalIconWrap").className = "w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0";
+      document.getElementById("modalIcon").className = "fa-solid fa-triangle-exclamation";
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+
+      const actions = document.getElementById("modalActions");
+      actions.innerHTML = "";
+
+      const cancelBtn = document.createElement("button");
+      cancelBtn.className = "px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold";
+      cancelBtn.textContent = "Cancel";
+      cancelBtn.onclick = closeCustomModal;
+
+      const okBtn = document.createElement("button");
+      okBtn.className = "px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold";
+      okBtn.textContent = "Confirm";
+      okBtn.onclick = () => {
+        closeCustomModal();
+        onConfirm();
+      };
+
+      actions.appendChild(cancelBtn);
+      actions.appendChild(okBtn);
+
+      backdrop.classList.remove("hidden");
+      backdrop.classList.add("flex");
+    }
+
+    function closeCustomModal() {
+      const backdrop = document.getElementById("customModalBackdrop");
+      backdrop.classList.add("hidden");
+      backdrop.classList.remove("flex");
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const colors = {
+        success: "bg-emerald-900 border-emerald-700 text-white",
+        error: "bg-red-700 border-red-500 text-white",
+        warning: "bg-amber-600 border-amber-400 text-white",
+        info: "bg-slate-900 border-slate-700 text-white"
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all ml-text ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i class="fa-solid fa-circle-info shrink-0"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
