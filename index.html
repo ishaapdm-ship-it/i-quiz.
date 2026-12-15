@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Isha-athussunna Dawa Dars | Online Quiz Portal</title>
+  <title>i-Quest | Isha-athussunna Dawa Dars Smart Exam &amp; Quiz Portal</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Poppins (English) & Manjari (Malayalam) -->
@@ -74,11 +74,11 @@
           <i class="fa-solid fa-book-quran"></i>
         </div>
         <div>
-          <h1 class="text-sm sm:text-lg font-bold tracking-tight leading-tight text-white ml-text">
-            ഇശാഅത്തുസ്സുന്ന ദഅ്‌വ ദർസ് ഓൺലൈൻ ക്വിസ് പോർട്ടൽ
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-tight text-white">
+            i-Quest <span class="text-emerald-300 font-semibold text-xs sm:text-sm">| Isha-athussunna Dawa Dars</span>
           </h1>
-          <p class="text-[11px] sm:text-xs text-emerald-300 font-medium tracking-wide">
-            Isha-athussunna Dawa Dars &bull; Newspaper &amp; GK Assessment
+          <p class="text-[11px] sm:text-xs text-amber-300 font-medium tracking-wide">
+            Smart Exam &amp; Quiz Portal
           </p>
         </div>
       </div>
@@ -136,8 +136,47 @@
 
     <!-- ==================== VIEW 1: STUDENT HOME & LOGIN ==================== -->
     <section id="viewHome" class="space-y-6">
+      <!-- 4-Category Portal Switcher -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <button onclick="selectPortalCategory('Daily Quiz')" id="catCardDaily" class="portal-cat-card text-left p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-900 text-white shadow-md transition">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-amber-300 text-base"><i class="fa-solid fa-newspaper"></i></span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/30 text-[10px] font-bold uppercase">Live</span>
+          </div>
+          <div class="mt-3 font-extrabold text-sm sm:text-base ml-text">Daily Newspaper Quiz</div>
+          <div class="text-[11px] text-emerald-200 mt-0.5 ml-text">ദിവസേനയുള്ള പത്രവായന ക്വിസ്</div>
+        </button>
+
+        <button onclick="selectPortalCategory('Exam Portal')" id="catCardExam" class="portal-cat-card text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 text-slate-900 shadow-sm transition">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 rounded-xl bg-indigo-100 flex items-center justify-center text-indigo-700 text-base"><i class="fa-solid fa-brain"></i></span>
+            <span id="catBadgeExam" class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-bold">0 Tests</span>
+          </div>
+          <div class="mt-3 font-extrabold text-sm sm:text-base ml-text">Exam Portal (AI Smart)</div>
+          <div class="text-[11px] text-slate-500 mt-0.5 ml-text">MCQ &amp; Descriptive പരീക്ഷകൾ</div>
+        </button>
+
+        <button onclick="selectPortalCategory('Risala Quiz')" id="catCardRisala" class="portal-cat-card text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-400 text-slate-900 shadow-sm transition">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 rounded-xl bg-amber-100 flex items-center justify-center text-amber-700 text-base"><i class="fa-solid fa-book-open-reader"></i></span>
+            <span id="catBadgeRisala" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">0 Tests</span>
+          </div>
+          <div class="mt-3 font-extrabold text-sm sm:text-base ml-text">Risala Quiz</div>
+          <div class="text-[11px] text-slate-500 mt-0.5 ml-text">രിസാല പ്രത്യേക ക്വിസ്</div>
+        </button>
+
+        <button onclick="selectPortalCategory('Book Test')" id="catCardBook" class="portal-cat-card text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-teal-400 text-slate-900 shadow-sm transition">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 rounded-xl bg-teal-100 flex items-center justify-center text-teal-700 text-base"><i class="fa-solid fa-book"></i></span>
+            <span id="catBadgeBook" class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[10px] font-bold">0 Tests</span>
+          </div>
+          <div class="mt-3 font-extrabold text-sm sm:text-base ml-text">Book Test</div>
+          <div class="text-[11px] text-slate-500 mt-0.5 ml-text">പുസ്തക വായന പരീക്ഷ</div>
+        </button>
+      </div>
+
       <!-- Top Status Banner -->
-      <div class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 rounded-3xl p-5 sm:p-8 text-white shadow-xl relative overflow-hidden">
+      <div id="heroBannerBox" class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 rounded-3xl p-5 sm:p-8 text-white shadow-xl relative overflow-hidden transition-all duration-300">
         <div class="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-2">
@@ -148,7 +187,7 @@
             <h2 id="heroQuizTitle" class="text-xl sm:text-3xl font-extrabold tracking-tight ml-text">
               Daily Newspaper &amp; General Knowledge Quiz
             </h2>
-            <p class="text-xs sm:text-sm text-emerald-100/90 ml-text max-w-2xl">
+            <p id="heroQuizSubtitle" class="text-xs sm:text-sm text-emerald-100/90 ml-text max-w-2xl">
               ഓരോ വിദ്യാർത്ഥിക്കും സ്വന്തം ID (ST001 – ST028) ഉപയോഗിച്ച് ഒരു തവണ മാത്രമേ പരീക്ഷ എഴുതാൻ സാധിക്കുകയുള്ളൂ. സമയം: <strong id="heroDurationLabel">5 മിനിറ്റ്</strong> | ആകെ ചോദ്യങ്ങൾ: <strong id="heroQuestionCountLabel">10</strong> | ആകെ മാർക്ക്: <strong id="heroTotalMarksLabel">25</strong>.
             </p>
           </div>
@@ -269,17 +308,36 @@
                 </div>
               </div>
 
-              <!-- Start Quiz Button -->
-              <div class="mt-5">
-                <button
-                  id="startQuizBtn"
-                  onclick="initiateStudentExam()"
-                  class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-base shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <i class="fa-solid fa-play"></i>
-                  <span class="ml-text">പരീക്ഷ ആരംഭിക്കുക (Start Quiz Now)</span>
-                </button>
+            <!-- Daily Quiz Start Button (Shown when Daily Quiz category is active) -->
+            <div id="dailyQuizActionWrap" class="mt-5">
+              <button
+                id="startQuizBtn"
+                onclick="initiateStudentExam()"
+                class="w-full py-4 px-6 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-emerald-700/25 transition flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <i class="fa-solid fa-play"></i>
+                <span class="ml-text">പരീക്ഷ ആരംഭിക്കുക (Start Daily Quiz)</span>
+              </button>
+            </div>
+
+            <!-- Smart Exam / Risala / Book Test Active Tests List -->
+            <div id="smartTestsActionWrap" class="hidden mt-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                <div class="text-xs font-bold text-slate-700 ml-text">
+                  <i class="fa-solid fa-layer-group text-indigo-600 mr-1"></i>
+                  <span id="activeCategoryHeading">Active Tests</span>
+                </div>
+                <select id="studentClassFilter" onchange="renderStudentSmartTests()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                  <option value="ALL">All Classes</option>
+                  <option value="Class 8">Class 8</option>
+                  <option value="Class 9">Class 9</option>
+                  <option value="Class 10">Class 10</option>
+                  <option value="Plus One">Plus One</option>
+                  <option value="Plus Two">Plus Two</option>
+                </select>
               </div>
+              <div id="studentSmartTestsList" class="space-y-3"></div>
+            </div>
             </div>
 
             <!-- Anti-Cheating Instructions Card -->
@@ -428,6 +486,134 @@
       </div>
     </section>
 
+    <!-- ==================== VIEW 3B: SMART EXAM INTERFACE (MCQ & DESCRIPTIVE) ==================== -->
+    <section id="viewSmartExam" class="hidden max-w-3xl mx-auto space-y-4 select-none">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3 sticky top-16 z-30">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-800 font-extrabold text-xs flex items-center justify-center">
+            <span id="smartExamAvatar">ST</span>
+          </div>
+          <div>
+            <h3 id="smartExamStudentName" class="text-sm sm:text-base font-bold text-slate-900 leading-tight">STUDENT</h3>
+            <p id="smartExamTopicMeta" class="text-xs text-slate-500">Exam Portal &bull; Topic</p>
+          </div>
+        </div>
+        <div id="smartExamTimerBox" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white font-mono text-lg sm:text-xl font-extrabold shadow">
+          <i class="fa-solid fa-hourglass-half text-amber-400 text-sm"></i>
+          <span id="smartExamTimerText">15:00</span>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-red-50 border border-red-200 px-4 py-2.5 text-xs text-red-900 flex items-center gap-2 ml-text">
+        <i class="fa-solid fa-shield-halved text-red-600"></i>
+        <span><strong>Strict Exam Mode:</strong> ടാബ്/ആപ്പ് മാറിയാൽ പരീക്ഷ തൽക്ഷണം ലോക്ക് ആകുന്നതാണ്. Copy &amp; Paste ബ്ലോക്ക് ചെയ്തിരിക്കുന്നു.</span>
+      </div>
+
+      <div id="smartExamQuestionsList" class="space-y-4"></div>
+
+      <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p id="smartExamSubmitHint" class="text-xs sm:text-sm text-slate-600 ml-text">
+          എല്ലാ ഉത്തരങ്ങളും പരിശോധിച്ച ശേഷം സബ്മിറ്റ് ബട്ടൺ അമർത്തുക.
+        </p>
+        <button id="smartSubmitBtn" onclick="confirmSmartSubmit()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span class="ml-text">പരീക്ഷ സമർപ്പിക്കുക (Submit Test)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3C: SMART EXAM SUBMITTED & AI FEEDBACK ==================== -->
+    <section id="viewSmartSubmitted" class="hidden max-w-xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-8 text-center space-y-5">
+        <div class="w-20 h-20 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-4xl mx-auto shadow-inner">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div class="space-y-1">
+          <span id="smartReceiptStatusBadge" class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">COMPLETED</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 ml-text pt-1">പരീക്ഷ വിജയകരമായി സമർപ്പിച്ചു!</h2>
+          <p id="smartReceiptStudentInfo" class="text-sm text-slate-600 font-medium"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+          <div class="p-3 bg-white rounded-xl border border-slate-200">
+            <div class="text-xs text-slate-500 font-semibold uppercase">Score Awarded</div>
+            <div id="smartReceiptScoreText" class="text-2xl sm:text-3xl font-extrabold text-indigo-700 mt-1">0 / 10</div>
+          </div>
+          <div class="p-3 bg-white rounded-xl border border-slate-200">
+            <div class="text-xs text-slate-500 font-semibold uppercase">Time Taken</div>
+            <div id="smartReceiptTimeText" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">00m 00s</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 text-left space-y-1">
+          <div class="text-xs font-extrabold uppercase text-indigo-800"><i class="fa-solid fa-sparkles mr-1"></i> Gemini AI Feedback</div>
+          <p id="smartReceiptFeedbackText" class="text-xs sm:text-sm text-indigo-950 ml-text leading-relaxed">-</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button onclick="navigateTo('testResults')" class="flex-1 py-3 px-5 rounded-2xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm shadow transition">
+            <i class="fa-solid fa-clipboard-check mr-1.5"></i> View Test Results
+          </button>
+          <button onclick="navigateTo('home')" class="flex-1 py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+            Back to Home
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3D: TEST RESULTS / MARKLIST TAB ==================== -->
+    <section id="viewTestResults" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 ml-text">
+              <i class="fa-solid fa-clipboard-check text-indigo-600 mr-2"></i>Test Results &amp; AI Marklist
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5 ml-text">
+              Exam Portal, Risala Quiz, Book Test എന്നിവയുടെ മാർക്കുകളും AI ഫീഡ്‌ബാക്കും
+            </p>
+          </div>
+          <button onclick="syncWithGoogleSheet(true)" class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold transition">
+            <i class="fa-solid fa-rotate mr-1"></i> Refresh Results
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+          <select id="trCategoryFilter" onchange="renderTestResultsView()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+            <option value="ALL">All Categories</option>
+            <option value="Exam Portal">Exam Portal</option>
+            <option value="Risala Quiz">Risala Quiz</option>
+            <option value="Book Test">Book Test</option>
+          </select>
+          <select id="trClassFilter" onchange="renderTestResultsView()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+            <option value="ALL">All Classes</option>
+            <option value="All Classes">All Classes</option>
+            <option value="Class 8">Class 8</option>
+            <option value="Class 9">Class 9</option>
+            <option value="Class 10">Class 10</option>
+            <option value="Plus One">Plus One</option>
+            <option value="Plus Two">Plus Two</option>
+          </select>
+          <input type="text" id="trSearchInput" oninput="renderTestResultsView()" placeholder="Search student or topic..." class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-4">Date</th>
+                <th class="py-3 px-4">Student &amp; Class</th>
+                <th class="py-3 px-4">Category &amp; Topic</th>
+                <th class="py-3 px-4 text-right">Score / Total</th>
+                <th class="py-3 px-4">AI Feedback</th>
+              </tr>
+            </thead>
+            <tbody id="testResultsTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== VIEW 4: WEEKLY TOPPERS & LEADERBOARD ==================== -->
     <section id="viewLeaderboard" class="hidden space-y-6">
       <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-5 sm:p-7 space-y-6">
@@ -450,8 +636,12 @@
           <!-- Senior, Junior, Sub Junior Topper Cards -->
         </div>
 
-        <!-- Filter Controls -->
+        <!-- Week Archive Selector & Filters -->
         <div class="flex flex-wrap items-center gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-slate-600"><i class="fa-solid fa-calendar-week text-emerald-700 mr-1"></i>Week:</span>
+            <select id="lbWeekFilter" onchange="renderLeaderboardView()" class="px-3 py-1.5 rounded-xl border border-emerald-300 text-xs font-bold bg-emerald-50 text-emerald-900"></select>
+          </div>
           <select id="lbScopeFilter" onchange="renderLeaderboardView()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800">
             <option value="today">Current Quiz Session</option>
             <option value="weekly">This Week (Cumulative)</option>
@@ -502,6 +692,26 @@
               <!-- Rows injected dynamically -->
             </tbody>
           </table>
+        </div>
+
+        <!-- Weekly Champions Hall of Fame (All Past Weeks) -->
+        <div class="pt-4 border-t border-slate-200 space-y-3">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 ml-text">
+            <i class="fa-solid fa-award text-amber-500 mr-1.5"></i>മുൻ ആഴ്ചകളിലെ വിജയികൾ (Weekly Champions Archive)
+          </h3>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-emerald-950 text-white text-xs uppercase tracking-wider">
+                  <th class="py-2.5 px-4">Week Range</th>
+                  <th class="py-2.5 px-4">Senior Champion</th>
+                  <th class="py-2.5 px-4">Junior Champion</th>
+                  <th class="py-2.5 px-4">Sub Junior Champion</th>
+                </tr>
+              </thead>
+              <tbody id="weeklyArchiveTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -559,17 +769,29 @@
       <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 px-4 py-3 text-white">
           <div class="flex flex-wrap gap-1.5">
-            <button onclick="switchAdminTab('questions')" id="tabBtnQuestions" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white transition">
-              <i class="fa-solid fa-list-check mr-1.5"></i>Manage Questions
+            <button onclick="openAdminCategoryCreator('Exam Portal')" id="tabBtnCatExam" class="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">
+              <i class="fa-solid fa-brain mr-1"></i>Exam Portal
             </button>
-            <button onclick="switchAdminTab('results')" id="tabBtnResults" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
-              <i class="fa-solid fa-users-viewfinder mr-1.5"></i>Live Results &amp; Locks
+            <button onclick="openAdminCategoryCreator('Risala Quiz')" id="tabBtnCatRisala" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-amber-300 hover:bg-amber-700 hover:text-white transition">
+              <i class="fa-solid fa-book-open-reader mr-1"></i>Risala Quiz
             </button>
-            <button onclick="switchAdminTab('settings')" id="tabBtnSettings" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
-              <i class="fa-solid fa-sliders mr-1.5"></i>Quiz Settings &amp; Reset
+            <button onclick="openAdminCategoryCreator('Book Test')" id="tabBtnCatBook" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-cyan-300 hover:bg-cyan-700 hover:text-white transition">
+              <i class="fa-solid fa-book mr-1"></i>Book Test
             </button>
-            <button onclick="switchAdminTab('sync')" id="tabBtnSync" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
-              <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Google Sheet / AppSheet Sync
+            <button onclick="switchAdminTab('questions')" id="tabBtnQuestions" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-emerald-300 hover:bg-emerald-700 hover:text-white transition">
+              <i class="fa-solid fa-newspaper mr-1"></i>Daily Quiz
+            </button>
+            <button onclick="switchAdminTab('results')" id="tabBtnResults" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              <i class="fa-solid fa-users-viewfinder mr-1"></i>Daily Locks
+            </button>
+            <button onclick="switchAdminTab('smartResults')" id="tabBtnSmartResults" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-violet-300 hover:bg-violet-700 hover:text-white transition">
+              <i class="fa-solid fa-clipboard-list mr-1"></i>Smart Marklist
+            </button>
+            <button onclick="switchAdminTab('settings')" id="tabBtnSettings" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              <i class="fa-solid fa-sliders mr-1"></i>Settings
+            </button>
+            <button onclick="switchAdminTab('sync')" id="tabBtnSync" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              <i class="fa-solid fa-cloud-arrow-up mr-1"></i>Sync
             </button>
           </div>
           <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold">
@@ -577,8 +799,148 @@
           </button>
         </div>
 
+        <!-- TAB 0A: GEMINI AI EXAM & QUESTION CREATOR -->
+        <div id="adminTabAiCreator" class="p-5 sm:p-7 space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Form -->
+            <div class="lg:col-span-5 space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              <h3 class="text-base font-extrabold text-slate-900 ml-text">
+                <i class="fa-solid fa-wand-magic-sparkles text-indigo-600 mr-1.5"></i>AI Smart Exam Creator
+              </h3>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Category</label>
+                  <select id="aiExamCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                    <option value="Exam Portal">Exam Portal</option>
+                    <option value="Risala Quiz">Risala Quiz</option>
+                    <option value="Book Test">Book Test</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Class / Batch</label>
+                  <select id="aiExamClass" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                    <option value="All Classes">All Classes</option>
+                    <option value="Class 8">Class 8</option>
+                    <option value="Class 9">Class 9</option>
+                    <option value="Class 10">Class 10</option>
+                    <option value="Plus One">Plus One</option>
+                    <option value="Plus Two">Plus Two</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Exam Date</label>
+                  <input type="date" id="aiExamDate" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Duration (Minutes)</label>
+                  <input type="number" id="aiExamDuration" value="15" min="1" max="180" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Lesson / Topic Name</label>
+                <input type="text" id="aiExamTopic" placeholder="e.g. Fiqh Chapter 3 - Zakat" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white ml-text" />
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Exam Mode</label>
+                  <select id="aiExamMode" onchange="onAiModeChange()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                    <option value="MCQ">MCQ</option>
+                    <option value="DESCRIPTIVE">Descriptive / Essay</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Questions</label>
+                  <input type="number" id="aiExamCount" value="10" min="1" max="30" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Marks / Q</label>
+                  <input type="number" id="aiExamMarksPerQ" value="1" step="0.5" min="0.5" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Lesson Content / Notes (For AI Generation &amp; Grading)</label>
+                <textarea id="aiExamContent" rows="6" placeholder="പാഠഭാഗത്തിലെ പ്രധാന നോട്ടുകൾ അല്ലെങ്കിൽ ടെക്സ്റ്റ് ഇവിടെ പേസ്റ്റ് ചെയ്യുക..." class="w-full p-3 rounded-xl border border-slate-300 text-xs bg-white ml-text"></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2">
+                <button id="btnGenerateAI" onclick="generateExamWithAI()" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-sparkles"></i> Generate with Gemini AI
+                </button>
+                <button onclick="addManualDraftQuestion()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
+                  <i class="fa-solid fa-plus"></i> Manual Q
+                </button>
+              </div>
+            </div>
+
+            <!-- Preview & Publish + Published Tests -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base font-extrabold text-slate-900">
+                  Preview Questions (<span id="aiDraftCount">0</span>)
+                </h3>
+                <button id="btnPublishAIExam" onclick="publishAIExam()" class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow flex items-center gap-1.5">
+                  <i class="fa-solid fa-rocket"></i> Publish Test Live
+                </button>
+              </div>
+
+              <div id="aiDraftQuestionsList" class="space-y-3 max-h-[360px] overflow-y-auto pr-1">
+                <div class="p-6 text-center text-xs text-slate-400 border border-dashed border-slate-300 rounded-2xl">
+                  Generate questions with Gemini AI or click "Manual Q" to start building your test.
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-200 space-y-2.5">
+                <h4 class="text-sm font-extrabold text-slate-900">Published Tests in Google Sheet (<span id="publishedExamsCount">0</span>)</h4>
+                <div id="adminPublishedExamsList" class="space-y-2 max-h-[260px] overflow-y-auto pr-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 0B: SMART EXAM MARKLIST & OVERRIDES -->
+        <div id="adminTabSmartResults" class="hidden p-5 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 ml-text">Smart Exam Marklist &amp; Re-attempt Controls</h3>
+              <p class="text-xs text-slate-500">View AI-graded scores, edit marks manually, or unlock tab-switch violations.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <select id="adminSmartCatFilter" onchange="renderAdminSmartResults()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                <option value="ALL">All Categories</option>
+                <option value="Exam Portal">Exam Portal</option>
+                <option value="Risala Quiz">Risala Quiz</option>
+                <option value="Book Test">Book Test</option>
+              </select>
+              <button onclick="exportSmartResultsCSV()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+                <i class="fa-solid fa-file-csv mr-1"></i> Export CSV
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                  <th class="py-3 px-3">Date / Test</th>
+                  <th class="py-3 px-3">Student &amp; Class</th>
+                  <th class="py-3 px-3">Status</th>
+                  <th class="py-3 px-3">Score</th>
+                  <th class="py-3 px-3">AI Feedback</th>
+                  <th class="py-3 px-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminSmartResultsBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
         <!-- TAB 1: MANAGE QUESTIONS & SMART BULK IMPORTER -->
-        <div id="adminTabQuestions" class="p-5 sm:p-7 space-y-6">
+        <div id="adminTabQuestions" class="hidden p-5 sm:p-7 space-y-6">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <!-- Smart Bulk Importer -->
             <div class="lg:col-span-7 space-y-3">
@@ -780,88 +1142,122 @@ Ans: C"
               </button>
             </div>
 
-            <pre id="appsScriptCodeBlock" class="bg-slate-950 text-emerald-300 p-4 rounded-2xl text-xs font-mono overflow-x-auto max-h-96 leading-relaxed select-all">function doGet(e) {
-  var action = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action) ? e.parameter.action : 'getState';
+            <div class="mb-3 p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900"><strong>i-CON ERP Sync Endpoint:</strong> Append <code class="font-mono font-bold">?action=getIconSync</code> to your Web App URL to pull aggregated Daily Quiz, Exam Portal, Risala &amp; Book Test points per student.</div>
+<pre id="appsScriptCodeBlock" class="bg-slate-950 text-emerald-300 p-4 rounded-2xl text-xs font-mono overflow-x-auto max-h-96 leading-relaxed select-all">// ==================== i-QUEST (ISHA-ATHUSSUNNA DAWA DARS) ====================
+// Google Apps Script Backend (Code.gs)
+// Supports: Daily Newspaper Quiz + Exam Portal (AI MCQ &amp; Descriptive) + Risala Quiz + Book Test + i-CON ERP Sync
+
+var GEMINI_API_KEY = &#x27;YOUR_GEMINI_API_KEY_HERE&#x27;;
+
+function getGeminiKey() {
+  var propKey = PropertiesService.getScriptProperties().getProperty(&#x27;GEMINI_API_KEY&#x27;);
+  return propKey ? String(propKey).trim() : GEMINI_API_KEY;
+}
+
+function doGet(e) {
+  var action = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action) ? e.parameter.action : &#x27;getState&#x27;;
   var ss = SpreadsheetApp.getActiveSpreadsheet();
 
-  if (action === 'getState' || action === 'getQuestions') {
-    var qSheet = ss.getSheetByName('Questions') || ss.insertSheet('Questions');
-    var qLast = qSheet.getLastRow();
-    var questions = [];
-    if (qLast &gt;= 2) {
-      var qData = qSheet.getRange(2, 1, qLast - 1, 7).getValues();
-      questions = qData.filter(function(r) { return String(r[0]).trim() !== ''; }).map(function(r, idx) {
-        return {
-          id: 'sq_' + (idx + 1),
-          text: String(r[0]),
-          options: [String(r[1]), String(r[2]), String(r[3]), String(r[4])],
-          correctIndex: Number(r[5]) || 0,
-          marks: Number(r[6]) || 2.5
-        };
-      });
-    }
-
-    var settings = getOrCreateSettings(ss);
-    var activeSessionId = String(settings.quizSessionId);
-
-    var rSheet = ss.getSheetByName('Results') || ss.insertSheet('Results');
-    if (rSheet.getLastRow() === 0) {
-      rSheet.appendRow(['Date', 'SessionID', 'StudentID', 'Name', 'Category', 'Team', 'Batch', 'Score', 'MaxMarks', 'TimeTakenSec', 'SubmittedAt', 'Status']);
-    }
-
-    var rLast = rSheet.getLastRow();
-    var sessionSubmissions = [];
-    var allHistory = [];
-
-    if (rLast &gt;= 2) {
-      var rData = rSheet.getRange(2, 1, rLast - 1, 12).getValues();
-      rData.forEach(function(r) {
-        var sid = String(r[2]).trim().toUpperCase();
-        if (!sid) return;
-        var rec = {
-          dateStr: String(r[0]),
-          quizSessionId: String(r[1]),
-          studentId: sid,
-          name: String(r[3]),
-          category: String(r[4]),
-          team: String(r[5]),
-          batch: String(r[6]),
-          score: Number(r[7]) || 0,
-          maxMarks: Number(r[8]) || 25,
-          timeTakenSeconds: Number(r[9]) || 0,
-          submittedAtFormatted: String(r[10]),
-          mode: String(r[11] || 'COMPLETED')
-        };
-        allHistory.push(rec);
-        if (rec.quizSessionId === activeSessionId &amp;&amp; rec.mode !== 'UNLOCKED') {
-          sessionSubmissions.push(rec);
-        }
-      });
-    }
+  if (action === &#x27;getState&#x27; || action === &#x27;getQuestions&#x27;) {
+    var dailyData = getDailyQuizState(ss);
+    var aiExams = getAllAIExams(ss);
+    var examResults = getAllExamResults(ss);
 
     return jsonResponse({
-      status: 'ok',
-      questions: questions,
-      settings: settings,
-      submissions: sessionSubmissions,
-      history: allHistory
+      status: &#x27;ok&#x27;,
+      questions: dailyData.questions,
+      settings: dailyData.settings,
+      submissions: dailyData.submissions,
+      history: dailyData.history,
+      aiExams: aiExams,
+      examResults: examResults
     });
   }
 
-  return jsonResponse({ status: 'ok' });
+  if (action === &#x27;getIconSync&#x27; || action === &#x27;getAll&#x27;) {
+    var daily = getDailyQuizState(ss);
+    var exams = getAllAIExams(ss);
+    var results = getAllExamResults(ss);
+
+    var studentPointsSummary = {};
+    daily.history.forEach(function(h) {
+      if (h.mode === &#x27;UNLOCKED&#x27;) return;
+      var sid = h.studentId;
+      if (!studentPointsSummary[sid]) {
+        studentPointsSummary[sid] = {
+          studentId: sid,
+          name: h.name,
+          category: h.category,
+          batch: h.batch,
+          dailyQuizScore: 0,
+          dailyQuizAttempts: 0,
+          examPortalScore: 0,
+          risalaScore: 0,
+          bookTestScore: 0,
+          totalQuestPoints: 0
+        };
+      }
+      studentPointsSummary[sid].dailyQuizScore += Number(h.score) || 0;
+      studentPointsSummary[sid].dailyQuizAttempts += 1;
+      studentPointsSummary[sid].totalQuestPoints += Number(h.score) || 0;
+    });
+
+    results.forEach(function(r) {
+      if (r.status === &#x27;UNLOCKED&#x27; || r.status === &#x27;IN_PROGRESS&#x27;) return;
+      var sid = r.studentId;
+      if (!studentPointsSummary[sid]) {
+        studentPointsSummary[sid] = {
+          studentId: sid,
+          name: r.name,
+          category: r.studentCategory,
+          batch: r.batch,
+          dailyQuizScore: 0,
+          dailyQuizAttempts: 0,
+          examPortalScore: 0,
+          risalaScore: 0,
+          bookTestScore: 0,
+          totalQuestPoints: 0
+        };
+      }
+      var sc = Number(r.score) || 0;
+      if (r.category === &#x27;Risala Quiz&#x27;) studentPointsSummary[sid].risalaScore += sc;
+      else if (r.category === &#x27;Book Test&#x27;) studentPointsSummary[sid].bookTestScore += sc;
+      else studentPointsSummary[sid].examPortalScore += sc;
+      studentPointsSummary[sid].totalQuestPoints += sc;
+    });
+
+    return jsonResponse({
+      status: &#x27;ok&#x27;,
+      appName: &#x27;i-Quest&#x27;,
+      syncedAt: new Date().toISOString(),
+      dailyQuiz: {
+        settings: daily.settings,
+        submissions: daily.submissions,
+        history: daily.history
+      },
+      smartExams: {
+        tests: exams,
+        results: results
+      },
+      studentPointsSummary: studentPointsSummary
+    });
+  }
+
+  return jsonResponse({ status: &#x27;ok&#x27;, appName: &#x27;i-Quest&#x27; });
 }
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
-  lock.tryLock(10000);
+  lock.tryLock(15000);
   try {
     var payload = JSON.parse(e.postData.contents);
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var action = payload.action;
 
-    if (action === 'saveQuestions') {
-      var qSheet = ss.getSheetByName('Questions') || ss.insertSheet('Questions');
-      qSheet.getRange(1, 1, 1, 7).setValues([['Question', 'OptionA', 'OptionB', 'OptionC', 'OptionD', 'CorrectIndex', 'Marks']]);
+    // ==================== 1. DAILY NEWSPAPER QUIZ ACTIONS (BACKWARDS-COMPATIBLE) ====================
+    if (action === &#x27;saveQuestions&#x27;) {
+      var qSheet = ss.getSheetByName(&#x27;Questions&#x27;) || ss.insertSheet(&#x27;Questions&#x27;);
+      qSheet.getRange(1, 1, 1, 7).setValues([[&#x27;Question&#x27;, &#x27;OptionA&#x27;, &#x27;OptionB&#x27;, &#x27;OptionC&#x27;, &#x27;OptionD&#x27;, &#x27;CorrectIndex&#x27;, &#x27;Marks&#x27;]]);
       var lastRow = qSheet.getLastRow();
       if (lastRow &gt;= 2) {
         qSheet.getRange(2, 1, lastRow - 1, 7).clearContent();
@@ -869,23 +1265,23 @@ function doPost(e) {
       var qs = payload.questions || [];
       if (qs.length &gt; 0) {
         var rows = qs.map(function(q) {
-          return [q.text, q.options[0] || '', q.options[1] || '', q.options[2] || '', q.options[3] || '', q.correctIndex, q.marks];
+          return [q.text, q.options[0] || &#x27;&#x27;, q.options[1] || &#x27;&#x27;, q.options[2] || &#x27;&#x27;, q.options[3] || &#x27;&#x27;, q.correctIndex, q.marks];
         });
         qSheet.getRange(2, 1, rows.length, 7).setValues(rows);
       }
       if (payload.settings) saveSettings(ss, payload.settings);
-      return jsonResponse({ status: 'ok', savedCount: qs.length });
+      return jsonResponse({ status: &#x27;ok&#x27;, savedCount: qs.length });
     }
 
-    if (action === 'saveSettings' || action === 'resetSession') {
+    if (action === &#x27;saveSettings&#x27; || action === &#x27;resetSession&#x27;) {
       if (payload.settings) saveSettings(ss, payload.settings);
-      return jsonResponse({ status: 'ok', settings: payload.settings });
+      return jsonResponse({ status: &#x27;ok&#x27;, settings: payload.settings });
     }
 
-    if (action === 'startAttempt' || action === 'submitResult') {
-      var rSheet = ss.getSheetByName('Results') || ss.insertSheet('Results');
+    if (action === &#x27;startAttempt&#x27; || action === &#x27;submitResult&#x27;) {
+      var rSheet = ss.getSheetByName(&#x27;Results&#x27;) || ss.insertSheet(&#x27;Results&#x27;);
       if (rSheet.getLastRow() === 0) {
-        rSheet.appendRow(['Date', 'SessionID', 'StudentID', 'Name', 'Category', 'Team', 'Batch', 'Score', 'MaxMarks', 'TimeTakenSec', 'SubmittedAt', 'Status']);
+        rSheet.appendRow([&#x27;Date&#x27;, &#x27;SessionID&#x27;, &#x27;StudentID&#x27;, &#x27;Name&#x27;, &#x27;Category&#x27;, &#x27;Team&#x27;, &#x27;Batch&#x27;, &#x27;Score&#x27;, &#x27;MaxMarks&#x27;, &#x27;TimeTakenSec&#x27;, &#x27;SubmittedAt&#x27;, &#x27;Status&#x27;]);
       }
       var r = payload.result;
       var targetSession = String(r.quizSessionId);
@@ -898,9 +1294,8 @@ function doPost(e) {
         for (var i = 0; i &lt; rData.length; i++) {
           if (String(rData[i][1]) === targetSession &amp;&amp; String(rData[i][2]).trim().toUpperCase() === targetStudent) {
             existingRowIdx = i + 2;
-            // If starting attempt and already locked in sheet, reject duplicate start
-            if (action === 'startAttempt' &amp;&amp; String(rData[i][11]) !== 'UNLOCKED') {
-              return jsonResponse({ status: 'locked', message: 'Already attempted on another device' });
+            if (action === &#x27;startAttempt&#x27; &amp;&amp; String(rData[i][11]) !== &#x27;UNLOCKED&#x27;) {
+              return jsonResponse({ status: &#x27;locked&#x27;, message: &#x27;Already attempted or locked on another device&#x27; });
             }
             break;
           }
@@ -919,7 +1314,7 @@ function doPost(e) {
         Number(r.maxMarks) || 25,
         Number(r.timeTakenSeconds) || 0,
         r.submittedAtFormatted,
-        action === 'startAttempt' ? 'IN_PROGRESS' : (r.mode || 'COMPLETED')
+        action === &#x27;startAttempt&#x27; ? &#x27;IN_PROGRESS&#x27; : (r.mode || &#x27;COMPLETED&#x27;)
       ]];
 
       if (existingRowIdx &gt; 0) {
@@ -927,11 +1322,11 @@ function doPost(e) {
       } else {
         rSheet.appendRow(rowValues[0]);
       }
-      return jsonResponse({ status: 'ok' });
+      return jsonResponse({ status: &#x27;ok&#x27; });
     }
 
-    if (action === 'allowReattempt') {
-      var rSheet = ss.getSheetByName('Results') || ss.insertSheet('Results');
+    if (action === &#x27;allowReattempt&#x27;) {
+      var rSheet = ss.getSheetByName(&#x27;Results&#x27;) || ss.insertSheet(&#x27;Results&#x27;);
       var rLast = rSheet.getLastRow();
       var targetSession = String(payload.quizSessionId);
       var targetStudent = String(payload.studentId).trim().toUpperCase();
@@ -943,50 +1338,598 @@ function doPost(e) {
           }
         }
       }
-      return jsonResponse({ status: 'ok' });
+      return jsonResponse({ status: &#x27;ok&#x27; });
     }
 
-    if (action === 'wipeAllResults') {
-      var rSheet = ss.getSheetByName('Results') || ss.insertSheet('Results');
+    if (action === &#x27;wipeAllResults&#x27;) {
+      var rSheet = ss.getSheetByName(&#x27;Results&#x27;) || ss.insertSheet(&#x27;Results&#x27;);
       var rLast = rSheet.getLastRow();
       if (rLast &gt;= 2) {
         rSheet.getRange(2, 1, rLast - 1, 12).clearContent();
       }
       if (payload.settings) saveSettings(ss, payload.settings);
-      return jsonResponse({ status: 'ok' });
+      return jsonResponse({ status: &#x27;ok&#x27; });
     }
 
-    return jsonResponse({ status: 'unknown_action' });
+    // ==================== 2. GEMINI AI SMART EXAM SYSTEM ====================
+    if (action === &#x27;generateExamAI&#x27;) {
+      var genResult = generateQuestionsWithGemini(payload);
+      return jsonResponse(genResult);
+    }
+
+    if (action === &#x27;publishAIExam&#x27;) {
+      var exSheet = getOrCreateAIExamsSheet(ss);
+      var ex = payload.exam;
+      var testId = ex.testId || (&#x27;TST-&#x27; + Date.now());
+      var rowValues = [[
+        testId,
+        String(ex.category || &#x27;Exam Portal&#x27;),
+        String(ex.classLevel || &#x27;All Classes&#x27;),
+        String(ex.dateStr || &#x27;&#x27;),
+        String(ex.topic || &#x27;Untitled Test&#x27;),
+        String(ex.mode || &#x27;MCQ&#x27;),
+        Number(ex.durationMinutes) || 15,
+        Number(ex.totalMarks) || 10,
+        String(ex.lessonContent || &#x27;&#x27;),
+        JSON.stringify(ex.questions || []),
+        ex.isActive !== false,
+        String(ex.createdAt || new Date().toISOString())
+      ]];
+
+      var exLast = exSheet.getLastRow();
+      var foundIdx = -1;
+      if (exLast &gt;= 2) {
+        var ids = exSheet.getRange(2, 1, exLast - 1, 1).getValues();
+        for (var i = 0; i &lt; ids.length; i++) {
+          if (String(ids[i][0]) === testId) {
+            foundIdx = i + 2;
+            break;
+          }
+        }
+      }
+      if (foundIdx &gt; 0) {
+        exSheet.getRange(foundIdx, 1, 1, 12).setValues(rowValues);
+      } else {
+        exSheet.appendRow(rowValues[0]);
+      }
+      return jsonResponse({ status: &#x27;ok&#x27;, testId: testId });
+    }
+
+    if (action === &#x27;toggleAIExamStatus&#x27;) {
+      var exSheet = getOrCreateAIExamsSheet(ss);
+      var exLast = exSheet.getLastRow();
+      if (exLast &gt;= 2) {
+        var ids = exSheet.getRange(2, 1, exLast - 1, 1).getValues();
+        for (var i = 0; i &lt; ids.length; i++) {
+          if (String(ids[i][0]) === String(payload.testId)) {
+            exSheet.getRange(i + 2, 11).setValue(Boolean(payload.isActive));
+            break;
+          }
+        }
+      }
+      return jsonResponse({ status: &#x27;ok&#x27; });
+    }
+
+    if (action === &#x27;deleteAIExam&#x27;) {
+      var exSheet = getOrCreateAIExamsSheet(ss);
+      var exLast = exSheet.getLastRow();
+      if (exLast &gt;= 2) {
+        var ids = exSheet.getRange(2, 1, exLast - 1, 1).getValues();
+        for (var i = ids.length - 1; i &gt;= 0; i--) {
+          if (String(ids[i][0]) === String(payload.testId)) {
+            exSheet.deleteRow(i + 2);
+          }
+        }
+      }
+      return jsonResponse({ status: &#x27;ok&#x27; });
+    }
+
+    if (action === &#x27;startSmartAttempt&#x27;) {
+      var erSheet = getOrCreateExamResultsSheet(ss);
+      var r = payload.attempt;
+      var targetTestId = String(r.testId);
+      var targetStudent = String(r.studentId).trim().toUpperCase();
+      var erLast = erSheet.getLastRow();
+      var existingIdx = -1;
+
+      if (erLast &gt;= 2) {
+        var erData = erSheet.getRange(2, 1, erLast - 1, 18).getValues();
+        for (var i = 0; i &lt; erData.length; i++) {
+          if (String(erData[i][1]) === targetTestId &amp;&amp; String(erData[i][5]).trim().toUpperCase() === targetStudent) {
+            existingIdx = i + 2;
+            if (String(erData[i][15]) !== &#x27;UNLOCKED&#x27;) {
+              return jsonResponse({ status: &#x27;locked&#x27;, message: &#x27;You have already attempted or been locked out of this test.&#x27; });
+            }
+            break;
+          }
+        }
+      }
+
+      var rowValues = [[
+        String(r.dateStr || &#x27;&#x27;),
+        targetTestId,
+        String(r.category || &#x27;Exam Portal&#x27;),
+        String(r.topic || &#x27;&#x27;),
+        String(r.mode || &#x27;MCQ&#x27;),
+        targetStudent,
+        String(r.name || &#x27;&#x27;),
+        String(r.studentCategory || &#x27;&#x27;),
+        String(r.classLevel || &#x27;&#x27;),
+        String(r.team || &#x27;&#x27;),
+        String(r.batch || &#x27;&#x27;),
+        0,
+        Number(r.maxMarks) || 10,
+        0,
+        String(r.submittedAtFormatted || &#x27;&#x27;),
+        &#x27;IN_PROGRESS&#x27;,
+        &#x27;{}&#x27;,
+        &#x27;In Progress&#x27;
+      ]];
+
+      if (existingIdx &gt; 0) {
+        erSheet.getRange(existingIdx, 1, 1, 18).setValues(rowValues);
+      } else {
+        erSheet.appendRow(rowValues[0]);
+      }
+      return jsonResponse({ status: &#x27;ok&#x27; });
+    }
+
+    if (action === &#x27;submitSmartExam&#x27;) {
+      var erSheet = getOrCreateExamResultsSheet(ss);
+      var exSheet = getOrCreateAIExamsSheet(ss);
+      var sub = payload.submission;
+      var targetTestId = String(sub.testId);
+      var targetStudent = String(sub.studentId).trim().toUpperCase();
+      var finalStatus = String(sub.status || &#x27;COMPLETED&#x27;);
+
+      // Lookup exam details from AI_Exams
+      var examObj = null;
+      var exLast = exSheet.getLastRow();
+      if (exLast &gt;= 2) {
+        var exData = exSheet.getRange(2, 1, exLast - 1, 12).getValues();
+        for (var i = 0; i &lt; exData.length; i++) {
+          if (String(exData[i][0]) === targetTestId) {
+            examObj = {
+              testId: String(exData[i][0]),
+              category: String(exData[i][1]),
+              classLevel: String(exData[i][2]),
+              dateStr: String(exData[i][3]),
+              topic: String(exData[i][4]),
+              mode: String(exData[i][5]),
+              totalMarks: Number(exData[i][7]) || 10,
+              lessonContent: String(exData[i][8] || &#x27;&#x27;),
+              questions: JSON.parse(String(exData[i][9] || &#x27;[]&#x27;))
+            };
+            break;
+          }
+        }
+      }
+
+      var computedScore = 0;
+      var maxMarks = examObj ? examObj.totalMarks : (Number(sub.maxMarks) || 10);
+      var aiFeedback = &#x27;&#x27;;
+      var answersObj = sub.answers || {};
+
+      if (examObj &amp;&amp; examObj.mode === &#x27;MCQ&#x27;) {
+        maxMarks = 0;
+        examObj.questions.forEach(function(q, idx) {
+          var qMarks = Number(q.marks) || 1;
+          maxMarks += qMarks;
+          if (answersObj[idx] !== undefined &amp;&amp; Number(answersObj[idx]) === Number(q.correctIndex)) {
+            computedScore += qMarks;
+          }
+        });
+        aiFeedback = finalStatus === &#x27;LOCKED_VIOLATION&#x27;
+          ? &#x27;Auto-locked due to tab/app switch violation. Partial MCQ score recorded.&#x27;
+          : &#x27;Auto-graded MCQ Exam (&#x27; + computedScore + &#x27; / &#x27; + maxMarks + &#x27;).&#x27;;
+      } else if (examObj &amp;&amp; examObj.mode === &#x27;DESCRIPTIVE&#x27;) {
+        var hasAnyText = false;
+        Object.keys(answersObj).forEach(function(k) {
+          if (String(answersObj[k] || &#x27;&#x27;).trim().length &gt; 2) hasAnyText = true;
+        });
+
+        if (!hasAnyText) {
+          computedScore = 0;
+          aiFeedback = finalStatus === &#x27;LOCKED_VIOLATION&#x27;
+            ? &#x27;Auto-locked due to tab/app switch violation before writing answers.&#x27;
+            : &#x27;No written answer submitted.&#x27;;
+        } else {
+          var gradeRes = gradeDescriptiveWithGemini(examObj.topic, examObj.lessonContent, examObj.questions, answersObj);
+          computedScore = gradeRes.totalScore;
+          aiFeedback = gradeRes.feedback;
+          if (finalStatus === &#x27;LOCKED_VIOLATION&#x27;) {
+            aiFeedback = &#x27;[TAB SWITCH LOCKED] &#x27; + aiFeedback;
+          }
+        }
+      } else {
+        computedScore = Number(sub.score) || 0;
+        aiFeedback = String(sub.aiFeedback || &#x27;Submitted&#x27;);
+      }
+
+      computedScore = Math.round(computedScore * 10) / 10;
+      if (computedScore &gt; maxMarks) computedScore = maxMarks;
+
+      var erLast = erSheet.getLastRow();
+      var existingIdx = -1;
+      if (erLast &gt;= 2) {
+        var erData = erSheet.getRange(2, 1, erLast - 1, 18).getValues();
+        for (var i = 0; i &lt; erData.length; i++) {
+          if (String(erData[i][1]) === targetTestId &amp;&amp; String(erData[i][5]).trim().toUpperCase() === targetStudent) {
+            existingIdx = i + 2;
+            break;
+          }
+        }
+      }
+
+      var rowValues = [[
+        String(sub.dateStr || &#x27;&#x27;),
+        targetTestId,
+        String(sub.category || (examObj ? examObj.category : &#x27;Exam Portal&#x27;)),
+        String(sub.topic || (examObj ? examObj.topic : &#x27;&#x27;)),
+        String(examObj ? examObj.mode : (sub.mode || &#x27;MCQ&#x27;)),
+        targetStudent,
+        String(sub.name || &#x27;&#x27;),
+        String(sub.studentCategory || &#x27;&#x27;),
+        String(sub.classLevel || &#x27;&#x27;),
+        String(sub.team || &#x27;&#x27;),
+        String(sub.batch || &#x27;&#x27;),
+        computedScore,
+        maxMarks,
+        Number(sub.timeTakenSeconds) || 0,
+        String(sub.submittedAtFormatted || &#x27;&#x27;),
+        finalStatus,
+        JSON.stringify(answersObj),
+        aiFeedback
+      ]];
+
+      if (existingIdx &gt; 0) {
+        erSheet.getRange(existingIdx, 1, 1, 18).setValues(rowValues);
+      } else {
+        erSheet.appendRow(rowValues[0]);
+      }
+
+      return jsonResponse({
+        status: &#x27;ok&#x27;,
+        score: computedScore,
+        maxMarks: maxMarks,
+        aiFeedback: aiFeedback,
+        examStatus: finalStatus
+      });
+    }
+
+    if (action === &#x27;updateExamMark&#x27;) {
+      var erSheet = getOrCreateExamResultsSheet(ss);
+      var erLast = erSheet.getLastRow();
+      var targetTestId = String(payload.testId);
+      var targetStudent = String(payload.studentId).trim().toUpperCase();
+      if (erLast &gt;= 2) {
+        var erData = erSheet.getRange(2, 1, erLast - 1, 18).getValues();
+        for (var i = 0; i &lt; erData.length; i++) {
+          if (String(erData[i][1]) === targetTestId &amp;&amp; String(erData[i][5]).trim().toUpperCase() === targetStudent) {
+            erSheet.getRange(i + 2, 12).setValue(Number(payload.score) || 0);
+            if (payload.aiFeedback !== undefined) {
+              erSheet.getRange(i + 2, 18).setValue(String(payload.aiFeedback));
+            }
+            break;
+          }
+        }
+      }
+      return jsonResponse({ status: &#x27;ok&#x27; });
+    }
+
+    if (action === &#x27;allowSmartReattempt&#x27;) {
+      var erSheet = getOrCreateExamResultsSheet(ss);
+      var erLast = erSheet.getLastRow();
+      var targetTestId = String(payload.testId);
+      var targetStudent = String(payload.studentId).trim().toUpperCase();
+      if (erLast &gt;= 2) {
+        var erData = erSheet.getRange(2, 1, erLast - 1, 18).getValues();
+        for (var i = erData.length - 1; i &gt;= 0; i--) {
+          if (String(erData[i][1]) === targetTestId &amp;&amp; String(erData[i][5]).trim().toUpperCase() === targetStudent) {
+            erSheet.deleteRow(i + 2);
+          }
+        }
+      }
+      return jsonResponse({ status: &#x27;ok&#x27; });
+    }
+
+    return jsonResponse({ status: &#x27;unknown_action&#x27; });
+  } catch (err) {
+    return jsonResponse({ status: &#x27;error&#x27;, message: String(err) });
   } finally {
     lock.releaseLock();
   }
 }
 
+// ==================== GEMINI AI HELPERS ====================
+function callGeminiAPI(promptText) {
+  var apiKey = getGeminiKey();
+  var url = &#x27;https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=&#x27; + encodeURIComponent(apiKey);
+  var reqBody = {
+    contents: [{ parts: [{ text: promptText }] }],
+    generationConfig: {
+      temperature: 0.3,
+      responseMimeType: &#x27;application/json&#x27;
+    }
+  };
+
+  var res = UrlFetchApp.fetch(url, {
+    method: &#x27;post&#x27;,
+    contentType: &#x27;application/json&#x27;,
+    payload: JSON.stringify(reqBody),
+    muteHttpExceptions: true
+  });
+
+  var code = res.getResponseCode();
+  var rawText = res.getContentText();
+  if (code &lt; 200 || code &gt;= 300) {
+    return { ok: false, error: &#x27;Gemini API Error (&#x27; + code + &#x27;): &#x27; + rawText };
+  }
+
+  var parsed = JSON.parse(rawText);
+  var outText = parsed &amp;&amp; parsed.candidates &amp;&amp; parsed.candidates[0] &amp;&amp; parsed.candidates[0].content &amp;&amp; parsed.candidates[0].content.parts &amp;&amp; parsed.candidates[0].content.parts[0]
+    ? parsed.candidates[0].content.parts[0].text
+    : &#x27;&#x27;;
+  outText = outText.replace(/```json/gi, &#x27;&#x27;).replace(/```/g, &#x27;&#x27;).trim();
+  return { ok: true, text: outText };
+}
+
+function generateQuestionsWithGemini(payload) {
+  var mode = String(payload.mode || &#x27;MCQ&#x27;);
+  var numQ = Number(payload.numQuestions) || (mode === &#x27;MCQ&#x27; ? 10 : 2);
+  var marksPerQ = Number(payload.marksPerQuestion) || (mode === &#x27;MCQ&#x27; ? 1 : 5);
+  var topic = String(payload.topic || &#x27;General Lesson&#x27;);
+  var classLevel = String(payload.classLevel || &#x27;All Classes&#x27;);
+  var lessonContent = String(payload.lessonContent || &#x27;&#x27;);
+
+  var prompt = &#x27;&#x27;;
+  if (mode === &#x27;MCQ&#x27;) {
+    prompt = &#x27;You are an expert teacher at an Islamic &amp; Academic Dawa Dars. Generate exactly &#x27; + numQ + &#x27; high-quality Multiple Choice Questions (MCQ) for &#x27; + classLevel + &#x27; on the topic &quot;&#x27; + topic + &#x27;&quot;.
+&#x27; +
+      &#x27;Match the language of the lesson content (if Malayalam, write questions and options in Malayalam; if English, write in English).
+&#x27; +
+      &#x27;Lesson Content:
+&#x27; + lessonContent + &#x27;
+
+&#x27; +
+      &#x27;Return ONLY a valid JSON object with this exact schema:
+&#x27; +
+      &#x27;{&quot;questions&quot;: [{&quot;text&quot;: &quot;Question text&quot;, &quot;options&quot;: [&quot;Opt A&quot;, &quot;Opt B&quot;, &quot;Opt C&quot;, &quot;Opt D&quot;], &quot;correctIndex&quot;: 0, &quot;marks&quot;: &#x27; + marksPerQ + &#x27;}]}&#x27;;
+  } else {
+    prompt = &#x27;You are an expert teacher at an Islamic &amp; Academic Dawa Dars. Generate exactly &#x27; + numQ + &#x27; Descriptive / Essay questions (each worth &#x27; + marksPerQ + &#x27; marks) for &#x27; + classLevel + &#x27; on the topic &quot;&#x27; + topic + &#x27;&quot;.
+&#x27; +
+      &#x27;Match the language of the lesson content (Malayalam or English).
+&#x27; +
+      &#x27;Lesson Content:
+&#x27; + lessonContent + &#x27;
+
+&#x27; +
+      &#x27;Return ONLY a valid JSON object with this exact schema:
+&#x27; +
+      &#x27;{&quot;questions&quot;: [{&quot;text&quot;: &quot;Descriptive question text&quot;, &quot;keyPoints&quot;: &quot;Key points expected in the student answer for full marks&quot;, &quot;marks&quot;: &#x27; + marksPerQ + &#x27;}]}&#x27;;
+  }
+
+  var res = callGeminiAPI(prompt);
+  if (!res.ok) {
+    return { status: &#x27;error&#x27;, message: res.error };
+  }
+  try {
+    var obj = JSON.parse(res.text);
+    return { status: &#x27;ok&#x27;, questions: obj.questions || [] };
+  } catch (e) {
+    return { status: &#x27;error&#x27;, message: &#x27;Failed to parse AI JSON: &#x27; + String(e) };
+  }
+}
+
+function gradeDescriptiveWithGemini(topic, lessonContent, questions, answersObj) {
+  var qaList = questions.map(function(q, idx) {
+    return {
+      questionNumber: idx + 1,
+      question: q.text,
+      maxMarks: Number(q.marks) || 5,
+      keyPoints: q.keyPoints || &#x27;&#x27;,
+      studentAnswer: String(answersObj[idx] || &#x27;&#x27;).trim()
+    };
+  });
+
+  var prompt = &#x27;You are a fair, intelligent teacher grading a student\&#x27;s Descriptive/Essay exam.
+&#x27; +
+    &#x27;IMPORTANT: The student may write their answer in English, Malayalam, OR Manglish (Malayalam written in English letters, e.g., &quot;nalla karyam aanu&quot;, &quot;rasoolullah paranjath...&quot;). Understand Manglish fluently and grade purely on conceptual accuracy, key points covered, and clarity—never penalize Manglish spelling.
+
+&#x27; +
+    &#x27;Topic: &#x27; + topic + &#x27;
+&#x27; +
+    &#x27;Reference Lesson Content:
+&#x27; + lessonContent + &#x27;
+
+&#x27; +
+    &#x27;Questions &amp; Student Answers:
+&#x27; + JSON.stringify(qaList) + &#x27;
+
+&#x27; +
+    &#x27;Return ONLY a valid JSON object with this exact schema:
+&#x27; +
+    &#x27;{&quot;totalScore&quot;: 8.5, &quot;feedback&quot;: &quot;Concise 2-3 sentence constructive feedback mentioning strengths and missing points.&quot;}&#x27;;
+
+  var res = callGeminiAPI(prompt);
+  if (!res.ok) {
+    return { totalScore: 0, feedback: &#x27;Pending Manual Review (AI Error: &#x27; + res.error + &#x27;)&#x27; };
+  }
+  try {
+    var obj = JSON.parse(res.text);
+    return {
+      totalScore: Number(obj.totalScore) || 0,
+      feedback: String(obj.feedback || &#x27;Graded by Gemini AI.&#x27;)
+    };
+  } catch (e) {
+    return { totalScore: 0, feedback: &#x27;Pending Manual Review (AI Parse Error)&#x27; };
+  }
+}
+
+// ==================== DATA HELPERS ====================
+function getDailyQuizState(ss) {
+  var qSheet = ss.getSheetByName(&#x27;Questions&#x27;) || ss.insertSheet(&#x27;Questions&#x27;);
+  var qLast = qSheet.getLastRow();
+  var questions = [];
+  if (qLast &gt;= 2) {
+    var qData = qSheet.getRange(2, 1, qLast - 1, 7).getValues();
+    questions = qData.filter(function(r) { return String(r[0]).trim() !== &#x27;&#x27;; }).map(function(r, idx) {
+      return {
+        id: &#x27;sq_&#x27; + (idx + 1),
+        text: String(r[0]),
+        options: [String(r[1]), String(r[2]), String(r[3]), String(r[4])],
+        correctIndex: Number(r[5]) || 0,
+        marks: Number(r[6]) || 2.5
+      };
+    });
+  }
+
+  var settings = getOrCreateSettings(ss);
+  var activeSessionId = String(settings.quizSessionId);
+
+  var rSheet = ss.getSheetByName(&#x27;Results&#x27;) || ss.insertSheet(&#x27;Results&#x27;);
+  if (rSheet.getLastRow() === 0) {
+    rSheet.appendRow([&#x27;Date&#x27;, &#x27;SessionID&#x27;, &#x27;StudentID&#x27;, &#x27;Name&#x27;, &#x27;Category&#x27;, &#x27;Team&#x27;, &#x27;Batch&#x27;, &#x27;Score&#x27;, &#x27;MaxMarks&#x27;, &#x27;TimeTakenSec&#x27;, &#x27;SubmittedAt&#x27;, &#x27;Status&#x27;]);
+  }
+
+  var rLast = rSheet.getLastRow();
+  var sessionSubmissions = [];
+  var allHistory = [];
+
+  if (rLast &gt;= 2) {
+    var rData = rSheet.getRange(2, 1, rLast - 1, 12).getValues();
+    rData.forEach(function(r) {
+      var sid = String(r[2]).trim().toUpperCase();
+      if (!sid) return;
+      var rec = {
+        dateStr: String(r[0]),
+        quizSessionId: String(r[1]),
+        studentId: sid,
+        name: String(r[3]),
+        category: String(r[4]),
+        team: String(r[5]),
+        batch: String(r[6]),
+        score: Number(r[7]) || 0,
+        maxMarks: Number(r[8]) || 25,
+        timeTakenSeconds: Number(r[9]) || 0,
+        submittedAtFormatted: String(r[10]),
+        mode: String(r[11] || &#x27;COMPLETED&#x27;)
+      };
+      allHistory.push(rec);
+      if (rec.quizSessionId === activeSessionId &amp;&amp; rec.mode !== &#x27;UNLOCKED&#x27;) {
+        sessionSubmissions.push(rec);
+      }
+    });
+  }
+
+  return { questions: questions, settings: settings, submissions: sessionSubmissions, history: allHistory };
+}
+
+function getOrCreateAIExamsSheet(ss) {
+  var sheet = ss.getSheetByName(&#x27;AI_Exams&#x27;) || ss.insertSheet(&#x27;AI_Exams&#x27;);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([&#x27;TestID&#x27;, &#x27;Category&#x27;, &#x27;ClassLevel&#x27;, &#x27;DateStr&#x27;, &#x27;Topic&#x27;, &#x27;Mode&#x27;, &#x27;DurationMinutes&#x27;, &#x27;TotalMarks&#x27;, &#x27;LessonContent&#x27;, &#x27;QuestionsJSON&#x27;, &#x27;IsActive&#x27;, &#x27;CreatedAt&#x27;]);
+  }
+  return sheet;
+}
+
+function getOrCreateExamResultsSheet(ss) {
+  var sheet = ss.getSheetByName(&#x27;Exam_Results&#x27;) || ss.insertSheet(&#x27;Exam_Results&#x27;);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([&#x27;DateStr&#x27;, &#x27;TestID&#x27;, &#x27;Category&#x27;, &#x27;Topic&#x27;, &#x27;Mode&#x27;, &#x27;StudentID&#x27;, &#x27;Name&#x27;, &#x27;StudentCategory&#x27;, &#x27;ClassLevel&#x27;, &#x27;Team&#x27;, &#x27;Batch&#x27;, &#x27;Score&#x27;, &#x27;MaxMarks&#x27;, &#x27;TimeTakenSec&#x27;, &#x27;SubmittedAt&#x27;, &#x27;Status&#x27;, &#x27;AnswersJSON&#x27;, &#x27;AIFeedback&#x27;]);
+  }
+  return sheet;
+}
+
+function getAllAIExams(ss) {
+  var sheet = getOrCreateAIExamsSheet(ss);
+  var last = sheet.getLastRow();
+  if (last &lt; 2) return [];
+  var data = sheet.getRange(2, 1, last - 1, 12).getValues();
+  var list = [];
+  data.forEach(function(r) {
+    if (!String(r[0]).trim()) return;
+    var qs = [];
+    try { qs = JSON.parse(String(r[9] || &#x27;[]&#x27;)); } catch (e) {}
+    list.push({
+      testId: String(r[0]),
+      category: String(r[1]),
+      classLevel: String(r[2]),
+      dateStr: String(r[3]),
+      topic: String(r[4]),
+      mode: String(r[5]),
+      durationMinutes: Number(r[6]) || 15,
+      totalMarks: Number(r[7]) || 10,
+      lessonContent: String(r[8] || &#x27;&#x27;),
+      questions: qs,
+      isActive: r[10] === true || String(r[10]).toUpperCase() === &#x27;TRUE&#x27;,
+      createdAt: String(r[11] || &#x27;&#x27;)
+    });
+  });
+  return list;
+}
+
+function getAllExamResults(ss) {
+  var sheet = getOrCreateExamResultsSheet(ss);
+  var last = sheet.getLastRow();
+  if (last &lt; 2) return [];
+  var data = sheet.getRange(2, 1, last - 1, 18).getValues();
+  var list = [];
+  data.forEach(function(r) {
+    var sid = String(r[5]).trim().toUpperCase();
+    if (!sid) return;
+    var ans = {};
+    try { ans = JSON.parse(String(r[16] || &#x27;{}&#x27;)); } catch (e) {}
+    list.push({
+      dateStr: String(r[0]),
+      testId: String(r[1]),
+      category: String(r[2]),
+      topic: String(r[3]),
+      mode: String(r[4]),
+      studentId: sid,
+      name: String(r[6]),
+      studentCategory: String(r[7]),
+      classLevel: String(r[8]),
+      team: String(r[9]),
+      batch: String(r[10]),
+      score: Number(r[11]) || 0,
+      maxMarks: Number(r[12]) || 10,
+      timeTakenSeconds: Number(r[13]) || 0,
+      submittedAtFormatted: String(r[14]),
+      status: String(r[15] || &#x27;COMPLETED&#x27;),
+      answers: ans,
+      aiFeedback: String(r[17] || &#x27;&#x27;)
+    });
+  });
+  return list;
+}
+
 function getOrCreateSettings(ss) {
-  var sSheet = ss.getSheetByName('Settings') || ss.insertSheet('Settings');
+  var sSheet = ss.getSheetByName(&#x27;Settings&#x27;) || ss.insertSheet(&#x27;Settings&#x27;);
   if (sSheet.getLastRow() &lt; 2) {
-    var def = { title: 'Daily Newspaper &amp; General Knowledge Quiz', durationMinutes: 5, isActive: true, quizSessionId: 'SES-1' };
+    var def = { title: &#x27;Daily Newspaper &amp; General Knowledge Quiz&#x27;, durationMinutes: 5, isActive: true, quizSessionId: &#x27;SES-1&#x27; };
     saveSettings(ss, def);
     return def;
   }
   var row = sSheet.getRange(2, 1, 1, 4).getValues()[0];
   return {
-    title: String(row[0] || 'Daily Newspaper &amp; General Knowledge Quiz'),
+    title: String(row[0] || &#x27;Daily Newspaper &amp; General Knowledge Quiz&#x27;),
     durationMinutes: Number(row[1]) || 5,
-    isActive: row[2] === true || String(row[2]).toUpperCase() === 'TRUE',
-    quizSessionId: String(row[3] || 'SES-1')
+    isActive: row[2] === true || String(row[2]).toUpperCase() === &#x27;TRUE&#x27;,
+    quizSessionId: String(row[3] || &#x27;SES-1&#x27;)
   };
 }
 
 function saveSettings(ss, s) {
-  var sSheet = ss.getSheetByName('Settings') || ss.insertSheet('Settings');
-  sSheet.getRange(1, 1, 1, 4).setValues([['Title', 'DurationMinutes', 'IsActive', 'QuizSessionId']]);
-  sSheet.getRange(2, 1, 1, 4).setValues([[s.title, Number(s.durationMinutes) || 5, Boolean(s.isActive), String(s.quizSessionId || 'SES-1')]]);
+  var sSheet = ss.getSheetByName(&#x27;Settings&#x27;) || ss.insertSheet(&#x27;Settings&#x27;);
+  sSheet.getRange(1, 1, 1, 4).setValues([[&#x27;Title&#x27;, &#x27;DurationMinutes&#x27;, &#x27;IsActive&#x27;, &#x27;QuizSessionId&#x27;]]);
+  sSheet.getRange(2, 1, 1, 4).setValues([[s.title, Number(s.durationMinutes) || 5, Boolean(s.isActive), String(s.quizSessionId || &#x27;SES-1&#x27;)]]);
 }
 
 function jsonResponse(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
-}</pre>
+}
+</pre>
           </div>
         </div>
       </div>
@@ -996,7 +1939,7 @@ function jsonResponse(obj) {
 
   <!-- Footer -->
   <footer class="bg-slate-900 text-slate-400 py-4 px-4 text-center text-xs border-t border-slate-800 mt-auto">
-    <p class="ml-text">ഇശാഅത്തുസ്സുന്ന ദഅ്‌വ ദർസ് (Isha-athussunna Dawa Dars) &bull; Digital Quiz &amp; Assessment System</p>
+    <p class="ml-text">i-Quest &bull; ഇശാഅത്തുസ്സുന്ന ദഅ്‌വ ദർസ് (Isha-athussunna Dawa Dars) &bull; Smart Exam &amp; Quiz System</p>
   </footer>
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
@@ -1061,7 +2004,9 @@ function jsonResponse(obj) {
       },
       questions: [...DEFAULT_QUESTIONS],
       sessionSubmissions: [], // Active session locks & results
-      historyLogs: [] // Historical logs for weekly toppers & streaks
+      historyLogs: [], // Historical logs for weekly toppers & streaks
+      aiExams: [], // Published Exam Portal, Risala Quiz, Book Test
+      examResults: [] // Results for Smart Exams
     };
 
     let isAdminLoggedIn = false;
@@ -1223,7 +2168,7 @@ function jsonResponse(obj) {
         return;
       }
 
-      const views = ["viewHome", "viewExam", "viewSubmitted", "viewLeaderboard", "viewAdminLogin", "viewAdminDashboard"];
+      const views = ["viewHome", "viewExam", "viewSubmitted", "viewSmartExam", "viewSmartSubmitted", "viewTestResults", "viewLeaderboard", "viewAdminLogin", "viewAdminDashboard"];
       views.forEach(v => document.getElementById(v).classList.add("hidden"));
 
       if (viewName === "home") {
@@ -1233,6 +2178,13 @@ function jsonResponse(obj) {
         document.getElementById("viewExam").classList.remove("hidden");
       } else if (viewName === "submitted") {
         document.getElementById("viewSubmitted").classList.remove("hidden");
+      } else if (viewName === "testResults") {
+        document.getElementById("viewTestResults").classList.remove("hidden");
+        renderTestResultsView();
+      } else if (viewName === "smartExam") {
+        document.getElementById("viewSmartExam").classList.remove("hidden");
+      } else if (viewName === "smartSubmitted") {
+        document.getElementById("viewSmartSubmitted").classList.remove("hidden");
       } else if (viewName === "leaderboard") {
         document.getElementById("viewLeaderboard").classList.remove("hidden");
         renderLeaderboardView();
@@ -1255,8 +2207,15 @@ function jsonResponse(obj) {
       if (!document.getElementById("viewLeaderboard").classList.contains("hidden")) {
         renderLeaderboardView();
       }
+      updateCategoryBadges();
+      renderStudentSmartTests();
+      if (!document.getElementById("viewTestResults").classList.contains("hidden")) {
+        renderTestResultsView();
+      }
       if (isAdminLoggedIn && !document.getElementById("viewAdminDashboard").classList.contains("hidden")) {
         refreshAdminDashboard();
+        renderAdminPublishedExams();
+        renderAdminSmartResults();
       }
     }
 
@@ -1673,17 +2632,34 @@ function jsonResponse(obj) {
     }
 
     function setupAntiCheatingListeners() {
-      document.addEventListener("visibilitychange", () => {
-        if (!activeExam.inProgress || activeExam.submitting) return;
-        if (document.hidden) {
-          activeExam.tabWarnings++;
-          if (activeExam.tabWarnings === 1) {
-            document.getElementById("tabWarningBanner").classList.remove("hidden");
-            showToast("⚠️ മുന്നറിയിപ്പ്: പരീക്ഷ നടക്കുമ്പോൾ മറ്റൊരു ടാബിലേക്കോ ആപ്പിലേക്കോ മാറാൻ പാടില്ല!", "warning");
-          } else if (activeExam.tabWarnings >= 2) {
-            finalizeAndSubmitExam("Tab Switch Violation (Auto-Submitted)");
-          }
+      const handleViolation = () => {
+        if (activeExam.inProgress && !activeExam.submitting) {
+          showToast("🚫 Tab/App Switch Detected! Exam auto-locked.", "error");
+          finalizeAndSubmitExam("LOCKED_VIOLATION (Tab Switch)");
         }
+        if (smartExamRuntime.inProgress && !smartExamRuntime.submitting) {
+          showToast("🚫 Tab/App Switch Detected! Test auto-locked.", "error");
+          finalizeAndSubmitSmartExam("LOCKED_VIOLATION");
+        }
+      };
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) handleViolation();
+      });
+
+      window.addEventListener("blur", () => {
+        setTimeout(() => {
+          if (document.hidden || !document.hasFocus()) handleViolation();
+        }, 200);
+      });
+
+      ["paste", "copy", "cut", "contextmenu"].forEach(evt => {
+        document.addEventListener(evt, (e) => {
+          if (activeExam.inProgress || smartExamRuntime.inProgress) {
+            e.preventDefault();
+            showToast("Copy/Paste is disabled during active exams!", "warning");
+          }
+        });
       });
     }
 
@@ -1780,8 +2756,37 @@ function jsonResponse(obj) {
       return `${sat.getFullYear()}-${String(sat.getMonth() + 1).padStart(2, "0")}-${String(sat.getDate()).padStart(2, "0")}`;
     }
 
-    function computeWeeklyCategoryWinners() {
-      const weekStart = getWeekStartDateStr();
+    function getWeekBoundsForDate(dateStr) {
+      const parts = String(dateStr).split("-");
+      const d = parts.length === 3 ? new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])) : new Date();
+      const day = d.getDay();
+      const diffToSunday = -(day === 6 ? 0 : day + 1);
+      const start = new Date(d);
+      start.setDate(d.getDate() + diffToSunday);
+      const end = new Date(start);
+      end.setDate(start.getDate() + 6);
+      const fmt = dt => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+      return { weekStart: fmt(start), weekEnd: fmt(end) };
+    }
+
+    function getAllAvailableWeeks() {
+      const current = getWeekBoundsForDate(getTodayDateStr());
+      const weekMap = new Map();
+      weekMap.set(current.weekStart, { weekStart: current.weekStart, weekEnd: current.weekEnd, label: `This Week (${current.weekStart} to ${current.weekEnd})` });
+      appState.historyLogs.forEach(log => {
+        if (!log.dateStr || log.mode === "UNLOCKED" || log.mode === "IN_PROGRESS") return;
+        const wb = getWeekBoundsForDate(log.dateStr);
+        if (!weekMap.has(wb.weekStart)) {
+          weekMap.set(wb.weekStart, { weekStart: wb.weekStart, weekEnd: wb.weekEnd, label: `${wb.weekStart} to ${wb.weekEnd}` });
+        }
+      });
+      return Array.from(weekMap.values()).sort((a, b) => b.weekStart.localeCompare(a.weekStart));
+    }
+
+    function computeWeeklyCategoryWinners(customStart, customEnd) {
+      const bounds = customStart && customEnd ? { weekStart: customStart, weekEnd: customEnd } : getWeekBoundsForDate(getTodayDateStr());
+      const weekStart = bounds.weekStart;
+      const weekEnd = bounds.weekEnd;
       const categories = ["Senior", "Junior", "Sub Junior"];
       const winners = {};
 
@@ -1797,7 +2802,7 @@ function jsonResponse(obj) {
         });
 
         appState.historyLogs.forEach(log => {
-          if (log.category === cat && log.mode !== "UNLOCKED" && log.mode !== "IN_PROGRESS" && log.dateStr >= weekStart) {
+          if (log.category === cat && log.mode !== "UNLOCKED" && log.mode !== "IN_PROGRESS" && log.dateStr >= weekStart && log.dateStr <= weekEnd) {
             const entry = studentTotals.get(String(log.studentId).toUpperCase());
             if (entry) {
               entry.totalScore += Number(log.score) || 0;
@@ -1866,9 +2871,19 @@ function jsonResponse(obj) {
     }
 
     function renderLeaderboardView() {
-      // Top Weekly Cards
+      const weekSel = document.getElementById("lbWeekFilter");
+      const weeks = getAllAvailableWeeks();
+      const prevVal = weekSel ? weekSel.value : "";
+      if (weekSel) {
+        weekSel.innerHTML = weeks.map(w => `<option value="${w.weekStart}|${w.weekEnd}">${w.label}</option>`).join("");
+        if (prevVal && weeks.some(w => `${w.weekStart}|${w.weekEnd}` === prevVal)) {
+          weekSel.value = prevVal;
+        }
+      }
+      const chosen = (weekSel && weekSel.value) ? weekSel.value.split("|") : [weeks[0].weekStart, weeks[0].weekEnd];
+      const winners = computeWeeklyCategoryWinners(chosen[0], chosen[1]);
+      renderWeeklyArchiveTable(weeks);
       const cardsWrap = document.getElementById("leaderboardWeeklyCards");
-      const winners = computeWeeklyCategoryWinners();
       cardsWrap.innerHTML = ["Senior", "Junior", "Sub Junior"]
         .map(cat => {
           const w = winners[cat];
@@ -1983,6 +2998,7 @@ function jsonResponse(obj) {
         isAdminLoggedIn = true;
         showToast("Admin login successful!", "success");
         navigateTo("adminDashboard");
+        openAdminCategoryCreator("Exam Portal");
         syncWithGoogleSheet(false);
       } else {
         showToast("Invalid Admin ID or Password!", "error");
@@ -1995,16 +3011,22 @@ function jsonResponse(obj) {
     }
 
     function switchAdminTab(tabName) {
-      const tabs = ["Questions", "Results", "Settings", "Sync"];
+      const tabs = ["AiCreator", "SmartResults", "Questions", "Results", "Settings", "Sync"];
       tabs.forEach(t => {
-        document.getElementById(`adminTab${t}`).classList.add("hidden");
+        const el = document.getElementById(`adminTab${t}`);
+        if (el) el.classList.add("hidden");
         const btn = document.getElementById(`tabBtn${t}`);
-        btn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
+        if (btn) btn.className = "px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
+      });
+      ["tabBtnCatExam", "tabBtnCatRisala", "tabBtnCatBook"].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.className = "px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
       });
 
       const cap = tabName.charAt(0).toUpperCase() + tabName.slice(1);
       document.getElementById(`adminTab${cap}`).classList.remove("hidden");
-      document.getElementById(`tabBtn${cap}`).className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white transition";
+      const activeBtn = document.getElementById(`tabBtn${cap}`);
+      if (activeBtn) activeBtn.className = "px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition";
 
       if (tabName === "results") renderAdminSubmissionsTable();
     }
@@ -2597,6 +3619,772 @@ Ans: C`;
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+  
+    // ==================== i-QUEST 4-CATEGORY & AI SMART EXAM MODULE ====================
+    let currentPortalCategory = "Daily Quiz";
+    let aiDraftQuestions = [];
+    let smartExamRuntime = {
+      inProgress: false,
+      exam: null,
+      student: null,
+      answers: {},
+      remainingSeconds: 900,
+      totalSeconds: 900,
+      startTimeMs: 0,
+      timerInterval: null,
+      submitting: false
+    };
+
+    function selectPortalCategory(cat) {
+      currentPortalCategory = cat;
+      const activeStyles = {
+        "Daily Quiz": "portal-cat-card text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-900 text-white shadow-lg transition",
+        "Exam Portal": "portal-cat-card text-left p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-900 text-white shadow-lg transition",
+        "Risala Quiz": "portal-cat-card text-left p-4 rounded-2xl border-2 border-amber-500 bg-amber-800 text-white shadow-lg transition",
+        "Book Test": "portal-cat-card text-left p-4 rounded-2xl border-2 border-cyan-500 bg-cyan-900 text-white shadow-lg transition"
+      };
+      const cards = {
+        "Daily Quiz": "catCardDaily",
+        "Exam Portal": "catCardExam",
+        "Risala Quiz": "catCardRisala",
+        "Book Test": "catCardBook"
+      };
+      Object.keys(cards).forEach(k => {
+        const el = document.getElementById(cards[k]);
+        if (!el) return;
+        if (k === cat) {
+          el.className = activeStyles[k];
+        } else {
+          el.className = "portal-cat-card text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-400 text-slate-900 shadow-sm transition";
+        }
+      });
+
+      // Dynamically update Hero Banner (Title, Subtitle, Gradient, Stats)
+      const heroBox = document.getElementById("heroBannerBox");
+      const heroTitle = document.getElementById("heroQuizTitle");
+      const heroSub = document.getElementById("heroQuizSubtitle");
+      const heroStatus = document.getElementById("examLiveStatusBadge");
+      const heroSes = document.getElementById("heroSessionId");
+      const heroCnt = document.getElementById("heroSubmittedCount");
+
+      if (cat === "Daily Quiz") {
+        if (heroBox) heroBox.className = "bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 rounded-3xl p-5 sm:p-8 text-white shadow-xl relative overflow-hidden transition-all duration-300";
+        if (heroTitle) heroTitle.textContent = appState.settings.title || "Daily Newspaper General Knowledge Quiz";
+        const totalMarks = (appState.questions || []).reduce((s, q) => s + (Number(q.marks) || 0), 0);
+        if (heroSub) heroSub.innerHTML = `ഓരോ വിദ്യാർത്ഥിക്കും സ്വന്തം ID (ST001 – ST028) ഉപയോഗിച്ച് ഒരു തവണ മാത്രമേ പരീക്ഷ എഴുതാൻ സാധിക്കുകയുള്ളൂ. സമയം: <strong id="heroDurationLabel">${appState.settings.durationMinutes} മിനിറ്റ്</strong> | ആകെ ചോദ്യങ്ങൾ: <strong id="heroQuestionCountLabel">${appState.questions.length}</strong> | ആകെ മാർക്ക്: <strong id="heroTotalMarksLabel">${totalMarks}</strong>.`;
+        if (heroStatus) heroStatus.textContent = appState.settings.isActive ? "ACTIVE • Live Cloud Assessment" : "PAUSED • Daily Quiz Closed";
+        if (heroSes) heroSes.textContent = appState.settings.quizSessionId || "SES-1";
+        if (heroCnt) heroCnt.textContent = `${appState.sessionSubmissions.length} / ${STUDENTS.length}`;
+      } else {
+        const activeTests = (appState.aiExams || []).filter(e => e.isActive && e.category === cat);
+        const catResults = (appState.examResults || []).filter(r => r.category === cat && r.status !== "UNLOCKED" && r.status !== "IN_PROGRESS");
+        if (cat === "Exam Portal") {
+          if (heroBox) heroBox.className = "bg-gradient-to-r from-indigo-950 via-indigo-900 to-violet-900 rounded-3xl p-5 sm:p-8 text-white shadow-xl relative overflow-hidden transition-all duration-300";
+          if (heroTitle) heroTitle.textContent = "Exam Portal • AI Smart Assessment";
+          if (heroSub) heroSub.textContent = "ക്ലാസ്സ് അടിസ്ഥാനത്തിലുള്ള MCQ & Descriptive (Essay) പരീക്ഷകൾ. മംഗ്ലീഷിലോ ഇംഗ്ലീഷിലോ മലയാളത്തിലോ എഴുതുന്ന ഉത്തരങ്ങൾ Gemini AI തത്സമയം മൂല്യനിർണ്ണയം നടത്തും.";
+        } else if (cat === "Risala Quiz") {
+          if (heroBox) heroBox.className = "bg-gradient-to-r from-amber-900 via-orange-900 to-rose-950 rounded-3xl p-5 sm:p-8 text-white shadow-xl relative overflow-hidden transition-all duration-300";
+          if (heroTitle) heroTitle.textContent = "Risala Quiz • രിസാല പ്രത്യേക ക്വിസ്";
+          if (heroSub) heroSub.textContent = "രിസാല വാരികയെ ആസ്പദമാക്കിയുള്ള പ്രത്യേക ക്വിസ് മത്സരം. താഴെ നിന്നും നിങ്ങളുടെ ലോഗിൻ തിരഞ്ഞെടുത്ത് പരീക്ഷ ആരംഭിക്കാം.";
+        } else if (cat === "Book Test") {
+          if (heroBox) heroBox.className = "bg-gradient-to-r from-cyan-950 via-teal-900 to-slate-900 rounded-3xl p-5 sm:p-8 text-white shadow-xl relative overflow-hidden transition-all duration-300";
+          if (heroTitle) heroTitle.textContent = "Book Test • പുസ്തക വായന പരീക്ഷ";
+          if (heroSub) heroSub.textContent = "വായനാ പുസ്തകങ്ങളെ ആസ്പദമാക്കിയുള്ള MCQ & വിവരണാത്മക പരീക്ഷകൾ. പരീക്ഷ തുടങ്ങുന്നതിന് മുൻപ് Student ID തിരഞ്ഞെടുക്കുക.";
+        }
+        if (heroStatus) heroStatus.textContent = `${activeTests.length} ACTIVE TESTS • Strict Exam Mode`;
+        if (heroSes) heroSes.textContent = cat.toUpperCase();
+        if (heroCnt) heroCnt.textContent = `${catResults.length} Graded`;
+      }
+
+      const dailyWrap = document.getElementById("dailyQuizActionWrap");
+      const smartWrap = document.getElementById("smartTestsActionWrap");
+      const heading = document.getElementById("activeCategoryHeading");
+
+      if (cat === "Daily Quiz") {
+        if (dailyWrap) dailyWrap.classList.remove("hidden");
+        if (smartWrap) smartWrap.classList.add("hidden");
+      } else {
+        if (dailyWrap) dailyWrap.classList.add("hidden");
+        if (smartWrap) smartWrap.classList.remove("hidden");
+        if (heading) heading.textContent = `${cat} — Active Tests`;
+        renderStudentSmartTests();
+      }
+    }
+
+    function openAdminCategoryCreator(categoryName) {
+      switchAdminTab("aiCreator");
+      const sel = document.getElementById("aiExamCategory");
+      if (sel) sel.value = categoryName;
+
+      const btnMap = {
+        "Exam Portal": { id: "tabBtnCatExam", cls: "px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white transition" },
+        "Risala Quiz": { id: "tabBtnCatRisala", cls: "px-3 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white transition" },
+        "Book Test": { id: "tabBtnCatBook", cls: "px-3 py-2 rounded-xl text-xs font-bold bg-cyan-600 text-white transition" }
+      };
+      ["tabBtnCatExam", "tabBtnCatRisala", "tabBtnCatBook"].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.className = "px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
+      });
+      const active = btnMap[categoryName];
+      if (active) {
+        const b = document.getElementById(active.id);
+        if (b) b.className = active.cls;
+      }
+      renderAdminPublishedExams();
+    }
+
+    function updateCategoryBadges() {
+      const counts = { "Exam Portal": 0, "Risala Quiz": 0, "Book Test": 0 };
+      (appState.aiExams || []).forEach(ex => {
+        if (ex.isActive && counts[ex.category] !== undefined) counts[ex.category]++;
+      });
+      const b1 = document.getElementById("catBadgeExam");
+      const b2 = document.getElementById("catBadgeRisala");
+      const b3 = document.getElementById("catBadgeBook");
+      if (b1) b1.textContent = `${counts["Exam Portal"]} Tests`;
+      if (b2) b2.textContent = `${counts["Risala Quiz"]} Tests`;
+      if (b3) b3.textContent = `${counts["Book Test"]} Tests`;
+    }
+
+    function renderStudentSmartTests() {
+      const listEl = document.getElementById("studentSmartTestsList");
+      if (!listEl || currentPortalCategory === "Daily Quiz") return;
+      const clsFilter = document.getElementById("studentClassFilter") ? document.getElementById("studentClassFilter").value : "ALL";
+      const tests = (appState.aiExams || []).filter(ex => {
+        if (!ex.isActive) return false;
+        if (ex.category !== currentPortalCategory) return false;
+        if (clsFilter !== "ALL" && ex.classLevel !== "All Classes" && ex.classLevel !== clsFilter) return false;
+        return true;
+      });
+
+      if (tests.length === 0) {
+        listEl.innerHTML = `<div class="p-5 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-dashed border-slate-300 ml-text">ഈ വിഭാഗത്തിൽ നിലവിൽ Active Tests ഒന്നും പബ്ലിഷ് ചെയ്തിട്ടില്ല.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = tests.map(ex => {
+        let lockedRecord = null;
+        if (selectedStudent) {
+          lockedRecord = (appState.examResults || []).find(r => r.testId === ex.testId && r.studentId === selectedStudent.id && r.status !== "UNLOCKED");
+        }
+        const modeBadge = ex.mode === "DESCRIPTIVE"
+          ? `<span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[10px] font-bold">Descriptive / Essay</span>`
+          : `<span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-bold">MCQ</span>`;
+
+        const actionBtn = lockedRecord
+          ? `<span class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold"><i class="fa-solid fa-lock mr-1"></i>${escapeHtml(lockedRecord.status)} (${lockedRecord.score}/${lockedRecord.maxMarks})</span>`
+          : `<button onclick="initiateSmartExam('${escapeHtml(ex.testId)}')" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow transition"><i class="fa-solid fa-play mr-1"></i>Start Test</button>`;
+
+        return `
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${modeBadge}
+                <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold">${escapeHtml(ex.classLevel)}</span>
+                <span class="text-[11px] text-slate-500 font-semibold">${escapeHtml(ex.dateStr)}</span>
+              </div>
+              <h4 class="font-extrabold text-sm sm:text-base text-slate-900 ml-text">${escapeHtml(ex.topic)}</h4>
+              <div class="text-xs text-slate-500">
+                <i class="fa-regular fa-clock mr-1"></i>${ex.durationMinutes} Mins &bull;
+                <strong>${ex.questions.length}</strong> Questions &bull;
+                <strong>${ex.totalMarks}</strong> Marks
+              </div>
+            </div>
+            <div class="shrink-0">${actionBtn}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function initiateSmartExam(testId) {
+      if (!selectedStudent) {
+        showToast("ദയവായി ആദ്യം നിങ്ങളുടെ Student ID അല്ലെങ്കിൽ പേര് തിരഞ്ഞെടുക്കുക!", "warning");
+        return;
+      }
+      const exam = (appState.aiExams || []).find(e => e.testId === testId);
+      if (!exam) return;
+
+      const url = appState.settings.webhookUrl || DEFAULT_SCRIPT_URL;
+      const attemptPayload = {
+        dateStr: getTodayDateStr(),
+        testId: exam.testId,
+        category: exam.category,
+        topic: exam.topic,
+        mode: exam.mode,
+        studentId: selectedStudent.id,
+        name: selectedStudent.name,
+        studentCategory: selectedStudent.category,
+        classLevel: exam.classLevel,
+        team: selectedStudent.team,
+        batch: selectedStudent.batch,
+        maxMarks: exam.totalMarks,
+        submittedAtFormatted: format12HourClock(new Date())
+      };
+
+      try {
+        showToast("Checking cloud lock & starting test...", "info");
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "startSmartAttempt", attempt: attemptPayload })
+        });
+        const data = await res.json();
+        if (data.status === "locked") {
+          showToast(data.message || "Already attempted or locked!", "error");
+          await syncWithGoogleSheet(false);
+          return;
+        }
+      } catch (e) {
+        console.warn("Lock pre-check error:", e);
+      }
+
+      smartExamRuntime = {
+        inProgress: true,
+        exam: exam,
+        student: selectedStudent,
+        answers: {},
+        remainingSeconds: (Number(exam.durationMinutes) || 15) * 60,
+        totalSeconds: (Number(exam.durationMinutes) || 15) * 60,
+        startTimeMs: Date.now(),
+        timerInterval: null,
+        submitting: false
+      };
+
+      document.getElementById("smartExamAvatar").textContent = selectedStudent.id.replace("ST", "");
+      document.getElementById("smartExamStudentName").textContent = selectedStudent.name;
+      document.getElementById("smartExamTopicMeta").textContent = `${exam.category} • ${exam.topic} (${exam.classLevel})`;
+      renderSmartExamQuestions();
+      updateSmartTimerDisplay();
+      smartExamRuntime.timerInterval = setInterval(() => {
+        smartExamRuntime.remainingSeconds--;
+        updateSmartTimerDisplay();
+        if (smartExamRuntime.remainingSeconds <= 0) {
+          clearInterval(smartExamRuntime.timerInterval);
+          finalizeAndSubmitSmartExam("TIME_UP");
+        }
+      }, 1000);
+
+      navigateTo("smartExam");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateSmartTimerDisplay() {
+      const sec = Math.max(0, smartExamRuntime.remainingSeconds);
+      const mins = Math.floor(sec / 60);
+      const rem = sec % 60;
+      const txt = `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+      const el = document.getElementById("smartExamTimerText");
+      if (el) el.textContent = txt;
+    }
+
+    function renderSmartExamQuestions() {
+      const wrap = document.getElementById("smartExamQuestionsList");
+      const ex = smartExamRuntime.exam;
+      if (!wrap || !ex) return;
+
+      wrap.innerHTML = ex.questions.map((q, idx) => {
+        if (ex.mode === "DESCRIPTIVE") {
+          return `
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-base font-bold text-slate-900 ml-text">
+                  <span class="px-2 py-0.5 rounded-lg bg-indigo-900 text-white text-xs mr-1.5">Q${idx + 1}</span>
+                  ${escapeHtml(q.text)}
+                </h4>
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold shrink-0">${q.marks} Marks</span>
+              </div>
+              <textarea
+                rows="6"
+                oninput="smartExamRuntime.answers[${idx}] = this.value"
+                placeholder="നിങ്ങളുടെ ഉത്തരം ഇംഗ്ലീഷിലോ മലയാളത്തിലോ മംഗ്ലീഷിലോ (Manglish) ഇവിടെ വിശദമായി എഴുതുക..."
+                class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-indigo-600 outline-none text-sm bg-slate-50/70 ml-text select-text"
+              ></textarea>
+            </div>
+          `;
+        } else {
+          const letters = ["A", "B", "C", "D"];
+          const optsHtml = (q.options || []).map((opt, oIdx) => `
+            <button type="button" id="smartOpt_${idx}_${oIdx}" onclick="selectSmartMcqOption(${idx}, ${oIdx})"
+              class="w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 transition flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-xs font-extrabold shrink-0">${letters[oIdx]}</span>
+              <span class="text-sm ml-text">${escapeHtml(opt)}</span>
+            </button>
+          `).join("");
+
+          return `
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-base font-bold text-slate-900 ml-text">
+                  <span class="px-2 py-0.5 rounded-lg bg-emerald-900 text-white text-xs mr-1.5">Q${idx + 1}</span>
+                  ${escapeHtml(q.text)}
+                </h4>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold shrink-0">${q.marks} Marks</span>
+              </div>
+              <div class="grid grid-cols-1 gap-2">${optsHtml}</div>
+            </div>
+          `;
+        }
+      }).join("");
+    }
+
+    function selectSmartMcqOption(qIdx, oIdx) {
+      smartExamRuntime.answers[qIdx] = oIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`smartOpt_${qIdx}_${i}`);
+        if (!btn) continue;
+        if (i === oIdx) {
+          btn.className = "w-full text-left p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50 font-bold transition flex items-center gap-3";
+        } else {
+          btn.className = "w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 transition flex items-center gap-3";
+        }
+      }
+    }
+
+    function confirmSmartSubmit() {
+      showConfirmDialog("പരീക്ഷ സമർപ്പിക്കുക (Submit Test)", "ഉത്തരങ്ങൾ സബ്മിറ്റ് ചെയ്യട്ടെ? സബ്മിറ്റ് ചെയ്താൽ പിന്നീട് മാറ്റാൻ കഴിയില്ല.", () => {
+        finalizeAndSubmitSmartExam("COMPLETED");
+      });
+    }
+
+    async function finalizeAndSubmitSmartExam(statusLabel) {
+      if (smartExamRuntime.submitting) return;
+      smartExamRuntime.submitting = true;
+      smartExamRuntime.inProgress = false;
+      if (smartExamRuntime.timerInterval) clearInterval(smartExamRuntime.timerInterval);
+
+      const btn = document.getElementById("smartSubmitBtn");
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>AI Grading &amp; Saving...</span>`;
+      }
+
+      const ex = smartExamRuntime.exam;
+      const st = smartExamRuntime.student;
+      const elapsedSec = Math.max(1, Math.min(smartExamRuntime.totalSeconds, Math.round((Date.now() - smartExamRuntime.startTimeMs) / 1000)));
+      const url = appState.settings.webhookUrl || DEFAULT_SCRIPT_URL;
+
+      const payload = {
+        action: "submitSmartExam",
+        submission: {
+          dateStr: getTodayDateStr(),
+          testId: ex.testId,
+          category: ex.category,
+          topic: ex.topic,
+          mode: ex.mode,
+          studentId: st.id,
+          name: st.name,
+          studentCategory: st.category,
+          classLevel: ex.classLevel,
+          team: st.team,
+          batch: st.batch,
+          maxMarks: ex.totalMarks,
+          timeTakenSeconds: elapsedSec,
+          submittedAtFormatted: format12HourClock(new Date()),
+          status: statusLabel,
+          answers: smartExamRuntime.answers
+        }
+      };
+
+      let finalScore = 0;
+      let finalMax = ex.totalMarks;
+      let finalFeedback = "Submitted";
+
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.status === "ok") {
+          finalScore = data.score;
+          finalMax = data.maxMarks;
+          finalFeedback = data.aiFeedback;
+        }
+      } catch (e) {
+        console.error("Smart submit error:", e);
+        finalFeedback = "Saved locally; please check connection.";
+      }
+
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span class="ml-text">പരീക്ഷ സമർപ്പിക്കുക (Submit Test)</span>`;
+      }
+
+      document.getElementById("smartReceiptStatusBadge").textContent = statusLabel;
+      document.getElementById("smartReceiptStudentInfo").textContent = `${st.name} (${st.id}) • ${ex.topic}`;
+      document.getElementById("smartReceiptScoreText").textContent = `${finalScore} / ${finalMax}`;
+      document.getElementById("smartReceiptTimeText").textContent = formatDurationSeconds(elapsedSec);
+      document.getElementById("smartReceiptFeedbackText").textContent = finalFeedback;
+
+      navigateTo("smartSubmitted");
+      await syncWithGoogleSheet(false);
+    }
+
+    // ==================== TEST RESULTS / MARKLIST VIEW ====================
+    function renderTestResultsView() {
+      const tbody = document.getElementById("testResultsTableBody");
+      if (!tbody) return;
+      const catF = document.getElementById("trCategoryFilter") ? document.getElementById("trCategoryFilter").value : "ALL";
+      const clsF = document.getElementById("trClassFilter") ? document.getElementById("trClassFilter").value : "ALL";
+      const q = document.getElementById("trSearchInput") ? document.getElementById("trSearchInput").value.trim().toLowerCase() : "";
+
+      const rows = (appState.examResults || []).filter(r => {
+        if (r.status === "UNLOCKED" || r.status === "IN_PROGRESS") return false;
+        if (catF !== "ALL" && r.category !== catF) return false;
+        if (clsF !== "ALL" && r.classLevel !== clsF) return false;
+        if (q && !r.name.toLowerCase().includes(q) && !r.topic.toLowerCase().includes(q) && !r.studentId.toLowerCase().includes(q)) return false;
+        return true;
+      }).slice().reverse();
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">No test results found yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">${escapeHtml(r.dateStr)}</td>
+          <td class="py-3 px-4">
+            <div class="font-bold text-slate-900">${escapeHtml(r.name)}</div>
+            <div class="text-[11px] text-slate-500">${escapeHtml(r.studentId)} &bull; ${escapeHtml(r.classLevel)}</div>
+          </td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-bold">${escapeHtml(r.category)} (${escapeHtml(r.mode)})</span>
+            <div class="font-semibold text-slate-800 mt-0.5 ml-text">${escapeHtml(r.topic)}</div>
+          </td>
+          <td class="py-3 px-4 text-right font-extrabold text-emerald-700 whitespace-nowrap">${r.score} / ${r.maxMarks}</td>
+          <td class="py-3 px-4 text-xs text-slate-600 max-w-xs ml-text">${escapeHtml(r.aiFeedback)}</td>
+        </tr>
+      `).join("");
+    }
+
+    // ==================== WEEKLY ARCHIVE HALL OF FAME ====================
+    function renderWeeklyArchiveTable(weeks) {
+      const tbody = document.getElementById("weeklyArchiveTableBody");
+      if (!tbody) return;
+      if (!weeks || weeks.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400">No weekly history yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = weeks.map(w => {
+        const win = computeWeeklyCategoryWinners(w.weekStart, w.weekEnd);
+        const fmtCell = obj => obj
+          ? `<div class="font-bold text-slate-900">${escapeHtml(obj.student.name)}</div><div class="text-[11px] text-emerald-700 font-semibold">${obj.totalScore} pts</div>`
+          : `<span class="text-slate-400 text-xs">-</span>`;
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-4 text-xs font-bold text-slate-700 whitespace-nowrap">${escapeHtml(w.weekStart)} → ${escapeHtml(w.weekEnd)}</td>
+            <td class="py-2.5 px-4">${fmtCell(win["Senior"])}</td>
+            <td class="py-2.5 px-4">${fmtCell(win["Junior"])}</td>
+            <td class="py-2.5 px-4">${fmtCell(win["Sub Junior"])}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // ==================== ADMIN: AI EXAM CREATOR & SMART RESULTS ====================
+    function onAiModeChange() {
+      const mode = document.getElementById("aiExamMode").value;
+      if (mode === "DESCRIPTIVE") {
+        document.getElementById("aiExamCount").value = 2;
+        document.getElementById("aiExamMarksPerQ").value = 5;
+      } else {
+        document.getElementById("aiExamCount").value = 10;
+        document.getElementById("aiExamMarksPerQ").value = 1;
+      }
+    }
+
+    async function generateExamWithAI() {
+      const topic = document.getElementById("aiExamTopic").value.trim();
+      const lessonContent = document.getElementById("aiExamContent").value.trim();
+      if (!topic || !lessonContent) {
+        showToast("ദയവായി പാഠഭാഗത്തിന്റെ പേരും (Topic) നോട്ടുകളും (Lesson Content) നൽകുക!", "warning");
+        return;
+      }
+      const btn = document.getElementById("btnGenerateAI");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generating...`;
+
+      const url = appState.settings.webhookUrl || DEFAULT_SCRIPT_URL;
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "generateExamAI",
+            category: document.getElementById("aiExamCategory").value,
+            classLevel: document.getElementById("aiExamClass").value,
+            topic: topic,
+            mode: document.getElementById("aiExamMode").value,
+            numQuestions: Number(document.getElementById("aiExamCount").value) || 5,
+            marksPerQuestion: Number(document.getElementById("aiExamMarksPerQ").value) || 1,
+            lessonContent: lessonContent
+          })
+        });
+        const data = await res.json();
+        if (data.status === "ok" && Array.isArray(data.questions)) {
+          aiDraftQuestions = data.questions;
+          renderAiDraftQuestions();
+          showToast(`Gemini AI generated ${aiDraftQuestions.length} questions!`, "success");
+        } else {
+          showToast(data.message || "AI Generation failed. Check Code.gs API Key.", "error");
+        }
+      } catch (e) {
+        showToast("Network error calling Gemini AI via Code.gs", "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-sparkles"></i> Generate with Gemini AI`;
+      }
+    }
+
+    function addManualDraftQuestion() {
+      const mode = document.getElementById("aiExamMode").value;
+      const marks = Number(document.getElementById("aiExamMarksPerQ").value) || (mode === "DESCRIPTIVE" ? 5 : 1);
+      if (mode === "DESCRIPTIVE") {
+        aiDraftQuestions.push({ text: "New Descriptive Question", keyPoints: "Key points for full marks", marks: marks });
+      } else {
+        aiDraftQuestions.push({ text: "New MCQ Question", options: ["Option A", "Option B", "Option C", "Option D"], correctIndex: 0, marks: marks });
+      }
+      renderAiDraftQuestions();
+    }
+
+    function renderAiDraftQuestions() {
+      const wrap = document.getElementById("aiDraftQuestionsList");
+      const countEl = document.getElementById("aiDraftCount");
+      if (countEl) countEl.textContent = aiDraftQuestions.length;
+      if (!wrap) return;
+
+      if (aiDraftQuestions.length === 0) {
+        wrap.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 border border-dashed border-slate-300 rounded-2xl">No draft questions yet.</div>`;
+        return;
+      }
+
+      const mode = document.getElementById("aiExamMode").value;
+      wrap.innerHTML = aiDraftQuestions.map((q, idx) => {
+        if (mode === "DESCRIPTIVE" || !q.options) {
+          return `
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-indigo-700">Q${idx + 1} (Descriptive)</span>
+                <div class="flex items-center gap-2">
+                  <input type="number" step="0.5" value="${q.marks || 5}" onchange="aiDraftQuestions[${idx}].marks=Number(this.value)" class="w-16 px-2 py-1 rounded-lg border text-xs font-bold" />
+                  <button onclick="aiDraftQuestions.splice(${idx},1);renderAiDraftQuestions()" class="text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button>
+                </div>
+              </div>
+              <input type="text" value="${escapeHtml(q.text)}" onchange="aiDraftQuestions[${idx}].text=this.value" class="w-full px-3 py-1.5 rounded-xl border text-xs font-bold ml-text" />
+              <textarea rows="2" onchange="aiDraftQuestions[${idx}].keyPoints=this.value" class="w-full px-3 py-1.5 rounded-xl border text-xs text-slate-600 ml-text" placeholder="Marking key points...">${escapeHtml(q.keyPoints || "")}</textarea>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-emerald-700">Q${idx + 1} (MCQ)</span>
+                <div class="flex items-center gap-2">
+                  <select onchange="aiDraftQuestions[${idx}].correctIndex=Number(this.value)" class="px-2 py-1 rounded-lg border text-xs font-bold">
+                    ${[0,1,2,3].map(i => `<option value="${i}" ${Number(q.correctIndex)===i?'selected':''}>Ans: ${['A','B','C','D'][i]}</option>`).join("")}
+                  </select>
+                  <button onclick="aiDraftQuestions.splice(${idx},1);renderAiDraftQuestions()" class="text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button>
+                </div>
+              </div>
+              <input type="text" value="${escapeHtml(q.text)}" onchange="aiDraftQuestions[${idx}].text=this.value" class="w-full px-3 py-1.5 rounded-xl border text-xs font-bold ml-text" />
+              <div class="grid grid-cols-2 gap-1.5">
+                ${(q.options || ["","","",""]).map((opt, oIdx) => `
+                  <input type="text" value="${escapeHtml(opt)}" onchange="aiDraftQuestions[${idx}].options[${oIdx}]=this.value" class="px-2.5 py-1 rounded-lg border text-[11px] ml-text" />
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }
+      }).join("");
+    }
+
+    async function publishAIExam() {
+      if (aiDraftQuestions.length === 0) {
+        showToast("Please generate or add at least 1 question first!", "warning");
+        return;
+      }
+      const topic = document.getElementById("aiExamTopic").value.trim() || "Untitled Test";
+      const totalMarks = aiDraftQuestions.reduce((acc, q) => acc + (Number(q.marks) || 1), 0);
+      const examObj = {
+        testId: "TST-" + Date.now(),
+        category: document.getElementById("aiExamCategory").value,
+        classLevel: document.getElementById("aiExamClass").value,
+        dateStr: document.getElementById("aiExamDate").value || getTodayDateStr(),
+        topic: topic,
+        mode: document.getElementById("aiExamMode").value,
+        durationMinutes: Number(document.getElementById("aiExamDuration").value) || 15,
+        totalMarks: totalMarks,
+        lessonContent: document.getElementById("aiExamContent").value.trim(),
+        questions: aiDraftQuestions,
+        isActive: true
+      };
+
+      const url = appState.settings.webhookUrl || DEFAULT_SCRIPT_URL;
+      const btn = document.getElementById("btnPublishAIExam");
+      btn.disabled = true;
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "publishAIExam", exam: examObj })
+        });
+        const data = await res.json();
+        if (data.status === "ok") {
+          showToast("Test published live to Google Sheet!", "success");
+          aiDraftQuestions = [];
+          renderAiDraftQuestions();
+          await syncWithGoogleSheet(false);
+        }
+      } catch (e) {
+        showToast("Error publishing test!", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderAdminPublishedExams() {
+      const wrap = document.getElementById("adminPublishedExamsList");
+      const cnt = document.getElementById("publishedExamsCount");
+      const list = appState.aiExams || [];
+      if (cnt) cnt.textContent = list.length;
+      if (!wrap) return;
+      if (list.length === 0) {
+        wrap.innerHTML = `<div class="text-xs text-slate-400">No published tests yet.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.slice().reverse().map(ex => `
+        <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="font-bold text-slate-900 ml-text">${escapeHtml(ex.topic)}</div>
+            <div class="text-[11px] text-slate-500">${escapeHtml(ex.category)} &bull; ${escapeHtml(ex.classLevel)} &bull; ${escapeHtml(ex.mode)} &bull; ${ex.durationMinutes}m</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="toggleAIExamStatus('${escapeHtml(ex.testId)}', ${!ex.isActive})" class="px-2.5 py-1 rounded-lg font-bold ${ex.isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+              ${ex.isActive ? 'Active' : 'Paused'}
+            </button>
+            <button onclick="deleteAIExam('${escapeHtml(ex.testId)}')" class="px-2 py-1 rounded-lg bg-red-50 text-red-600"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function toggleAIExamStatus(testId, newState) {
+      const url = appState.settings.webhookUrl || DEFAULT_SCRIPT_URL;
+      await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "toggleAIExamStatus", testId: testId, isActive: newState })
+      });
+      await syncWithGoogleSheet(false);
+    }
+
+    async function deleteAIExam(testId) {
+      showConfirmDialog("Delete Test", "Are you sure you want to delete this published test?", async () => {
+        const url = appState.settings.webhookUrl || DEFAULT_SCRIPT_URL;
+        await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "deleteAIExam", testId: testId })
+        });
+        await syncWithGoogleSheet(false);
+      });
+    }
+
+    function renderAdminSmartResults() {
+      const tbody = document.getElementById("adminSmartResultsBody");
+      if (!tbody) return;
+      const catF = document.getElementById("adminSmartCatFilter") ? document.getElementById("adminSmartCatFilter").value : "ALL";
+      const rows = (appState.examResults || []).filter(r => catF === "ALL" || r.category === catF).slice().reverse();
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">No smart exam submissions yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-3">
+            <div class="font-bold text-slate-800 ml-text">${escapeHtml(r.topic)}</div>
+            <div class="text-[11px] text-slate-500">${escapeHtml(r.dateStr)} &bull; ${escapeHtml(r.category)}</div>
+          </td>
+          <td class="py-3 px-3">
+            <div class="font-bold text-slate-900">${escapeHtml(r.name)}</div>
+            <div class="text-[11px] text-emerald-700 font-bold">${escapeHtml(r.studentId)} &bull; ${escapeHtml(r.classLevel)}</div>
+          </td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100">${escapeHtml(r.status)}</span></td>
+          <td class="py-3 px-3 font-extrabold text-indigo-700">${r.score} / ${r.maxMarks}</td>
+          <td class="py-3 px-3 text-xs text-slate-600 max-w-xs ml-text">${escapeHtml(r.aiFeedback)}</td>
+          <td class="py-3 px-3 text-right space-x-1 whitespace-nowrap">
+            <button onclick="openEditSmartMarkModal('${escapeHtml(r.testId)}', '${escapeHtml(r.studentId)}', ${r.score}, ${r.maxMarks})" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold"><i class="fa-solid fa-pen"></i></button>
+            <button onclick="allowSmartReattempt('${escapeHtml(r.testId)}', '${escapeHtml(r.studentId)}')" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold"><i class="fa-solid fa-unlock"></i></button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function openEditSmartMarkModal(testId, studentId, currentScore, maxMarks) {
+      const backdrop = document.getElementById("customModalBackdrop");
+      document.getElementById("modalTitle").textContent = `Edit Mark (${studentId})`;
+      document.getElementById("modalMessage").innerHTML = `
+        <div class="space-y-2 mt-2 text-left">
+          <label class="block text-xs font-bold text-slate-600">Score (Max: ${maxMarks})</label>
+          <input id="smartEditScoreInput" type="number" step="0.5" value="${currentScore}" class="w-full px-3 py-2 rounded-xl border text-sm font-bold" />
+          <label class="block text-xs font-bold text-slate-600">Teacher / AI Feedback</label>
+          <textarea id="smartEditFeedbackInput" rows="2" class="w-full px-3 py-2 rounded-xl border text-xs" placeholder="Optional updated feedback..."></textarea>
+        </div>
+      `;
+      document.getElementById("modalActions").innerHTML = `
+        <button onclick="closeCustomModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">Cancel</button>
+        <button onclick="saveSmartEditedMark('${testId}','${studentId}')" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">Save</button>
+      `;
+      backdrop.classList.remove("hidden");
+      backdrop.classList.add("flex");
+    }
+
+    async function saveSmartEditedMark(testId, studentId) {
+      const score = Number(document.getElementById("smartEditScoreInput").value) || 0;
+      const fb = document.getElementById("smartEditFeedbackInput").value.trim();
+      closeCustomModal();
+      const url = appState.settings.webhookUrl || DEFAULT_SCRIPT_URL;
+      const payload = { action: "updateExamMark", testId: testId, studentId: studentId, score: score };
+      if (fb) payload.aiFeedback = fb;
+      await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+      showToast("Mark updated!", "success");
+      await syncWithGoogleSheet(false);
+    }
+
+    async function allowSmartReattempt(testId, studentId) {
+      const url = appState.settings.webhookUrl || DEFAULT_SCRIPT_URL;
+      await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "allowSmartReattempt", testId: testId, studentId: studentId })
+      });
+      showToast(`Re-attempt unlocked for ${studentId}!`, "success");
+      await syncWithGoogleSheet(false);
+    }
+
+    function exportSmartResultsCSV() {
+      const rows = appState.examResults || [];
+      const headers = ["Date", "TestID", "Category", "Topic", "Mode", "StudentID", "Name", "Class", "Score", "MaxMarks", "Status", "AIFeedback"];
+      const csvRows = [headers.join(",")];
+      rows.forEach(r => {
+        csvRows.push([r.dateStr, r.testId, r.category, r.topic, r.mode, r.studentId, r.name, r.classLevel, r.score, r.maxMarks, r.status, r.aiFeedback]
+          .map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
+      });
+      const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `iQuest_Smart_Results_${getTodayDateStr()}.csv`;
+      a.click();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const d = document.getElementById("aiExamDate");
+      if (d && !d.value) d.value = getTodayDateStr();
+      if (isAdminLoggedIn) switchAdminTab("aiCreator");
+    });
+
   </script>
 </body>
 </html>
