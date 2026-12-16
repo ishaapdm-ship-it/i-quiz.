@@ -105,6 +105,12 @@
         <button id="navToppersBtn" onclick="navigateTo('leaderboard')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-900/90 text-emerald-100 hover:bg-emerald-800 border border-emerald-700 transition">
           <i class="fa-solid fa-trophy text-amber-400 mr-1"></i> Toppers
         </button>
+        <button onclick="navigateTo('languageLab')" id="navBtnLanguageLab" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-teal-800 hover:bg-teal-700 text-amber-200 border border-teal-600 transition">
+          <i class="fa-solid fa-language text-amber-300 mr-1"></i> Language Lab
+        </button>
+        <button onclick="navigateTo('testResults')" id="navBtnTestResults" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-900/90 hover:bg-indigo-800 text-sky-100 border border-indigo-700 transition">
+          <i class="fa-solid fa-clipboard-check text-sky-300 mr-1"></i> Test Results
+        </button>
         <button id="navAdminBtn" onclick="navigateTo('adminLogin')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-emerald-950 hover:bg-amber-400 shadow transition">
           <i class="fa-solid fa-shield-halved mr-1"></i> Admin
         </button>
@@ -280,20 +286,39 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-3 gap-2 sm:gap-4 mt-3 text-center">
+                              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mt-3 text-center">
+                <div class="bg-white rounded-xl p-2.5 border border-slate-200/70">
+                  <div class="text-[11px] text-slate-400 font-semibold uppercase">Class</div>
+                  <div id="previewClassLevel" class="text-xs sm:text-sm font-extrabold text-indigo-700 mt-0.5">Plus Two</div>
+                  </div>
                 <div class="bg-white rounded-xl p-2.5 border border-slate-200/70">
                   <div class="text-[11px] text-slate-400 font-semibold uppercase">Category</div>
                   <div id="previewCategory" class="text-xs sm:text-sm font-bold text-emerald-800 mt-0.5">Senior</div>
-                </div>
+                  </div>
                 <div class="bg-white rounded-xl p-2.5 border border-slate-200/70">
                   <div class="text-[11px] text-slate-400 font-semibold uppercase">Team</div>
-                  <div id="previewTeam" class="text-xs sm:text-sm font-bold text-indigo-800 mt-0.5 truncate">Fatih's Force</div>
-                </div>
+                  <div id="previewTeam" class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5 truncate">Fatih's Force</div>
+                  </div>
                 <div class="bg-white rounded-xl p-2.5 border border-slate-200/70">
                   <div class="text-[11px] text-slate-400 font-semibold uppercase">Batch</div>
-                  <div id="previewBatch" class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">Batch A</div>
+                  <div id="previewBatch" class="text-xs sm:text-sm font-bold text-slate-700 mt-0.5">Batch A</div>
+                  </div>
                 </div>
-              </div>
+
+                <!-- Student 4-Digit PIN Verification Gate -->
+                <div id="studentPinGate" class="mt-3 p-3 rounded-xl bg-white border border-emerald-200 flex flex-wrap items-center justify-between gap-2">
+                  <div class="text-xs font-bold text-slate-700 ml-text">
+                    <i class="fa-solid fa-key text-amber-500 mr-1"></i> നിങ്ങളുടെ 4-അക്ക PIN നൽകുക:
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input type="password" id="studentPinInput" maxlength="6" placeholder="PIN" onkeydown="if(event.key==='Enter') verifyStudentPin()" class="w-24 px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-center tracking-widest" />
+                    <button type="button" onclick="verifyStudentPin()" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Verify</button>
+                  </div>
+                </div>
+                <div id="studentPinVerifiedBadge" class="hidden mt-3 px-3 py-2 rounded-xl bg-emerald-100 border border-emerald-300 text-xs font-bold text-emerald-900 flex items-center justify-between">
+                  <span><i class="fa-solid fa-shield-check mr-1.5 text-emerald-700"></i>PIN Verified &bull; Locked to <strong id="verifiedClassSpan"></strong></span>
+                  <button type="button" onclick="logoutStudentPin()" class="text-[11px] text-red-700 underline">Switch Student</button>
+                </div>
 
               <!-- Global Attempt Lock Warning Box (Shown if already attempted on ANY device) -->
               <div id="alreadyAttemptedAlert" class="hidden mt-4 p-4 rounded-2xl bg-red-50 border-2 border-red-300 text-red-900">
@@ -327,14 +352,9 @@
                   <i class="fa-solid fa-layer-group text-indigo-600 mr-1"></i>
                   <span id="activeCategoryHeading">Active Tests</span>
                 </div>
-                <select id="studentClassFilter" onchange="renderStudentSmartTests()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-                  <option value="ALL">All Classes</option>
-                  <option value="Class 8">Class 8</option>
-                  <option value="Class 9">Class 9</option>
-                  <option value="Class 10">Class 10</option>
-                  <option value="Plus One">Plus One</option>
-                  <option value="Plus Two">Plus Two</option>
-                </select>
+                <span id="studentLockedClassBadge" class="px-3 py-1 rounded-xl bg-indigo-100 text-indigo-800 text-xs font-bold">
+                  <i class="fa-solid fa-lock mr-1"></i>Login to View Your Class Tests
+                </span>
               </div>
               <div id="studentSmartTestsList" class="space-y-3"></div>
             </div>
@@ -561,6 +581,100 @@
       </div>
     </section>
 
+    <!-- ==================== VIEW 3E: 60-DAY AI LANGUAGE LAB (ARABIC, ENGLISH, GERMAN) ==================== -->
+    <section id="viewLanguageLab" class="hidden space-y-6">
+      <div class="bg-gradient-to-r from-slate-900 via-teal-900 to-emerald-900 rounded-3xl p-5 sm:p-7 text-white shadow-xl flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-amber-300">60-Day AI Language Mastery</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-2 ml-text">Arabic, English &amp; German Language Lab</h2>
+          <p class="text-xs sm:text-sm text-teal-100 mt-1 ml-text">മലയാളം ഉച്ചാരണവും ശബ്ദവും സഹിതം 60 ദിവസത്തെ പഠനം. ഓരോ Day-യും 80% മാർക്കോടെ പാസ്സായാൽ അടുത്ത Day തുറക്കും!</p>
+        </div>
+        <div id="langStudentPill" class="px-4 py-2.5 rounded-2xl bg-white/10 border border-white/20 text-xs font-bold">
+          Student: Not Verified
+        </div>
+      </div>
+
+      <!-- 3 Language Selector Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <button onclick="selectLanguageTrack('English')" id="langCardEnglish" class="text-left p-5 rounded-2xl border-2 border-indigo-600 bg-indigo-900 text-white shadow-lg transition">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">🇬🇧</span>
+            <span id="langProgEnglish" class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold">Day 1 / 60</span>
+          </div>
+          <div class="font-extrabold text-base mt-2">English Mastery</div>
+          <div class="text-xs text-indigo-200 ml-text">Basic മുതൽ Fluent വരെ (60 Days)</div>
+        </button>
+
+        <button onclick="selectLanguageTrack('Arabic')" id="langCardArabic" class="text-left p-5 rounded-2xl border-2 border-slate-200 bg-white text-slate-900 hover:border-emerald-500 shadow-sm transition">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">🇸🇦</span>
+            <span id="langProgArabic" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Day 1 / 60</span>
+          </div>
+          <div class="font-extrabold text-base mt-2">Arabic Mastery (العربية)</div>
+          <div class="text-xs text-slate-500 ml-text">മലയാളം ഉച്ചാരണവും സംഭാഷണവും</div>
+        </button>
+
+        <button onclick="selectLanguageTrack('German')" id="langCardGerman" class="text-left p-5 rounded-2xl border-2 border-slate-200 bg-white text-slate-900 hover:border-amber-500 shadow-sm transition">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">🇩🇪</span>
+            <span id="langProgGerman" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Day 1 / 60</span>
+          </div>
+          <div class="font-extrabold text-base mt-2">German Mastery (Deutsch)</div>
+          <div class="text-xs text-slate-500 ml-text">മലയാളം വായനയും ഉച്ചാരണവും (A1–B1)</div>
+        </button>
+      </div>
+
+      <!-- 60-Day Roadmap Grid -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="langRoadmapTitle" class="text-base sm:text-lg font-extrabold text-slate-900">English — 60-Day Roadmap</h3>
+          <span class="text-xs text-slate-500 ml-text">🔒 Pass 80% in current Day to unlock next Day</span>
+        </div>
+        <div id="langDaysGrid" class="grid grid-cols-5 sm:grid-cols-10 md:grid-cols-12 gap-2"></div>
+      </div>
+
+      <!-- Active Day Lesson & Test Workspace -->
+      <div id="langWorkspaceCard" class="hidden bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-md space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span id="langActiveDayBadge" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">Day 1</span>
+            <h3 id="langActiveTopicTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1 ml-text">Topic</h3>
+          </div>
+          <button id="btnLoadLangLesson" onclick="loadLanguageDayLesson()" class="px-4 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow flex items-center gap-1.5">
+            <i class="fa-solid fa-sparkles"></i> Load AI Lesson &amp; Audio
+          </button>
+        </div>
+
+        <div id="langLessonContent" class="space-y-4">
+          <div class="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-dashed border-slate-300 ml-text">
+            "Load AI Lesson &amp; Audio" ബട്ടൺ അമർത്തി ഇന്നത്തെ പാഠം തുടങ്ങുക.
+          </div>
+        </div>
+
+        <!-- Ask AI Tutor -->
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2">
+          <div class="text-xs font-extrabold text-slate-700 ml-text"><i class="fa-solid fa-comments text-teal-600 mr-1"></i>Ask AI Language Tutor (സംശയങ്ങൾ ചോദിക്കാം)</div>
+          <div class="flex gap-2">
+            <input type="text" id="langTutorInput" placeholder="മലയാളത്തിലോ ഇംഗ്ലീഷിലോ സംശയം ചോദിക്കുക..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white ml-text" />
+            <button onclick="askLanguageTutor()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold">Ask AI</button>
+          </div>
+          <div id="langTutorReply" class="hidden p-3 rounded-xl bg-white border border-teal-200 text-xs text-slate-800 ml-text leading-relaxed"></div>
+        </div>
+
+        <!-- Day Mastery Test Area -->
+        <div id="langTestWrap" class="hidden pt-4 border-t border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-base font-extrabold text-slate-900 ml-text"><i class="fa-solid fa-award text-amber-500 mr-1.5"></i>Day Mastery Test (80% to Unlock Next Day)</h4>
+            <button id="btnSubmitLangTest" onclick="submitLanguageDayTest()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow">
+              Submit &amp; Check Score
+            </button>
+          </div>
+          <div id="langTestQuestionsList" class="space-y-3"></div>
+          <div id="langTestResultBanner" class="hidden p-4 rounded-2xl border text-xs sm:text-sm ml-text"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== VIEW 3D: TEST RESULTS / MARKLIST TAB ==================== -->
     <section id="viewTestResults" class="hidden space-y-6">
       <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-5 sm:p-7 space-y-5">
@@ -588,7 +702,8 @@
           <select id="trClassFilter" onchange="renderTestResultsView()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
             <option value="ALL">All Classes</option>
             <option value="All Classes">All Classes</option>
-            <option value="Class 8">Class 8</option>
+            <option value="General">General</option>
+                    <option value="Class 8">Class 8</option>
             <option value="Class 9">Class 9</option>
             <option value="Class 10">Class 10</option>
             <option value="Plus One">Plus One</option>
@@ -794,7 +909,11 @@
               <i class="fa-solid fa-cloud-arrow-up mr-1"></i>Sync
             </button>
           </div>
-          <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold">
+          <div class="flex items-center gap-1.5">
+            <button onclick="openAdminPinsModal()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold">
+              <i class="fa-solid fa-key mr-1"></i>Student PINs
+            </button>
+            <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold">
             <i class="fa-solid fa-right-from-bracket mr-1"></i>Logout
           </button>
         </div>
@@ -820,6 +939,7 @@
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">Class / Batch</label>
                   <select id="aiExamClass" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
                     <option value="All Classes">All Classes</option>
+                    <option value="General">General</option>
                     <option value="Class 8">Class 8</option>
                     <option value="Class 9">Class 9</option>
                     <option value="Class 10">Class 10</option>
@@ -1079,6 +1199,10 @@ Ans: C"
                   </select>
                 </div>
               </div>
+              <div>
+                <label class="block text-xs font-bold text-indigo-700 mb-1"><i class="fa-solid fa-key mr-1"></i>Gemini AI API Key (Saved Securely in Google Sheet)</label>
+                <input type="password" id="settingGeminiKey" placeholder="Paste your Google AI Studio Key here..." class="w-full px-3.5 py-2.5 rounded-xl border border-indigo-300 text-xs font-mono bg-white" />
+              </div>
               <button onclick="saveQuizSettings()" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow transition">
                 Save &amp; Sync Settings to Sheet
               </button>
@@ -1144,15 +1268,8 @@ Ans: C"
 
             <div class="mb-3 p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900"><strong>i-CON ERP Sync Endpoint:</strong> Append <code class="font-mono font-bold">?action=getIconSync</code> to your Web App URL to pull aggregated Daily Quiz, Exam Portal, Risala &amp; Book Test points per student.</div>
 <pre id="appsScriptCodeBlock" class="bg-slate-950 text-emerald-300 p-4 rounded-2xl text-xs font-mono overflow-x-auto max-h-96 leading-relaxed select-all">// ==================== i-QUEST (ISHA-ATHUSSUNNA DAWA DARS) ====================
-// Google Apps Script Backend (Code.gs)
-// Supports: Daily Newspaper Quiz + Exam Portal (AI MCQ &amp; Descriptive) + Risala Quiz + Book Test + i-CON ERP Sync
-
-var GEMINI_API_KEY = &#x27;YOUR_GEMINI_API_KEY_HERE&#x27;;
-
-function getGeminiKey() {
-  var propKey = PropertiesService.getScriptProperties().getProperty(&#x27;GEMINI_API_KEY&#x27;);
-  return propKey ? String(propKey).trim() : GEMINI_API_KEY;
-}
+// Google Apps Script Backend (Code.gs) - Zero External Request Permissions Needed!
+// Supports: Daily Newspaper Quiz + Exam Portal + Risala Quiz + Book Test + 60-Day Language Lab + Student PINs + i-CON ERP Sync
 
 function doGet(e) {
   var action = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action) ? e.parameter.action : &#x27;getState&#x27;;
@@ -1162,6 +1279,8 @@ function doGet(e) {
     var dailyData = getDailyQuizState(ss);
     var aiExams = getAllAIExams(ss);
     var examResults = getAllExamResults(ss);
+    var langProgress = getAllLanguageProgress(ss);
+    var studentPins = getAllStudentPins(ss);
 
     return jsonResponse({
       status: &#x27;ok&#x27;,
@@ -1170,7 +1289,9 @@ function doGet(e) {
       submissions: dailyData.submissions,
       history: dailyData.history,
       aiExams: aiExams,
-      examResults: examResults
+      examResults: examResults,
+      langProgress: langProgress,
+      studentPins: studentPins
     });
   }
 
@@ -1178,6 +1299,7 @@ function doGet(e) {
     var daily = getDailyQuizState(ss);
     var exams = getAllAIExams(ss);
     var results = getAllExamResults(ss);
+    var lang = getAllLanguageProgress(ss);
 
     var studentPointsSummary = {};
     daily.history.forEach(function(h) {
@@ -1185,16 +1307,10 @@ function doGet(e) {
       var sid = h.studentId;
       if (!studentPointsSummary[sid]) {
         studentPointsSummary[sid] = {
-          studentId: sid,
-          name: h.name,
-          category: h.category,
-          batch: h.batch,
-          dailyQuizScore: 0,
-          dailyQuizAttempts: 0,
-          examPortalScore: 0,
-          risalaScore: 0,
-          bookTestScore: 0,
-          totalQuestPoints: 0
+          studentId: sid, name: h.name, category: h.category, batch: h.batch,
+          dailyQuizScore: 0, dailyQuizAttempts: 0,
+          examPortalScore: 0, risalaScore: 0, bookTestScore: 0,
+          languageDaysMastered: 0, totalQuestPoints: 0
         };
       }
       studentPointsSummary[sid].dailyQuizScore += Number(h.score) || 0;
@@ -1207,16 +1323,10 @@ function doGet(e) {
       var sid = r.studentId;
       if (!studentPointsSummary[sid]) {
         studentPointsSummary[sid] = {
-          studentId: sid,
-          name: r.name,
-          category: r.studentCategory,
-          batch: r.batch,
-          dailyQuizScore: 0,
-          dailyQuizAttempts: 0,
-          examPortalScore: 0,
-          risalaScore: 0,
-          bookTestScore: 0,
-          totalQuestPoints: 0
+          studentId: sid, name: r.name, category: r.studentCategory, batch: r.batch,
+          dailyQuizScore: 0, dailyQuizAttempts: 0,
+          examPortalScore: 0, risalaScore: 0, bookTestScore: 0,
+          languageDaysMastered: 0, totalQuestPoints: 0
         };
       }
       var sc = Number(r.score) || 0;
@@ -1226,19 +1336,21 @@ function doGet(e) {
       studentPointsSummary[sid].totalQuestPoints += sc;
     });
 
+    lang.forEach(function(lp) {
+      var sid = lp.studentId;
+      if (studentPointsSummary[sid] &amp;&amp; lp.passed) {
+        studentPointsSummary[sid].languageDaysMastered += 1;
+        studentPointsSummary[sid].totalQuestPoints += 2;
+      }
+    });
+
     return jsonResponse({
       status: &#x27;ok&#x27;,
       appName: &#x27;i-Quest&#x27;,
       syncedAt: new Date().toISOString(),
-      dailyQuiz: {
-        settings: daily.settings,
-        submissions: daily.submissions,
-        history: daily.history
-      },
-      smartExams: {
-        tests: exams,
-        results: results
-      },
+      dailyQuiz: { settings: daily.settings, submissions: daily.submissions, history: daily.history },
+      smartExams: { tests: exams, results: results },
+      languageProgress: lang,
       studentPointsSummary: studentPointsSummary
     });
   }
@@ -1254,14 +1366,12 @@ function doPost(e) {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var action = payload.action;
 
-    // ==================== 1. DAILY NEWSPAPER QUIZ ACTIONS (BACKWARDS-COMPATIBLE) ====================
+    // ==================== 1. DAILY NEWSPAPER QUIZ ====================
     if (action === &#x27;saveQuestions&#x27;) {
       var qSheet = ss.getSheetByName(&#x27;Questions&#x27;) || ss.insertSheet(&#x27;Questions&#x27;);
       qSheet.getRange(1, 1, 1, 7).setValues([[&#x27;Question&#x27;, &#x27;OptionA&#x27;, &#x27;OptionB&#x27;, &#x27;OptionC&#x27;, &#x27;OptionD&#x27;, &#x27;CorrectIndex&#x27;, &#x27;Marks&#x27;]]);
       var lastRow = qSheet.getLastRow();
-      if (lastRow &gt;= 2) {
-        qSheet.getRange(2, 1, lastRow - 1, 7).clearContent();
-      }
+      if (lastRow &gt;= 2) qSheet.getRange(2, 1, lastRow - 1, 7).clearContent();
       var qs = payload.questions || [];
       if (qs.length &gt; 0) {
         var rows = qs.map(function(q) {
@@ -1303,25 +1413,13 @@ function doPost(e) {
       }
 
       var rowValues = [[
-        r.dateStr,
-        targetSession,
-        targetStudent,
-        r.name,
-        r.category,
-        r.team,
-        r.batch,
-        Number(r.score) || 0,
-        Number(r.maxMarks) || 25,
-        Number(r.timeTakenSeconds) || 0,
-        r.submittedAtFormatted,
-        action === &#x27;startAttempt&#x27; ? &#x27;IN_PROGRESS&#x27; : (r.mode || &#x27;COMPLETED&#x27;)
+        r.dateStr, targetSession, targetStudent, r.name, r.category, r.team, r.batch,
+        Number(r.score) || 0, Number(r.maxMarks) || 25, Number(r.timeTakenSeconds) || 0,
+        r.submittedAtFormatted, action === &#x27;startAttempt&#x27; ? &#x27;IN_PROGRESS&#x27; : (r.mode || &#x27;COMPLETED&#x27;)
       ]];
 
-      if (existingRowIdx &gt; 0) {
-        rSheet.getRange(existingRowIdx, 1, 1, 12).setValues(rowValues);
-      } else {
-        rSheet.appendRow(rowValues[0]);
-      }
+      if (existingRowIdx &gt; 0) rSheet.getRange(existingRowIdx, 1, 1, 12).setValues(rowValues);
+      else rSheet.appendRow(rowValues[0]);
       return jsonResponse({ status: &#x27;ok&#x27; });
     }
 
@@ -1344,36 +1442,22 @@ function doPost(e) {
     if (action === &#x27;wipeAllResults&#x27;) {
       var rSheet = ss.getSheetByName(&#x27;Results&#x27;) || ss.insertSheet(&#x27;Results&#x27;);
       var rLast = rSheet.getLastRow();
-      if (rLast &gt;= 2) {
-        rSheet.getRange(2, 1, rLast - 1, 12).clearContent();
-      }
+      if (rLast &gt;= 2) rSheet.getRange(2, 1, rLast - 1, 12).clearContent();
       if (payload.settings) saveSettings(ss, payload.settings);
       return jsonResponse({ status: &#x27;ok&#x27; });
     }
 
-    // ==================== 2. GEMINI AI SMART EXAM SYSTEM ====================
-    if (action === &#x27;generateExamAI&#x27;) {
-      var genResult = generateQuestionsWithGemini(payload);
-      return jsonResponse(genResult);
-    }
-
+    // ==================== 2. SMART EXAMS (EXAM PORTAL / RISALA / BOOK TEST) ====================
     if (action === &#x27;publishAIExam&#x27;) {
       var exSheet = getOrCreateAIExamsSheet(ss);
       var ex = payload.exam;
       var testId = ex.testId || (&#x27;TST-&#x27; + Date.now());
       var rowValues = [[
-        testId,
-        String(ex.category || &#x27;Exam Portal&#x27;),
-        String(ex.classLevel || &#x27;All Classes&#x27;),
-        String(ex.dateStr || &#x27;&#x27;),
-        String(ex.topic || &#x27;Untitled Test&#x27;),
-        String(ex.mode || &#x27;MCQ&#x27;),
-        Number(ex.durationMinutes) || 15,
-        Number(ex.totalMarks) || 10,
-        String(ex.lessonContent || &#x27;&#x27;),
-        JSON.stringify(ex.questions || []),
-        ex.isActive !== false,
-        String(ex.createdAt || new Date().toISOString())
+        testId, String(ex.category || &#x27;Exam Portal&#x27;), String(ex.classLevel || &#x27;All Classes&#x27;),
+        String(ex.dateStr || &#x27;&#x27;), String(ex.topic || &#x27;Untitled Test&#x27;), String(ex.mode || &#x27;MCQ&#x27;),
+        Number(ex.durationMinutes) || 15, Number(ex.totalMarks) || 10,
+        String(ex.lessonContent || &#x27;&#x27;), JSON.stringify(ex.questions || []),
+        ex.isActive !== false, String(ex.createdAt || new Date().toISOString())
       ]];
 
       var exLast = exSheet.getLastRow();
@@ -1381,17 +1465,11 @@ function doPost(e) {
       if (exLast &gt;= 2) {
         var ids = exSheet.getRange(2, 1, exLast - 1, 1).getValues();
         for (var i = 0; i &lt; ids.length; i++) {
-          if (String(ids[i][0]) === testId) {
-            foundIdx = i + 2;
-            break;
-          }
+          if (String(ids[i][0]) === testId) { foundIdx = i + 2; break; }
         }
       }
-      if (foundIdx &gt; 0) {
-        exSheet.getRange(foundIdx, 1, 1, 12).setValues(rowValues);
-      } else {
-        exSheet.appendRow(rowValues[0]);
-      }
+      if (foundIdx &gt; 0) exSheet.getRange(foundIdx, 1, 1, 12).setValues(rowValues);
+      else exSheet.appendRow(rowValues[0]);
       return jsonResponse({ status: &#x27;ok&#x27;, testId: testId });
     }
 
@@ -1416,9 +1494,7 @@ function doPost(e) {
       if (exLast &gt;= 2) {
         var ids = exSheet.getRange(2, 1, exLast - 1, 1).getValues();
         for (var i = ids.length - 1; i &gt;= 0; i--) {
-          if (String(ids[i][0]) === String(payload.testId)) {
-            exSheet.deleteRow(i + 2);
-          }
+          if (String(ids[i][0]) === String(payload.testId)) exSheet.deleteRow(i + 2);
         }
       }
       return jsonResponse({ status: &#x27;ok&#x27; });
@@ -1438,7 +1514,7 @@ function doPost(e) {
           if (String(erData[i][1]) === targetTestId &amp;&amp; String(erData[i][5]).trim().toUpperCase() === targetStudent) {
             existingIdx = i + 2;
             if (String(erData[i][15]) !== &#x27;UNLOCKED&#x27;) {
-              return jsonResponse({ status: &#x27;locked&#x27;, message: &#x27;You have already attempted or been locked out of this test.&#x27; });
+              return jsonResponse({ status: &#x27;locked&#x27;, message: &#x27;Already attempted or locked.&#x27; });
             }
             break;
           }
@@ -1446,111 +1522,26 @@ function doPost(e) {
       }
 
       var rowValues = [[
-        String(r.dateStr || &#x27;&#x27;),
-        targetTestId,
-        String(r.category || &#x27;Exam Portal&#x27;),
-        String(r.topic || &#x27;&#x27;),
-        String(r.mode || &#x27;MCQ&#x27;),
-        targetStudent,
-        String(r.name || &#x27;&#x27;),
-        String(r.studentCategory || &#x27;&#x27;),
-        String(r.classLevel || &#x27;&#x27;),
-        String(r.team || &#x27;&#x27;),
-        String(r.batch || &#x27;&#x27;),
-        0,
-        Number(r.maxMarks) || 10,
-        0,
-        String(r.submittedAtFormatted || &#x27;&#x27;),
-        &#x27;IN_PROGRESS&#x27;,
-        &#x27;{}&#x27;,
-        &#x27;In Progress&#x27;
+        String(r.dateStr || &#x27;&#x27;), targetTestId, String(r.category || &#x27;Exam Portal&#x27;), String(r.topic || &#x27;&#x27;),
+        String(r.mode || &#x27;MCQ&#x27;), targetStudent, String(r.name || &#x27;&#x27;), String(r.studentCategory || &#x27;&#x27;),
+        String(r.classLevel || &#x27;&#x27;), String(r.team || &#x27;&#x27;), String(r.batch || &#x27;&#x27;),
+        0, Number(r.maxMarks) || 10, 0, String(r.submittedAtFormatted || &#x27;&#x27;),
+        &#x27;IN_PROGRESS&#x27;, &#x27;{}&#x27;, &#x27;In Progress&#x27;
       ]];
 
-      if (existingIdx &gt; 0) {
-        erSheet.getRange(existingIdx, 1, 1, 18).setValues(rowValues);
-      } else {
-        erSheet.appendRow(rowValues[0]);
-      }
+      if (existingIdx &gt; 0) erSheet.getRange(existingIdx, 1, 1, 18).setValues(rowValues);
+      else erSheet.appendRow(rowValues[0]);
       return jsonResponse({ status: &#x27;ok&#x27; });
     }
 
     if (action === &#x27;submitSmartExam&#x27;) {
       var erSheet = getOrCreateExamResultsSheet(ss);
-      var exSheet = getOrCreateAIExamsSheet(ss);
       var sub = payload.submission;
       var targetTestId = String(sub.testId);
       var targetStudent = String(sub.studentId).trim().toUpperCase();
-      var finalStatus = String(sub.status || &#x27;COMPLETED&#x27;);
-
-      // Lookup exam details from AI_Exams
-      var examObj = null;
-      var exLast = exSheet.getLastRow();
-      if (exLast &gt;= 2) {
-        var exData = exSheet.getRange(2, 1, exLast - 1, 12).getValues();
-        for (var i = 0; i &lt; exData.length; i++) {
-          if (String(exData[i][0]) === targetTestId) {
-            examObj = {
-              testId: String(exData[i][0]),
-              category: String(exData[i][1]),
-              classLevel: String(exData[i][2]),
-              dateStr: String(exData[i][3]),
-              topic: String(exData[i][4]),
-              mode: String(exData[i][5]),
-              totalMarks: Number(exData[i][7]) || 10,
-              lessonContent: String(exData[i][8] || &#x27;&#x27;),
-              questions: JSON.parse(String(exData[i][9] || &#x27;[]&#x27;))
-            };
-            break;
-          }
-        }
-      }
-
-      var computedScore = 0;
-      var maxMarks = examObj ? examObj.totalMarks : (Number(sub.maxMarks) || 10);
-      var aiFeedback = &#x27;&#x27;;
-      var answersObj = sub.answers || {};
-
-      if (examObj &amp;&amp; examObj.mode === &#x27;MCQ&#x27;) {
-        maxMarks = 0;
-        examObj.questions.forEach(function(q, idx) {
-          var qMarks = Number(q.marks) || 1;
-          maxMarks += qMarks;
-          if (answersObj[idx] !== undefined &amp;&amp; Number(answersObj[idx]) === Number(q.correctIndex)) {
-            computedScore += qMarks;
-          }
-        });
-        aiFeedback = finalStatus === &#x27;LOCKED_VIOLATION&#x27;
-          ? &#x27;Auto-locked due to tab/app switch violation. Partial MCQ score recorded.&#x27;
-          : &#x27;Auto-graded MCQ Exam (&#x27; + computedScore + &#x27; / &#x27; + maxMarks + &#x27;).&#x27;;
-      } else if (examObj &amp;&amp; examObj.mode === &#x27;DESCRIPTIVE&#x27;) {
-        var hasAnyText = false;
-        Object.keys(answersObj).forEach(function(k) {
-          if (String(answersObj[k] || &#x27;&#x27;).trim().length &gt; 2) hasAnyText = true;
-        });
-
-        if (!hasAnyText) {
-          computedScore = 0;
-          aiFeedback = finalStatus === &#x27;LOCKED_VIOLATION&#x27;
-            ? &#x27;Auto-locked due to tab/app switch violation before writing answers.&#x27;
-            : &#x27;No written answer submitted.&#x27;;
-        } else {
-          var gradeRes = gradeDescriptiveWithGemini(examObj.topic, examObj.lessonContent, examObj.questions, answersObj);
-          computedScore = gradeRes.totalScore;
-          aiFeedback = gradeRes.feedback;
-          if (finalStatus === &#x27;LOCKED_VIOLATION&#x27;) {
-            aiFeedback = &#x27;[TAB SWITCH LOCKED] &#x27; + aiFeedback;
-          }
-        }
-      } else {
-        computedScore = Number(sub.score) || 0;
-        aiFeedback = String(sub.aiFeedback || &#x27;Submitted&#x27;);
-      }
-
-      computedScore = Math.round(computedScore * 10) / 10;
-      if (computedScore &gt; maxMarks) computedScore = maxMarks;
-
       var erLast = erSheet.getLastRow();
       var existingIdx = -1;
+
       if (erLast &gt;= 2) {
         var erData = erSheet.getRange(2, 1, erLast - 1, 18).getValues();
         for (var i = 0; i &lt; erData.length; i++) {
@@ -1562,39 +1553,18 @@ function doPost(e) {
       }
 
       var rowValues = [[
-        String(sub.dateStr || &#x27;&#x27;),
-        targetTestId,
-        String(sub.category || (examObj ? examObj.category : &#x27;Exam Portal&#x27;)),
-        String(sub.topic || (examObj ? examObj.topic : &#x27;&#x27;)),
-        String(examObj ? examObj.mode : (sub.mode || &#x27;MCQ&#x27;)),
-        targetStudent,
-        String(sub.name || &#x27;&#x27;),
-        String(sub.studentCategory || &#x27;&#x27;),
-        String(sub.classLevel || &#x27;&#x27;),
-        String(sub.team || &#x27;&#x27;),
-        String(sub.batch || &#x27;&#x27;),
-        computedScore,
-        maxMarks,
-        Number(sub.timeTakenSeconds) || 0,
-        String(sub.submittedAtFormatted || &#x27;&#x27;),
-        finalStatus,
-        JSON.stringify(answersObj),
-        aiFeedback
+        String(sub.dateStr || &#x27;&#x27;), targetTestId, String(sub.category || &#x27;Exam Portal&#x27;), String(sub.topic || &#x27;&#x27;),
+        String(sub.mode || &#x27;MCQ&#x27;), targetStudent, String(sub.name || &#x27;&#x27;), String(sub.studentCategory || &#x27;&#x27;),
+        String(sub.classLevel || &#x27;&#x27;), String(sub.team || &#x27;&#x27;), String(sub.batch || &#x27;&#x27;),
+        Number(sub.score) || 0, Number(sub.maxMarks) || 10, Number(sub.timeTakenSeconds) || 0,
+        String(sub.submittedAtFormatted || &#x27;&#x27;), String(sub.status || &#x27;COMPLETED&#x27;),
+        JSON.stringify(sub.answers || {}), String(sub.aiFeedback || &#x27;Graded&#x27;)
       ]];
 
-      if (existingIdx &gt; 0) {
-        erSheet.getRange(existingIdx, 1, 1, 18).setValues(rowValues);
-      } else {
-        erSheet.appendRow(rowValues[0]);
-      }
+      if (existingIdx &gt; 0) erSheet.getRange(existingIdx, 1, 1, 18).setValues(rowValues);
+      else erSheet.appendRow(rowValues[0]);
 
-      return jsonResponse({
-        status: &#x27;ok&#x27;,
-        score: computedScore,
-        maxMarks: maxMarks,
-        aiFeedback: aiFeedback,
-        examStatus: finalStatus
-      });
+      return jsonResponse({ status: &#x27;ok&#x27;, score: Number(sub.score) || 0, maxMarks: Number(sub.maxMarks) || 10, aiFeedback: String(sub.aiFeedback || &#x27;&#x27;) });
     }
 
     if (action === &#x27;updateExamMark&#x27;) {
@@ -1607,9 +1577,7 @@ function doPost(e) {
         for (var i = 0; i &lt; erData.length; i++) {
           if (String(erData[i][1]) === targetTestId &amp;&amp; String(erData[i][5]).trim().toUpperCase() === targetStudent) {
             erSheet.getRange(i + 2, 12).setValue(Number(payload.score) || 0);
-            if (payload.aiFeedback !== undefined) {
-              erSheet.getRange(i + 2, 18).setValue(String(payload.aiFeedback));
-            }
+            if (payload.aiFeedback !== undefined) erSheet.getRange(i + 2, 18).setValue(String(payload.aiFeedback));
             break;
           }
         }
@@ -1633,6 +1601,53 @@ function doPost(e) {
       return jsonResponse({ status: &#x27;ok&#x27; });
     }
 
+    // ==================== 3. LANGUAGE LAB PROGRESS ====================
+    if (action === &#x27;saveLanguageProgress&#x27;) {
+      var lpSheet = getOrCreateLanguageSheet(ss);
+      var lp = payload.progress;
+      var sid = String(lp.studentId).trim().toUpperCase();
+      var lang = String(lp.language);
+      var dayNum = Number(lp.day) || 1;
+
+      var lpLast = lpSheet.getLastRow();
+      var foundIdx = -1;
+      if (lpLast &gt;= 2) {
+        var lpData = lpSheet.getRange(2, 1, lpLast - 1, 7).getValues();
+        for (var i = 0; i &lt; lpData.length; i++) {
+          if (String(lpData[i][0]).trim().toUpperCase() === sid &amp;&amp; String(lpData[i][1]) === lang &amp;&amp; Number(lpData[i][2]) === dayNum) {
+            foundIdx = i + 2;
+            break;
+          }
+        }
+      }
+
+      var rowValues = [[
+        sid, lang, dayNum, Number(lp.score) || 0, Boolean(lp.passed), String(lp.feedback || &#x27;&#x27;), String(lp.updatedAt || new Date().toISOString())
+      ]];
+
+      if (foundIdx &gt; 0) lpSheet.getRange(foundIdx, 1, 1, 7).setValues(rowValues);
+      else lpSheet.appendRow(rowValues[0]);
+      return jsonResponse({ status: &#x27;ok&#x27; });
+    }
+
+    // ==================== 4. STUDENT PINS ====================
+    if (action === &#x27;saveStudentPin&#x27;) {
+      var pSheet = getOrCreatePinsSheet(ss);
+      var sid = String(payload.studentId).trim().toUpperCase();
+      var pin = String(payload.pin).trim();
+      var pLast = pSheet.getLastRow();
+      var foundIdx = -1;
+      if (pLast &gt;= 2) {
+        var pData = pSheet.getRange(2, 1, pLast - 1, 2).getValues();
+        for (var i = 0; i &lt; pData.length; i++) {
+          if (String(pData[i][0]).trim().toUpperCase() === sid) { foundIdx = i + 2; break; }
+        }
+      }
+      if (foundIdx &gt; 0) pSheet.getRange(foundIdx, 2).setValue(pin);
+      else pSheet.appendRow([sid, pin]);
+      return jsonResponse({ status: &#x27;ok&#x27; });
+    }
+
     return jsonResponse({ status: &#x27;unknown_action&#x27; });
   } catch (err) {
     return jsonResponse({ status: &#x27;error&#x27;, message: String(err) });
@@ -1641,132 +1656,7 @@ function doPost(e) {
   }
 }
 
-// ==================== GEMINI AI HELPERS ====================
-function callGeminiAPI(promptText) {
-  var apiKey = getGeminiKey();
-  var url = &#x27;https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=&#x27; + encodeURIComponent(apiKey);
-  var reqBody = {
-    contents: [{ parts: [{ text: promptText }] }],
-    generationConfig: {
-      temperature: 0.3,
-      responseMimeType: &#x27;application/json&#x27;
-    }
-  };
-
-  var res = UrlFetchApp.fetch(url, {
-    method: &#x27;post&#x27;,
-    contentType: &#x27;application/json&#x27;,
-    payload: JSON.stringify(reqBody),
-    muteHttpExceptions: true
-  });
-
-  var code = res.getResponseCode();
-  var rawText = res.getContentText();
-  if (code &lt; 200 || code &gt;= 300) {
-    return { ok: false, error: &#x27;Gemini API Error (&#x27; + code + &#x27;): &#x27; + rawText };
-  }
-
-  var parsed = JSON.parse(rawText);
-  var outText = parsed &amp;&amp; parsed.candidates &amp;&amp; parsed.candidates[0] &amp;&amp; parsed.candidates[0].content &amp;&amp; parsed.candidates[0].content.parts &amp;&amp; parsed.candidates[0].content.parts[0]
-    ? parsed.candidates[0].content.parts[0].text
-    : &#x27;&#x27;;
-  outText = outText.replace(/```json/gi, &#x27;&#x27;).replace(/```/g, &#x27;&#x27;).trim();
-  return { ok: true, text: outText };
-}
-
-function generateQuestionsWithGemini(payload) {
-  var mode = String(payload.mode || &#x27;MCQ&#x27;);
-  var numQ = Number(payload.numQuestions) || (mode === &#x27;MCQ&#x27; ? 10 : 2);
-  var marksPerQ = Number(payload.marksPerQuestion) || (mode === &#x27;MCQ&#x27; ? 1 : 5);
-  var topic = String(payload.topic || &#x27;General Lesson&#x27;);
-  var classLevel = String(payload.classLevel || &#x27;All Classes&#x27;);
-  var lessonContent = String(payload.lessonContent || &#x27;&#x27;);
-
-  var prompt = &#x27;&#x27;;
-  if (mode === &#x27;MCQ&#x27;) {
-    prompt = &#x27;You are an expert teacher at an Islamic &amp; Academic Dawa Dars. Generate exactly &#x27; + numQ + &#x27; high-quality Multiple Choice Questions (MCQ) for &#x27; + classLevel + &#x27; on the topic &quot;&#x27; + topic + &#x27;&quot;.
-&#x27; +
-      &#x27;Match the language of the lesson content (if Malayalam, write questions and options in Malayalam; if English, write in English).
-&#x27; +
-      &#x27;Lesson Content:
-&#x27; + lessonContent + &#x27;
-
-&#x27; +
-      &#x27;Return ONLY a valid JSON object with this exact schema:
-&#x27; +
-      &#x27;{&quot;questions&quot;: [{&quot;text&quot;: &quot;Question text&quot;, &quot;options&quot;: [&quot;Opt A&quot;, &quot;Opt B&quot;, &quot;Opt C&quot;, &quot;Opt D&quot;], &quot;correctIndex&quot;: 0, &quot;marks&quot;: &#x27; + marksPerQ + &#x27;}]}&#x27;;
-  } else {
-    prompt = &#x27;You are an expert teacher at an Islamic &amp; Academic Dawa Dars. Generate exactly &#x27; + numQ + &#x27; Descriptive / Essay questions (each worth &#x27; + marksPerQ + &#x27; marks) for &#x27; + classLevel + &#x27; on the topic &quot;&#x27; + topic + &#x27;&quot;.
-&#x27; +
-      &#x27;Match the language of the lesson content (Malayalam or English).
-&#x27; +
-      &#x27;Lesson Content:
-&#x27; + lessonContent + &#x27;
-
-&#x27; +
-      &#x27;Return ONLY a valid JSON object with this exact schema:
-&#x27; +
-      &#x27;{&quot;questions&quot;: [{&quot;text&quot;: &quot;Descriptive question text&quot;, &quot;keyPoints&quot;: &quot;Key points expected in the student answer for full marks&quot;, &quot;marks&quot;: &#x27; + marksPerQ + &#x27;}]}&#x27;;
-  }
-
-  var res = callGeminiAPI(prompt);
-  if (!res.ok) {
-    return { status: &#x27;error&#x27;, message: res.error };
-  }
-  try {
-    var obj = JSON.parse(res.text);
-    return { status: &#x27;ok&#x27;, questions: obj.questions || [] };
-  } catch (e) {
-    return { status: &#x27;error&#x27;, message: &#x27;Failed to parse AI JSON: &#x27; + String(e) };
-  }
-}
-
-function gradeDescriptiveWithGemini(topic, lessonContent, questions, answersObj) {
-  var qaList = questions.map(function(q, idx) {
-    return {
-      questionNumber: idx + 1,
-      question: q.text,
-      maxMarks: Number(q.marks) || 5,
-      keyPoints: q.keyPoints || &#x27;&#x27;,
-      studentAnswer: String(answersObj[idx] || &#x27;&#x27;).trim()
-    };
-  });
-
-  var prompt = &#x27;You are a fair, intelligent teacher grading a student\&#x27;s Descriptive/Essay exam.
-&#x27; +
-    &#x27;IMPORTANT: The student may write their answer in English, Malayalam, OR Manglish (Malayalam written in English letters, e.g., &quot;nalla karyam aanu&quot;, &quot;rasoolullah paranjath...&quot;). Understand Manglish fluently and grade purely on conceptual accuracy, key points covered, and clarity—never penalize Manglish spelling.
-
-&#x27; +
-    &#x27;Topic: &#x27; + topic + &#x27;
-&#x27; +
-    &#x27;Reference Lesson Content:
-&#x27; + lessonContent + &#x27;
-
-&#x27; +
-    &#x27;Questions &amp; Student Answers:
-&#x27; + JSON.stringify(qaList) + &#x27;
-
-&#x27; +
-    &#x27;Return ONLY a valid JSON object with this exact schema:
-&#x27; +
-    &#x27;{&quot;totalScore&quot;: 8.5, &quot;feedback&quot;: &quot;Concise 2-3 sentence constructive feedback mentioning strengths and missing points.&quot;}&#x27;;
-
-  var res = callGeminiAPI(prompt);
-  if (!res.ok) {
-    return { totalScore: 0, feedback: &#x27;Pending Manual Review (AI Error: &#x27; + res.error + &#x27;)&#x27; };
-  }
-  try {
-    var obj = JSON.parse(res.text);
-    return {
-      totalScore: Number(obj.totalScore) || 0,
-      feedback: String(obj.feedback || &#x27;Graded by Gemini AI.&#x27;)
-    };
-  } catch (e) {
-    return { totalScore: 0, feedback: &#x27;Pending Manual Review (AI Parse Error)&#x27; };
-  }
-}
-
-// ==================== DATA HELPERS ====================
+// ==================== HELPERS ====================
 function getDailyQuizState(ss) {
   var qSheet = ss.getSheetByName(&#x27;Questions&#x27;) || ss.insertSheet(&#x27;Questions&#x27;);
   var qLast = qSheet.getLastRow();
@@ -1802,18 +1692,10 @@ function getDailyQuizState(ss) {
       var sid = String(r[2]).trim().toUpperCase();
       if (!sid) return;
       var rec = {
-        dateStr: String(r[0]),
-        quizSessionId: String(r[1]),
-        studentId: sid,
-        name: String(r[3]),
-        category: String(r[4]),
-        team: String(r[5]),
-        batch: String(r[6]),
-        score: Number(r[7]) || 0,
-        maxMarks: Number(r[8]) || 25,
-        timeTakenSeconds: Number(r[9]) || 0,
-        submittedAtFormatted: String(r[10]),
-        mode: String(r[11] || &#x27;COMPLETED&#x27;)
+        dateStr: String(r[0]), quizSessionId: String(r[1]), studentId: sid, name: String(r[3]),
+        category: String(r[4]), team: String(r[5]), batch: String(r[6]),
+        score: Number(r[7]) || 0, maxMarks: Number(r[8]) || 25, timeTakenSeconds: Number(r[9]) || 0,
+        submittedAtFormatted: String(r[10]), mode: String(r[11] || &#x27;COMPLETED&#x27;)
       };
       allHistory.push(rec);
       if (rec.quizSessionId === activeSessionId &amp;&amp; rec.mode !== &#x27;UNLOCKED&#x27;) {
@@ -1841,6 +1723,22 @@ function getOrCreateExamResultsSheet(ss) {
   return sheet;
 }
 
+function getOrCreateLanguageSheet(ss) {
+  var sheet = ss.getSheetByName(&#x27;Language_Progress&#x27;) || ss.insertSheet(&#x27;Language_Progress&#x27;);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([&#x27;StudentID&#x27;, &#x27;Language&#x27;, &#x27;Day&#x27;, &#x27;Score&#x27;, &#x27;Passed&#x27;, &#x27;Feedback&#x27;, &#x27;UpdatedAt&#x27;]);
+  }
+  return sheet;
+}
+
+function getOrCreatePinsSheet(ss) {
+  var sheet = ss.getSheetByName(&#x27;Student_PINs&#x27;) || ss.insertSheet(&#x27;Student_PINs&#x27;);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([&#x27;StudentID&#x27;, &#x27;PIN&#x27;]);
+  }
+  return sheet;
+}
+
 function getAllAIExams(ss) {
   var sheet = getOrCreateAIExamsSheet(ss);
   var last = sheet.getLastRow();
@@ -1852,16 +1750,9 @@ function getAllAIExams(ss) {
     var qs = [];
     try { qs = JSON.parse(String(r[9] || &#x27;[]&#x27;)); } catch (e) {}
     list.push({
-      testId: String(r[0]),
-      category: String(r[1]),
-      classLevel: String(r[2]),
-      dateStr: String(r[3]),
-      topic: String(r[4]),
-      mode: String(r[5]),
-      durationMinutes: Number(r[6]) || 15,
-      totalMarks: Number(r[7]) || 10,
-      lessonContent: String(r[8] || &#x27;&#x27;),
-      questions: qs,
+      testId: String(r[0]), category: String(r[1]), classLevel: String(r[2]), dateStr: String(r[3]),
+      topic: String(r[4]), mode: String(r[5]), durationMinutes: Number(r[6]) || 15, totalMarks: Number(r[7]) || 10,
+      lessonContent: String(r[8] || &#x27;&#x27;), questions: qs,
       isActive: r[10] === true || String(r[10]).toUpperCase() === &#x27;TRUE&#x27;,
       createdAt: String(r[11] || &#x27;&#x27;)
     });
@@ -1881,49 +1772,75 @@ function getAllExamResults(ss) {
     var ans = {};
     try { ans = JSON.parse(String(r[16] || &#x27;{}&#x27;)); } catch (e) {}
     list.push({
-      dateStr: String(r[0]),
-      testId: String(r[1]),
-      category: String(r[2]),
-      topic: String(r[3]),
-      mode: String(r[4]),
-      studentId: sid,
-      name: String(r[6]),
-      studentCategory: String(r[7]),
-      classLevel: String(r[8]),
-      team: String(r[9]),
-      batch: String(r[10]),
-      score: Number(r[11]) || 0,
-      maxMarks: Number(r[12]) || 10,
-      timeTakenSeconds: Number(r[13]) || 0,
-      submittedAtFormatted: String(r[14]),
-      status: String(r[15] || &#x27;COMPLETED&#x27;),
-      answers: ans,
-      aiFeedback: String(r[17] || &#x27;&#x27;)
+      dateStr: String(r[0]), testId: String(r[1]), category: String(r[2]), topic: String(r[3]),
+      mode: String(r[4]), studentId: sid, name: String(r[6]), studentCategory: String(r[7]),
+      classLevel: String(r[8]), team: String(r[9]), batch: String(r[10]),
+      score: Number(r[11]) || 0, maxMarks: Number(r[12]) || 10, timeTakenSeconds: Number(r[13]) || 0,
+      submittedAtFormatted: String(r[14]), status: String(r[15] || &#x27;COMPLETED&#x27;),
+      answers: ans, aiFeedback: String(r[17] || &#x27;&#x27;)
     });
   });
   return list;
 }
 
+function getAllLanguageProgress(ss) {
+  var sheet = getOrCreateLanguageSheet(ss);
+  var last = sheet.getLastRow();
+  if (last &lt; 2) return [];
+  var data = sheet.getRange(2, 1, last - 1, 7).getValues();
+  var list = [];
+  data.forEach(function(r) {
+    var sid = String(r[0]).trim().toUpperCase();
+    if (!sid) return;
+    list.push({
+      studentId: sid, language: String(r[1]), day: Number(r[2]) || 1,
+      score: Number(r[3]) || 0, passed: r[4] === true || String(r[4]).toUpperCase() === &#x27;TRUE&#x27;,
+      feedback: String(r[5] || &#x27;&#x27;), updatedAt: String(r[6] || &#x27;&#x27;)
+    });
+  });
+  return list;
+}
+
+function getAllStudentPins(ss) {
+  var sheet = getOrCreatePinsSheet(ss);
+  var last = sheet.getLastRow();
+  var map = {};
+  if (last &gt;= 2) {
+    var data = sheet.getRange(2, 1, last - 1, 2).getValues();
+    data.forEach(function(r) {
+      var sid = String(r[0]).trim().toUpperCase();
+      if (sid &amp;&amp; String(r[1]).trim()) map[sid] = String(r[1]).trim();
+    });
+  }
+  return map;
+}
+
 function getOrCreateSettings(ss) {
   var sSheet = ss.getSheetByName(&#x27;Settings&#x27;) || ss.insertSheet(&#x27;Settings&#x27;);
   if (sSheet.getLastRow() &lt; 2) {
-    var def = { title: &#x27;Daily Newspaper &amp; General Knowledge Quiz&#x27;, durationMinutes: 5, isActive: true, quizSessionId: &#x27;SES-1&#x27; };
+    var def = { title: &#x27;Daily Newspaper &amp; General Knowledge Quiz&#x27;, durationMinutes: 5, isActive: true, quizSessionId: &#x27;SES-1&#x27;, geminiApiKey: &#x27;&#x27; };
     saveSettings(ss, def);
     return def;
   }
-  var row = sSheet.getRange(2, 1, 1, 4).getValues()[0];
+  var row = sSheet.getRange(2, 1, 1, 5).getValues()[0];
   return {
     title: String(row[0] || &#x27;Daily Newspaper &amp; General Knowledge Quiz&#x27;),
     durationMinutes: Number(row[1]) || 5,
     isActive: row[2] === true || String(row[2]).toUpperCase() === &#x27;TRUE&#x27;,
-    quizSessionId: String(row[3] || &#x27;SES-1&#x27;)
+    quizSessionId: String(row[3] || &#x27;SES-1&#x27;),
+    geminiApiKey: String(row[4] || &#x27;&#x27;)
   };
 }
 
 function saveSettings(ss, s) {
   var sSheet = ss.getSheetByName(&#x27;Settings&#x27;) || ss.insertSheet(&#x27;Settings&#x27;);
-  sSheet.getRange(1, 1, 1, 4).setValues([[&#x27;Title&#x27;, &#x27;DurationMinutes&#x27;, &#x27;IsActive&#x27;, &#x27;QuizSessionId&#x27;]]);
-  sSheet.getRange(2, 1, 1, 4).setValues([[s.title, Number(s.durationMinutes) || 5, Boolean(s.isActive), String(s.quizSessionId || &#x27;SES-1&#x27;)]]);
+  sSheet.getRange(1, 1, 1, 5).setValues([[&#x27;Title&#x27;, &#x27;DurationMinutes&#x27;, &#x27;IsActive&#x27;, &#x27;QuizSessionId&#x27;, &#x27;GeminiApiKey&#x27;]]);
+  var existingKey = &#x27;&#x27;;
+  if (sSheet.getLastRow() &gt;= 2) {
+    existingKey = String(sSheet.getRange(2, 5).getValue() || &#x27;&#x27;);
+  }
+  var keyToSave = s.geminiApiKey !== undefined ? String(s.geminiApiKey) : existingKey;
+  sSheet.getRange(2, 1, 1, 5).setValues([[s.title, Number(s.durationMinutes) || 5, Boolean(s.isActive), String(s.quizSessionId || &#x27;SES-1&#x27;), keyToSave]]);
 }
 
 function jsonResponse(obj) {
@@ -1949,34 +1866,34 @@ function jsonResponse(obj) {
 
     // 2. EXACT 28-STUDENT ROSTER (ST001 - ST028)
     const STUDENTS = [
-      { id: "ST001", name: "MUHAMMED RAFI TP", category: "Senior", team: "Fatih's Force", batch: "Batch A" },
-      { id: "ST002", name: "AHAMMED KABEER", category: "Senior", team: "Cordoba Knights", batch: "Batch A" },
-      { id: "ST003", name: "LUKHMAN.VK", category: "Senior", team: "Fatih's Force", batch: "Batch B" },
-      { id: "ST004", name: "MUHAMMED.K", category: "Senior", team: "Samarqand Avengers", batch: "Batch B" },
-      { id: "ST005", name: "MUHAMMED FASALURAHMAN.P", category: "Senior", team: "Baghdad Gild", batch: "Batch B" },
-      { id: "ST006", name: "MUHAMMED FADHAL.P", category: "Junior", team: "Baghdad Gild", batch: "Batch C" },
-      { id: "ST007", name: "MUHAMMED SHAMMAS.N", category: "Junior", team: "Baghdad Gild", batch: "Batch C" },
-      { id: "ST008", name: "MUHAMMED MIDLAJ.N", category: "Junior", team: "Cordoba Knights", batch: "Batch C" },
-      { id: "ST009", name: "MUHAMMED RAEES.TK", category: "Junior", team: "Samarqand Avengers", batch: "Batch C" },
-      { id: "ST010", name: "MUHAMMED RABEEH.MT", category: "Junior", team: "Samarqand Avengers", batch: "Batch D" },
-      { id: "ST011", name: "MUHAMMED THWAYYIB", category: "Junior", team: "Fatih's Force", batch: "Batch D" },
-      { id: "ST012", name: "MUHAMMED SINAN.NC", category: "Junior", team: "Samarqand Avengers", batch: "Batch D" },
-      { id: "ST013", name: "MUHAMMED MUSHAB", category: "Junior", team: "Fatih's Force", batch: "Batch D" },
-      { id: "ST014", name: "MASHHOORUL HAQ", category: "Junior", team: "Fatih's Force", batch: "Batch D" },
-      { id: "ST015", name: "MUHAMMED RAHOOF.P", category: "Junior", team: "Cordoba Knights", batch: "Batch D" },
-      { id: "ST016", name: "MUHAMMED SHIHAL.T", category: "Sub Junior", team: "Baghdad Gild", batch: "Batch E" },
-      { id: "ST017", name: "MUHAMMED SAEED.VK", category: "Sub Junior", team: "Samarqand Avengers", batch: "Batch E" },
-      { id: "ST018", name: "MUHAMMED HADHI.VP", category: "Sub Junior", team: "Samarqand Avengers", batch: "Batch E" },
-      { id: "ST019", name: "MUHAMMED SINAN.E", category: "Sub Junior", team: "Fatih's Force", batch: "Batch E" },
-      { id: "ST020", name: "MUHAMMED MARZOOQ.VK", category: "Sub Junior", team: "Cordoba Knights", batch: "Batch F" },
-      { id: "ST021", name: "MUHAMMED AZHARUDHEEN.N", category: "Sub Junior", team: "Baghdad Gild", batch: "Batch F" },
-      { id: "ST022", name: "MUHAMMED RAZI", category: "Sub Junior", team: "Baghdad Gild", batch: "Batch F" },
-      { id: "ST023", name: "MUHAMMED MISBAH.P", category: "Sub Junior", team: "Fatih's Force", batch: "Batch F" },
-      { id: "ST024", name: "MUHHAMMED SINAN.EK", category: "Sub Junior", team: "Cordoba Knights", batch: "Batch F" },
-      { id: "ST025", name: "MUHAMMED RAFEEH", category: "Sub Junior", team: "Baghdad Gild", batch: "Batch F" },
-      { id: "ST026", name: "MUHAMMED NIZAMUDHEEN", category: "Sub Junior", team: "Cordoba Knights", batch: "Batch F" },
-      { id: "ST027", name: "MUHAMMED FUWAD", category: "Sub Junior", team: "Fatih's Force", batch: "Batch G" },
-      { id: "ST028", name: "MUHAMMED KHIDASH", category: "Sub Junior", team: "Cordoba Knights", batch: "Batch G" }
+      { id: "ST001", name: "MUHAMMED RAFI PANDIYATTUPURAM", category: "Senior", classLevel: "General", team: "Fatih's Force", batch: "Batch A", defaultPin: "1001" },
+      { id: "ST002", name: "AHMED KABIR THALAKKATTUR", category: "Senior", classLevel: "General", team: "Cordoba Knights", batch: "Batch A", defaultPin: "1002" },
+      { id: "ST003", name: "LUQMAN V.K OMACHAPPUZHA", category: "Senior", classLevel: "Plus Two", team: "Fatih's Force", batch: "Batch B", defaultPin: "1003" },
+      { id: "ST004", name: "MUHAMMED K KODIKUTHIPPARAMBU", category: "Senior", classLevel: "General", team: "Samarqand Avengers", batch: "Batch B", defaultPin: "1004" },
+      { id: "ST005", name: "MUHAMMED FASLURAHMAN P KOTTUR", category: "Senior", classLevel: "Plus Two", team: "Baghdad Gild", batch: "Batch B", defaultPin: "1005" },
+      { id: "ST006", name: "MUHAMMED FADL P OMACHAPPUZHA", category: "Junior", classLevel: "Plus Two", team: "Baghdad Gild", batch: "Batch C", defaultPin: "1006" },
+      { id: "ST007", name: "MUHAMMED SHAMMAS N CHURANGARA", category: "Junior", classLevel: "Plus Two", team: "Baghdad Gild", batch: "Batch C", defaultPin: "1007" },
+      { id: "ST008", name: "MUHAMMED MIDLAJ N AYYAYA", category: "Junior", classLevel: "Plus Two", team: "Cordoba Knights", batch: "Batch C", defaultPin: "1008" },
+      { id: "ST009", name: "MUHAMMED RAEES T.K KARINKAPPARA", category: "Junior", classLevel: "Plus Two", team: "Samarqand Avengers", batch: "Batch C", defaultPin: "1009" },
+      { id: "ST010", name: "MUHAMMED RABEEH M.T THALAKKATTUR", category: "Junior", classLevel: "Plus Two", team: "Samarqand Avengers", batch: "Batch D", defaultPin: "1010" },
+      { id: "ST011", name: "MUHAMMED THAYYIB PUTHANATHANI", category: "Junior", classLevel: "Plus Two", team: "Fatih's Force", batch: "Batch D", defaultPin: "1011" },
+      { id: "ST012", name: "MUHAMMED SINAN N.C CHURANGARA", category: "Junior", classLevel: "Plus Two", team: "Samarqand Avengers", batch: "Batch D", defaultPin: "1012" },
+      { id: "ST013", name: "MUHAMMED MUSAB AVILORA", category: "Junior", classLevel: "Plus Two", team: "Fatih's Force", batch: "Batch D", defaultPin: "1013" },
+      { id: "ST014", name: "MASHHOORUL HAQ KOLAPPURAM", category: "Junior", classLevel: "Plus One", team: "Fatih's Force", batch: "Batch D", defaultPin: "1014" },
+      { id: "ST015", name: "MUHAMMED RAUF P AYYAYA", category: "Junior", classLevel: "Plus Two", team: "Cordoba Knights", batch: "Batch D", defaultPin: "1015" },
+      { id: "ST016", name: "MUHAMMED SHIHAL T KAVATHIKULAM", category: "Sub Junior", classLevel: "Class 10", team: "Baghdad Gild", batch: "Batch E", defaultPin: "1016" },
+      { id: "ST017", name: "MUHAMMED SAEED V.K OMACHAPPUZHA", category: "Sub Junior", classLevel: "Class 10", team: "Samarqand Avengers", batch: "Batch E", defaultPin: "1017" },
+      { id: "ST018", name: "MUHAMMED HADI V.P PUTHOOPPADAM", category: "Sub Junior", classLevel: "Class 10", team: "Samarqand Avengers", batch: "Batch E", defaultPin: "1018" },
+      { id: "ST019", name: "MUHAMMED SINAN E PUTHOOPPADAM", category: "Sub Junior", classLevel: "Class 9", team: "Fatih's Force", batch: "Batch E", defaultPin: "1019" },
+      { id: "ST020", name: "MUHAMMED MARZOOK V.K OMACHAPPUZHA", category: "Sub Junior", classLevel: "Class 9", team: "Cordoba Knights", batch: "Batch F", defaultPin: "1020" },
+      { id: "ST021", name: "MUHAMMED AZHARUDHEEN OMACHAPPUZHA", category: "Sub Junior", classLevel: "Class 9", team: "Baghdad Gild", batch: "Batch F", defaultPin: "1021" },
+      { id: "ST022", name: "MUHAMMED RAZI VELIMUKKU", category: "Sub Junior", classLevel: "Class 9", team: "Baghdad Gild", batch: "Batch F", defaultPin: "1022" },
+      { id: "ST023", name: "MUHAMMED MISBAH P KODIKUTHIPPARAMBU", category: "Sub Junior", classLevel: "Class 9", team: "Fatih's Force", batch: "Batch F", defaultPin: "1023" },
+      { id: "ST024", name: "MUHAMMED SINAN E.K VENGARA", category: "Sub Junior", classLevel: "Class 9", team: "Cordoba Knights", batch: "Batch F", defaultPin: "1024" },
+      { id: "ST025", name: "MUHAMMED RAFEEH AKKOD", category: "Sub Junior", classLevel: "Class 8", team: "Baghdad Gild", batch: "Batch F", defaultPin: "1025" },
+      { id: "ST026", name: "MUHAMMED NIZAMUDHEEN PUTHOOPPADAM", category: "Sub Junior", classLevel: "Class 8", team: "Cordoba Knights", batch: "Batch F", defaultPin: "1026" },
+      { id: "ST027", name: "MUHAMMED FUAD OMACHAPPUZHA", category: "Sub Junior", classLevel: "Class 8", team: "Fatih's Force", batch: "Batch G", defaultPin: "1027" },
+      { id: "ST028", name: "MUHAMMED KHIDASH", category: "Sub Junior", classLevel: "Class 8", team: "Cordoba Knights", batch: "Batch G", defaultPin: "1028" }
     ];
 
     const DEFAULT_QUESTIONS = [
@@ -2006,7 +1923,9 @@ function jsonResponse(obj) {
       sessionSubmissions: [], // Active session locks & results
       historyLogs: [], // Historical logs for weekly toppers & streaks
       aiExams: [], // Published Exam Portal, Risala Quiz, Book Test
-      examResults: [] // Results for Smart Exams
+      examResults: [], // Results for Smart Exams
+      langProgress: [], // 60-Day Language Lab progress
+      studentPins: {} // Custom student PIN overrides from Google Sheet
     };
 
     let isAdminLoggedIn = false;
@@ -2168,7 +2087,7 @@ function jsonResponse(obj) {
         return;
       }
 
-      const views = ["viewHome", "viewExam", "viewSubmitted", "viewSmartExam", "viewSmartSubmitted", "viewTestResults", "viewLeaderboard", "viewAdminLogin", "viewAdminDashboard"];
+      const views = ["viewHome", "viewExam", "viewSubmitted", "viewSmartExam", "viewSmartSubmitted", "viewLanguageLab", "viewTestResults", "viewLeaderboard", "viewAdminLogin", "viewAdminDashboard"];
       views.forEach(v => document.getElementById(v).classList.add("hidden"));
 
       if (viewName === "home") {
@@ -2178,6 +2097,9 @@ function jsonResponse(obj) {
         document.getElementById("viewExam").classList.remove("hidden");
       } else if (viewName === "submitted") {
         document.getElementById("viewSubmitted").classList.remove("hidden");
+      } else if (viewName === "languageLab") {
+        document.getElementById("viewLanguageLab").classList.remove("hidden");
+        renderLanguageLabView();
       } else if (viewName === "testResults") {
         document.getElementById("viewTestResults").classList.remove("hidden");
         renderTestResultsView();
@@ -2332,6 +2254,10 @@ function jsonResponse(obj) {
       document.getElementById("previewCategory").textContent = student.category;
       document.getElementById("previewTeam").textContent = student.team;
       document.getElementById("previewBatch").textContent = student.batch;
+      const clsEl = document.getElementById("previewClassLevel");
+      if (clsEl) clsEl.textContent = student.classLevel || "General";
+      isStudentPinVerified = false;
+      updateStudentPinUI();
 
       const streak = calculateStudentStreak(student.id);
       document.getElementById("previewStreakBadge").textContent = `🔥 ${streak} Day Streak`;
@@ -3043,6 +2969,8 @@ function jsonResponse(obj) {
       document.getElementById("activeQCountHeader").textContent = appState.questions.length;
 
       document.getElementById("settingQuizTitle").value = appState.settings.title;
+      const gKeyEl = document.getElementById("settingGeminiKey");
+      if (gKeyEl) gKeyEl.value = appState.settings.geminiApiKey || "";
       document.getElementById("settingDuration").value = appState.settings.durationMinutes;
       document.getElementById("settingIsActive").value = String(appState.settings.isActive);
       document.getElementById("settingWebhookUrl").value = appState.settings.webhookUrl || DEFAULT_SCRIPT_URL;
@@ -3486,6 +3414,8 @@ Ans: C`;
       appState.settings.title = document.getElementById("settingQuizTitle").value.trim() || "Daily Newspaper & General Knowledge Quiz";
       appState.settings.durationMinutes = parseInt(document.getElementById("settingDuration").value, 10) || 5;
       appState.settings.isActive = document.getElementById("settingIsActive").value === "true";
+      const gKeyEl = document.getElementById("settingGeminiKey");
+      if (gKeyEl) appState.settings.geminiApiKey = gKeyEl.value.trim();
       saveLocalState();
       refreshAllViews();
       await postToGoogleSheet({
@@ -3652,14 +3582,11 @@ Ans: C`;
       Object.keys(cards).forEach(k => {
         const el = document.getElementById(cards[k]);
         if (!el) return;
-        if (k === cat) {
-          el.className = activeStyles[k];
-        } else {
-          el.className = "portal-cat-card text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-400 text-slate-900 shadow-sm transition";
-        }
+        el.className = k === cat
+          ? activeStyles[k]
+          : "portal-cat-card text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-400 text-slate-900 shadow-sm transition";
       });
 
-      // Dynamically update Hero Banner (Title, Subtitle, Gradient, Stats)
       const heroBox = document.getElementById("heroBannerBox");
       const heroTitle = document.getElementById("heroQuizTitle");
       const heroSub = document.getElementById("heroQuizSubtitle");
@@ -3715,7 +3642,6 @@ Ans: C`;
       switchAdminTab("aiCreator");
       const sel = document.getElementById("aiExamCategory");
       if (sel) sel.value = categoryName;
-
       const btnMap = {
         "Exam Portal": { id: "tabBtnCatExam", cls: "px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white transition" },
         "Risala Quiz": { id: "tabBtnCatRisala", cls: "px-3 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white transition" },
@@ -3748,25 +3674,32 @@ Ans: C`;
 
     function renderStudentSmartTests() {
       const listEl = document.getElementById("studentSmartTestsList");
+      const badgeEl = document.getElementById("studentLockedClassBadge");
       if (!listEl || currentPortalCategory === "Daily Quiz") return;
-      const clsFilter = document.getElementById("studentClassFilter") ? document.getElementById("studentClassFilter").value : "ALL";
+
+      if (!selectedStudent || !isStudentPinVerified) {
+        if (badgeEl) badgeEl.innerHTML = `<i class="fa-solid fa-lock mr-1"></i>Verify Student ID &amp; PIN First`;
+        listEl.innerHTML = `<div class="p-5 text-center text-xs text-amber-800 bg-amber-50 rounded-2xl border border-amber-200 ml-text">സ്വന്തം ക്ലാസ്സിലെ പരീക്ഷകൾ കാണാൻ ദയവായി മുകളിൽ നിങ്ങളുടെ <strong>Student ID</strong> തിരഞ്ഞെടുത്ത് <strong>4-അക്ക PIN</strong> നൽകുക.</div>`;
+        return;
+      }
+
+      const myClass = selectedStudent.classLevel || "General";
+      if (badgeEl) badgeEl.innerHTML = `<i class="fa-solid fa-shield-check mr-1"></i>Class: ${escapeHtml(myClass)}`;
+
       const tests = (appState.aiExams || []).filter(ex => {
         if (!ex.isActive) return false;
         if (ex.category !== currentPortalCategory) return false;
-        if (clsFilter !== "ALL" && ex.classLevel !== "All Classes" && ex.classLevel !== clsFilter) return false;
+        if (ex.classLevel !== "All Classes" && ex.classLevel !== myClass) return false;
         return true;
       });
 
       if (tests.length === 0) {
-        listEl.innerHTML = `<div class="p-5 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-dashed border-slate-300 ml-text">ഈ വിഭാഗത്തിൽ നിലവിൽ Active Tests ഒന്നും പബ്ലിഷ് ചെയ്തിട്ടില്ല.</div>`;
+        listEl.innerHTML = `<div class="p-5 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-dashed border-slate-300 ml-text">${escapeHtml(myClass)} ക്ലാസ്സിനായി നിലവിൽ ${escapeHtml(currentPortalCategory)} പരീക്ഷകൾ ഒന്നുമില്ല.</div>`;
         return;
       }
 
       listEl.innerHTML = tests.map(ex => {
-        let lockedRecord = null;
-        if (selectedStudent) {
-          lockedRecord = (appState.examResults || []).find(r => r.testId === ex.testId && r.studentId === selectedStudent.id && r.status !== "UNLOCKED");
-        }
+        const lockedRecord = (appState.examResults || []).find(r => r.testId === ex.testId && r.studentId === selectedStudent.id && r.status !== "UNLOCKED");
         const modeBadge = ex.mode === "DESCRIPTIVE"
           ? `<span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[10px] font-bold">Descriptive / Essay</span>`
           : `<span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-bold">MCQ</span>`;
@@ -3868,13 +3801,20 @@ Ans: C`;
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function updateSmartTimerDisplay() {
-      const sec = Math.max(0, smartExamRuntime.remainingSeconds);
-      const mins = Math.floor(sec / 60);
+    function formatCountdownClock(sec) {
+      sec = Math.max(0, sec);
+      const hrs = Math.floor(sec / 3600);
+      const mins = Math.floor((sec % 3600) / 60);
       const rem = sec % 60;
-      const txt = `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+      if (hrs > 0) {
+        return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+      }
+      return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function updateSmartTimerDisplay() {
       const el = document.getElementById("smartExamTimerText");
-      if (el) el.textContent = txt;
+      if (el) el.textContent = formatCountdownClock(smartExamRuntime.remainingSeconds);
     }
 
     function renderSmartExamQuestions() {
@@ -3963,6 +3903,48 @@ Ans: C`;
       const elapsedSec = Math.max(1, Math.min(smartExamRuntime.totalSeconds, Math.round((Date.now() - smartExamRuntime.startTimeMs) / 1000)));
       const url = appState.settings.webhookUrl || DEFAULT_SCRIPT_URL;
 
+      let computedScore = 0;
+      let maxMarks = Number(ex.totalMarks) || 10;
+      let aiFeedback = "";
+
+      if (ex.mode === "MCQ") {
+        maxMarks = 0;
+        ex.questions.forEach((q, idx) => {
+          const qm = Number(q.marks) || 1;
+          maxMarks += qm;
+          if (smartExamRuntime.answers[idx] !== undefined && Number(smartExamRuntime.answers[idx]) === Number(q.correctIndex)) {
+            computedScore += qm;
+          }
+        });
+        aiFeedback = statusLabel === "LOCKED_VIOLATION"
+          ? "Auto-locked due to tab/app switch violation. Partial MCQ score recorded."
+          : `Auto-graded MCQ Exam (${computedScore} / ${maxMarks}).`;
+      } else {
+        const hasText = Object.values(smartExamRuntime.answers).some(v => String(v || "").trim().length > 2);
+        if (!hasText) {
+          computedScore = 0;
+          aiFeedback = statusLabel === "LOCKED_VIOLATION" ? "Auto-locked due to tab/app switch violation." : "No written answer submitted.";
+        } else {
+          try {
+            const qaList = ex.questions.map((q, idx) => ({
+              questionNumber: idx + 1,
+              question: q.text,
+              maxMarks: Number(q.marks) || 5,
+              keyPoints: q.keyPoints || "",
+              studentAnswer: String(smartExamRuntime.answers[idx] || "").trim()
+            }));
+            const prompt = `You are a fair teacher grading a Descriptive/Essay exam. The student may write in English, Malayalam, or Manglish (Malayalam in English letters). Understand Manglish fluently and grade purely on conceptual accuracy and key points. Topic: ${ex.topic}\nLesson Content:\n${ex.lessonContent || ""}\nQuestions & Student Answers:\n${JSON.stringify(qaList)}\n\nReturn ONLY JSON: {"totalScore": 8.5, "feedback": "Concise 2-3 sentence constructive feedback."}`;
+            const gRes = await callGeminiDirectBrowser(prompt);
+            computedScore = Math.min(maxMarks, Math.round((Number(gRes.totalScore) || 0) * 10) / 10);
+            aiFeedback = String(gRes.feedback || "Graded by Gemini AI.");
+            if (statusLabel === "LOCKED_VIOLATION") aiFeedback = "[TAB SWITCH LOCKED] " + aiFeedback;
+          } catch (err) {
+            computedScore = 0;
+            aiFeedback = "Pending Manual Review (" + (err.message || "AI Error") + ")";
+          }
+        }
+      }
+
       const payload = {
         action: "submitSmartExam",
         submission: {
@@ -3974,36 +3956,27 @@ Ans: C`;
           studentId: st.id,
           name: st.name,
           studentCategory: st.category,
-          classLevel: ex.classLevel,
+          classLevel: st.classLevel || ex.classLevel,
           team: st.team,
           batch: st.batch,
-          maxMarks: ex.totalMarks,
+          score: computedScore,
+          maxMarks: maxMarks,
           timeTakenSeconds: elapsedSec,
           submittedAtFormatted: format12HourClock(new Date()),
           status: statusLabel,
-          answers: smartExamRuntime.answers
+          answers: smartExamRuntime.answers,
+          aiFeedback: aiFeedback
         }
       };
 
-      let finalScore = 0;
-      let finalMax = ex.totalMarks;
-      let finalFeedback = "Submitted";
-
       try {
-        const res = await fetch(url, {
+        await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        const data = await res.json();
-        if (data.status === "ok") {
-          finalScore = data.score;
-          finalMax = data.maxMarks;
-          finalFeedback = data.aiFeedback;
-        }
       } catch (e) {
-        console.error("Smart submit error:", e);
-        finalFeedback = "Saved locally; please check connection.";
+        console.error("Smart submit save error:", e);
       }
 
       if (btn) {
@@ -4013,9 +3986,9 @@ Ans: C`;
 
       document.getElementById("smartReceiptStatusBadge").textContent = statusLabel;
       document.getElementById("smartReceiptStudentInfo").textContent = `${st.name} (${st.id}) • ${ex.topic}`;
-      document.getElementById("smartReceiptScoreText").textContent = `${finalScore} / ${finalMax}`;
+      document.getElementById("smartReceiptScoreText").textContent = `${computedScore} / ${maxMarks}`;
       document.getElementById("smartReceiptTimeText").textContent = formatDurationSeconds(elapsedSec);
-      document.getElementById("smartReceiptFeedbackText").textContent = finalFeedback;
+      document.getElementById("smartReceiptFeedbackText").textContent = aiFeedback;
 
       navigateTo("smartSubmitted");
       await syncWithGoogleSheet(false);
@@ -4095,6 +4068,29 @@ Ans: C`;
       }
     }
 
+    async function callGeminiDirectBrowser(promptText) {
+      const apiKey = (appState.settings.geminiApiKey || "").trim();
+      if (!apiKey) {
+        throw new Error("Gemini API Key missing! Go to Admin > Settings and save your Google AI Studio Key.");
+      }
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: promptText }] }],
+          generationConfig: { temperature: 0.3, responseMimeType: "application/json" }
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error?.message || `Gemini API Error (${res.status})`);
+      }
+      let out = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      out = out.replace(/```json/gi, "").replace(/```/g, "").trim();
+      return JSON.parse(out);
+    }
+
     async function generateExamWithAI() {
       const topic = document.getElementById("aiExamTopic").value.trim();
       const lessonContent = document.getElementById("aiExamContent").value.trim();
@@ -4106,32 +4102,26 @@ Ans: C`;
       btn.disabled = true;
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generating...`;
 
-      const url = appState.settings.webhookUrl || DEFAULT_SCRIPT_URL;
+      const mode = document.getElementById("aiExamMode").value;
+      const numQ = Number(document.getElementById("aiExamCount").value) || 5;
+      const marksPerQ = Number(document.getElementById("aiExamMarksPerQ").value) || 1;
+      const classLevel = document.getElementById("aiExamClass").value;
+
+      const prompt = mode === "MCQ"
+        ? `You are an expert teacher at an Islamic & Academic Dawa Dars. Generate exactly ${numQ} Multiple Choice Questions (MCQ) for ${classLevel} on "${topic}". Match the language of the lesson content (Malayalam or English). Lesson Content:\n${lessonContent}\n\nReturn ONLY JSON: {"questions": [{"text": "...", "options": ["A","B","C","D"], "correctIndex": 0, "marks": ${marksPerQ}}]}`
+        : `You are an expert teacher at an Islamic & Academic Dawa Dars. Generate exactly ${numQ} Descriptive / Essay questions (each worth ${marksPerQ} marks) for ${classLevel} on "${topic}". Match the language of the lesson content (Malayalam or English). Lesson Content:\n${lessonContent}\n\nReturn ONLY JSON: {"questions": [{"text": "...", "keyPoints": "...", "marks": ${marksPerQ}}]}`;
+
       try {
-        const res = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "generateExamAI",
-            category: document.getElementById("aiExamCategory").value,
-            classLevel: document.getElementById("aiExamClass").value,
-            topic: topic,
-            mode: document.getElementById("aiExamMode").value,
-            numQuestions: Number(document.getElementById("aiExamCount").value) || 5,
-            marksPerQuestion: Number(document.getElementById("aiExamMarksPerQ").value) || 1,
-            lessonContent: lessonContent
-          })
-        });
-        const data = await res.json();
-        if (data.status === "ok" && Array.isArray(data.questions)) {
-          aiDraftQuestions = data.questions;
+        const obj = await callGeminiDirectBrowser(prompt);
+        if (Array.isArray(obj.questions)) {
+          aiDraftQuestions = obj.questions;
           renderAiDraftQuestions();
           showToast(`Gemini AI generated ${aiDraftQuestions.length} questions!`, "success");
         } else {
-          showToast(data.message || "AI Generation failed. Check Code.gs API Key.", "error");
+          showToast("AI returned unexpected format.", "error");
         }
       } catch (e) {
-        showToast("Network error calling Gemini AI via Code.gs", "error");
+        showToast(e.message || "AI Generation failed.", "error");
       } finally {
         btn.disabled = false;
         btn.innerHTML = `<i class="fa-solid fa-sparkles"></i> Generate with Gemini AI`;
@@ -4384,6 +4374,374 @@ Ans: C`;
       if (d && !d.value) d.value = getTodayDateStr();
       if (isAdminLoggedIn) switchAdminTab("aiCreator");
     });
+
+  
+    // ==================== STUDENT PIN SECURITY & ADMIN PIN MANAGER ====================
+    let isStudentPinVerified = false;
+
+    function getStudentExpectedPin(studentId) {
+      if (appState.studentPins && appState.studentPins[studentId]) {
+        return String(appState.studentPins[studentId]).trim();
+      }
+      const st = STUDENTS.find(s => s.id === studentId);
+      return st ? st.defaultPin : "1234";
+    }
+
+    function updateStudentPinUI() {
+      const gate = document.getElementById("studentPinGate");
+      const badge = document.getElementById("studentPinVerifiedBadge");
+      const pinInput = document.getElementById("studentPinInput");
+      if (!gate || !badge) return;
+      if (isStudentPinVerified && selectedStudent) {
+        gate.classList.add("hidden");
+        badge.classList.remove("hidden");
+        document.getElementById("verifiedClassSpan").textContent = selectedStudent.classLevel || "General";
+      } else {
+        gate.classList.remove("hidden");
+        badge.classList.add("hidden");
+        if (pinInput) pinInput.value = "";
+      }
+      renderStudentSmartTests();
+    }
+
+    function verifyStudentPin() {
+      if (!selectedStudent) {
+        showToast("Select a Student ID first!", "warning");
+        return;
+      }
+      const entered = (document.getElementById("studentPinInput").value || "").trim();
+      const expected = getStudentExpectedPin(selectedStudent.id);
+      if (entered === expected) {
+        isStudentPinVerified = true;
+        showToast(`Verified! Welcome ${selectedStudent.name}`, "success");
+        updateStudentPinUI();
+      } else {
+        showToast("തെറ്റായ PIN! ദയവായി ശരിയായ 4-അക്ക PIN നൽകുക.", "error");
+      }
+    }
+
+    function logoutStudentPin() {
+      isStudentPinVerified = false;
+      updateStudentPinUI();
+    }
+
+    function openAdminPinsModal() {
+      const backdrop = document.getElementById("customModalBackdrop");
+      document.getElementById("modalTitle").textContent = "Student 4-Digit PINs (Class-Wise)";
+      const rowsHtml = STUDENTS.map(s => {
+        const pin = getStudentExpectedPin(s.id);
+        return `
+          <div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-100 text-xs">
+            <div class="truncate">
+              <span class="font-bold text-emerald-700">${s.id}</span> &bull;
+              <span class="font-semibold text-slate-800">${escapeHtml(s.name)}</span>
+              <span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-bold">${escapeHtml(s.classLevel)}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <input type="text" id="admPin_${s.id}" value="${escapeHtml(pin)}" class="w-16 px-2 py-1 rounded border text-center font-mono font-bold text-xs" />
+              <button onclick="saveAdminStudentPin('${s.id}')" class="px-2 py-1 rounded bg-emerald-700 text-white text-[10px] font-bold">Save</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("modalMessage").innerHTML = `<div class="max-h-72 overflow-y-auto pr-1 text-left">${rowsHtml}</div>`;
+      document.getElementById("modalActions").innerHTML = `<button onclick="closeCustomModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Close</button>`;
+      backdrop.classList.remove("hidden");
+      backdrop.classList.add("flex");
+    }
+
+    async function saveAdminStudentPin(studentId) {
+      const val = (document.getElementById(`admPin_${studentId}`).value || "").trim();
+      if (!val) return;
+      appState.studentPins[studentId] = val;
+      const url = appState.settings.webhookUrl || DEFAULT_SCRIPT_URL;
+      await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "saveStudentPin", studentId: studentId, pin: val })
+      });
+      showToast(`PIN updated for ${studentId}`, "success");
+    }
+
+    // ==================== 60-DAY AI LANGUAGE LAB (ENGLISH, ARABIC, GERMAN) ====================
+    let activeLangTrack = "English";
+    let activeLangDay = 1;
+    let activeLangLessonData = null;
+
+    const LANG_SYLLABUS_TOPICS = [
+      "Greetings & Introductions", "Pronouns (I, You, He, She)", "Basic Polite Words & Requests", "Numbers & Counting", "Days, Months & Time",
+      "Family & Relationships", "Common Everyday Nouns", "To-Be Verbs & Simple Sentences", "Asking Simple Questions (Who/What/Where)", "Colors, Shapes & Descriptions",
+      "Daily Routine Verbs", "Food, Drinks & Dining", "Classroom & Madrasa Vocabulary", "Present Simple Tense", "Negatives (Do not / Is not)",
+      "Prepositions of Place (In, On, Under)", "Shopping & Money Expressions", "Weather & Seasons", "Body Parts & Health", "Travel & Directions",
+      "Present Continuous Tense", "Past Simple: Regular Actions", "Past Simple: Common Irregulars", "Future Plans (Will / Going to)", "Modal Verbs (Can, Must, Should)",
+      "Comparing Things (Bigger, Best)", "Possessives (My, Your, Their)", "Expressing Likes & Dislikes", "Making Phone Calls", "At the Doctor / Pharmacy",
+      "Writing Short Messages", "Reading Short Stories", "Conjunctions (And, But, Because)", "Adverbs of Frequency (Always, Never)", "Giving Advice & Suggestions",
+      "Expressing Opinions Politely", "Islamic & Cultural Terms", "Describing People & Places", "Past Continuous & Storytelling", "Conditional Sentences (If...)",
+      "Active vs Passive Basics", "Reported Speech Basics", "Formal vs Informal Tone", "Writing an Email / Letter", "Summarizing a Paragraph",
+      "Public Speaking: Opening Lines", "Public Speaking: Main Points", "Public Speaking: Conclusion", "Debate: Agreeing & Disagreeing", "Interview Skills",
+      "Idioms & Common Phrases", "Listening & Comprehension Drill", "Error Correction Workshop", "Real-World Roleplay: Travel", "Real-World Roleplay: Host & Guest",
+      "Dawa & Moral Communication", "Writing a Short Essay", "Speed Translation (Malayalam ↔ Target)", "Comprehensive Grammar Review", "Final 60-Day Fluency Challenge"
+    ];
+
+    function getHighestUnlockedDay(studentId, lang) {
+      let maxPassed = 0;
+      (appState.langProgress || []).forEach(lp => {
+        if (lp.studentId === studentId && lp.language === lang && lp.passed) {
+          if (Number(lp.day) > maxPassed) maxPassed = Number(lp.day);
+        }
+      });
+      return Math.min(60, maxPassed + 1);
+    }
+
+    function renderLanguageLabView() {
+      const pill = document.getElementById("langStudentPill");
+      if (pill) {
+        pill.textContent = (selectedStudent && isStudentPinVerified)
+          ? `${selectedStudent.name} (${selectedStudent.id})`
+          : "Verify Student ID & PIN on Home first";
+      }
+      ["English", "Arabic", "German"].forEach(l => {
+        const badge = document.getElementById(`langProg${l}`);
+        if (badge) {
+          const unlocked = (selectedStudent && isStudentPinVerified) ? getHighestUnlockedDay(selectedStudent.id, l) : 1;
+          badge.textContent = `Day ${unlocked} / 60`;
+        }
+      });
+      selectLanguageTrack(activeLangTrack);
+    }
+
+    function selectLanguageTrack(lang) {
+      activeLangTrack = lang;
+      const styles = {
+        English: "text-left p-5 rounded-2xl border-2 border-indigo-600 bg-indigo-900 text-white shadow-lg transition",
+        Arabic: "text-left p-5 rounded-2xl border-2 border-emerald-600 bg-emerald-900 text-white shadow-lg transition",
+        German: "text-left p-5 rounded-2xl border-2 border-amber-600 bg-amber-800 text-white shadow-lg transition"
+      };
+      ["English", "Arabic", "German"].forEach(l => {
+        const card = document.getElementById(`langCard${l}`);
+        if (!card) return;
+        card.className = l === lang
+          ? styles[l]
+          : "text-left p-5 rounded-2xl border-2 border-slate-200 bg-white text-slate-900 hover:border-slate-400 shadow-sm transition";
+      });
+
+      const titleEl = document.getElementById("langRoadmapTitle");
+      if (titleEl) titleEl.textContent = `${lang} — 60-Day Mastery Roadmap`;
+
+      const grid = document.getElementById("langDaysGrid");
+      if (!grid) return;
+
+      const unlockedMax = (selectedStudent && isStudentPinVerified) ? getHighestUnlockedDay(selectedStudent.id, lang) : 1;
+      grid.innerHTML = Array.from({ length: 60 }, (_, i) => {
+        const day = i + 1;
+        const rec = (selectedStudent && isStudentPinVerified)
+          ? (appState.langProgress || []).find(lp => lp.studentId === selectedStudent.id && lp.language === lang && Number(lp.day) === day && lp.passed)
+          : null;
+        const isUnlocked = day <= unlockedMax;
+        if (rec) {
+          return `<button onclick="openLanguageDay(${day})" class="p-2 rounded-xl bg-emerald-100 border border-emerald-400 text-emerald-900 text-xs font-extrabold hover:bg-emerald-200">D${day} ✅</button>`;
+        } else if (isUnlocked) {
+          return `<button onclick="openLanguageDay(${day})" class="p-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold shadow hover:bg-indigo-700">D${day}</button>`;
+        } else {
+          return `<button onclick="showToast('Complete Day ${day - 1} with 80%+ to unlock Day ${day}!', 'warning')" class="p-2 rounded-xl bg-slate-100 text-slate-400 text-xs font-bold border border-slate-200">🔒 ${day}</button>`;
+        }
+      }).join("");
+    }
+
+    function openLanguageDay(day) {
+      if (!selectedStudent || !isStudentPinVerified) {
+        showToast("ദയവായി Home പേജിൽ പോയി Student ID & PIN നൽകി Verify ചെയ്യുക!", "warning");
+        return;
+      }
+      activeLangDay = day;
+      const ws = document.getElementById("langWorkspaceCard");
+      if (ws) ws.classList.remove("hidden");
+      document.getElementById("langActiveDayBadge").textContent = `${activeLangTrack} • Day ${day} / 60`;
+      document.getElementById("langActiveTopicTitle").textContent = LANG_SYLLABUS_TOPICS[day - 1] || `Lesson ${day}`;
+      document.getElementById("langTestWrap").classList.add("hidden");
+      document.getElementById("langTestResultBanner").classList.add("hidden");
+      document.getElementById("langTutorReply").classList.add("hidden");
+
+      const cacheKey = `iquest_lang_${activeLangTrack}_d${day}`;
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) {
+        try {
+          activeLangLessonData = JSON.parse(cached);
+          renderLanguageLessonUI(activeLangLessonData);
+          return;
+        } catch (e) {}
+      }
+      document.getElementById("langLessonContent").innerHTML = `<div class="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-dashed border-slate-300 ml-text">"Load AI Lesson &amp; Audio" ബട്ടൺ അമർത്തി Day ${day} പാഠം തുറക്കുക.</div>`;
+    }
+
+    async function loadLanguageDayLesson() {
+      const btn = document.getElementById("btnLoadLangLesson");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Loading AI Lesson...`;
+
+      const topic = LANG_SYLLABUS_TOPICS[activeLangDay - 1] || `Day ${activeLangDay}`;
+      const prompt = `Create a beginner-friendly Day ${activeLangDay}/60 ${activeLangTrack} lesson on "${topic}" for a Malayalam-speaking student.
+IMPORTANT: Every phrase/sentence MUST include:
+1. "target": the phrase in ${activeLangTrack}
+2. "pronunciationMl": clear Malayalam transliteration showing EXACTLY how to pronounce it in Malayalam script (especially essential for German and Arabic!)
+3. "meaningMl": Malayalam meaning
+Also include 5 test questions (3 MCQs + 2 short translation/sentence questions) to test mastery.
+Return ONLY valid JSON:
+{
+  "explanationMl": "2-3 sentence explanation in Malayalam",
+  "items": [{"target": "...", "pronunciationMl": "...", "meaningMl": "..."}],
+  "testQuestions": [
+    {"type": "MCQ", "question": "...", "options": ["A","B","C","D"], "correctIndex": 0},
+    {"type": "TRANSLATE", "question": "Translate to ${activeLangTrack}: ...", "expectedAnswer": "..."}
+  ]
+}`;
+
+      try {
+        const data = await callGeminiDirectBrowser(prompt);
+        activeLangLessonData = data;
+        localStorage.setItem(`iquest_lang_${activeLangTrack}_d${activeLangDay}`, JSON.stringify(data));
+        renderLanguageLessonUI(data);
+      } catch (e) {
+        showToast(e.message || "Failed to load AI lesson.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-sparkles"></i> Load AI Lesson &amp; Audio`;
+      }
+    }
+
+    function speakLanguageText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Audio not supported on this browser.", "warning");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = activeLangTrack === "Arabic" ? "ar-SA" : (activeLangTrack === "German" ? "de-DE" : "en-US");
+      utter.rate = 0.85;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderLanguageLessonUI(data) {
+      const wrap = document.getElementById("langLessonContent");
+      const itemsHtml = (data.items || []).map(it => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <div class="font-extrabold text-sm sm:text-base text-slate-900">${escapeHtml(it.target)}</div>
+            <div class="text-xs font-bold text-indigo-700 ml-text">ഉച്ചാരണം: (${escapeHtml(it.pronunciationMl)})</div>
+            <div class="text-xs text-slate-600 ml-text">അർത്ഥം: ${escapeHtml(it.meaningMl)}</div>
+          </div>
+          <button onclick="speakLanguageText('${escapeHtml(it.target).replace(/'/g, "\'")}')" class="w-10 h-10 rounded-xl bg-teal-100 hover:bg-teal-200 text-teal-800 flex items-center justify-center shrink-0" title="Listen">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+        </div>
+      `).join("");
+
+      wrap.innerHTML = `
+        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs sm:text-sm text-indigo-950 ml-text leading-relaxed">
+          ${escapeHtml(data.explanationMl || "")}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${itemsHtml}</div>
+      `;
+
+      // Render Day Mastery Test
+      const tWrap = document.getElementById("langTestWrap");
+      const qList = document.getElementById("langTestQuestionsList");
+      if (tWrap && qList && Array.isArray(data.testQuestions)) {
+        tWrap.classList.remove("hidden");
+        qList.innerHTML = data.testQuestions.map((q, idx) => {
+          if (q.type === "MCQ") {
+            return `
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="text-xs sm:text-sm font-bold text-slate-900 ml-text">${idx + 1}. ${escapeHtml(q.question)}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${(q.options || []).map((opt, oIdx) => `
+                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 text-xs cursor-pointer">
+                      <input type="radio" name="langQ_${idx}" value="${oIdx}" class="text-emerald-600" />
+                      <span>${escapeHtml(opt)}</span>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+            `;
+          } else {
+            return `
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="text-xs sm:text-sm font-bold text-slate-900 ml-text">${idx + 1}. ${escapeHtml(q.question)}</div>
+                <input type="text" id="langTextQ_${idx}" placeholder="Write your answer in ${activeLangTrack} (or transliteration)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+              </div>
+            `;
+          }
+        }).join("");
+      }
+    }
+
+    async function askLanguageTutor() {
+      const q = document.getElementById("langTutorInput").value.trim();
+      if (!q) return;
+      const replyEl = document.getElementById("langTutorReply");
+      replyEl.classList.remove("hidden");
+      replyEl.textContent = "Thinking...";
+      try {
+        const res = await callGeminiDirectBrowser(`You are a friendly ${activeLangTrack} tutor for a Malayalam student on Day ${activeLangDay}. Answer this question clearly in Malayalam with ${activeLangTrack} examples and Malayalam pronunciation: "${q}". Return JSON: {"reply": "..."}`);
+        replyEl.textContent = res.reply || "";
+      } catch (e) {
+        replyEl.textContent = e.message || "Error contacting AI Tutor.";
+      }
+    }
+
+    async function submitLanguageDayTest() {
+      if (!selectedStudent || !isStudentPinVerified || !activeLangLessonData) return;
+      const btn = document.getElementById("btnSubmitLangTest");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Checking...`;
+
+      const qs = activeLangLessonData.testQuestions || [];
+      const studentAnswers = qs.map((q, idx) => {
+        if (q.type === "MCQ") {
+          const checked = document.querySelector(`input[name="langQ_${idx}"]:checked`);
+          return { question: q.question, type: "MCQ", expected: q.options[q.correctIndex], answer: checked ? q.options[Number(checked.value)] : "" };
+        } else {
+          const inp = document.getElementById(`langTextQ_${idx}`);
+          return { question: q.question, type: "TRANSLATE", expected: q.expectedAnswer, answer: inp ? inp.value.trim() : "" };
+        }
+      });
+
+      try {
+        const grade = await callGeminiDirectBrowser(`Grade this ${activeLangTrack} Day ${activeLangDay} Mastery Test (out of 100%). Be fair and encouraging. Student answers:\n${JSON.stringify(studentAnswers)}\nReturn ONLY JSON: {"scorePercent": 85, "feedbackMl": "Concise Malayalam feedback explaining score and any mistakes."}`);
+        const scorePct = Math.round(Number(grade.scorePercent) || 0);
+        const passed = scorePct >= 80;
+        const banner = document.getElementById("langTestResultBanner");
+        banner.classList.remove("hidden");
+        banner.className = passed
+          ? "p-4 rounded-2xl border bg-emerald-50 border-emerald-300 text-emerald-950 text-xs sm:text-sm ml-text"
+          : "p-4 rounded-2xl border bg-red-50 border-red-300 text-red-950 text-xs sm:text-sm ml-text";
+        banner.innerHTML = `<div class="font-extrabold text-base mb-1">${passed ? "✅ Passed! Next Day Unlocked!" : "❌ Score below 80% — Review & Retest"} (${scorePct}%)</div><div>${escapeHtml(grade.feedbackMl || "")}</div>`;
+
+        const url = appState.settings.webhookUrl || DEFAULT_SCRIPT_URL;
+        await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "saveLanguageProgress",
+            progress: {
+              studentId: selectedStudent.id,
+              language: activeLangTrack,
+              day: activeLangDay,
+              score: scorePct,
+              passed: passed,
+              feedback: grade.feedbackMl || ""
+            }
+          })
+        });
+        await syncWithGoogleSheet(false);
+        renderLanguageLabView();
+      } catch (e) {
+        showToast(e.message || "Error grading test.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `Submit &amp; Check Score`;
+      }
+    }
 
   </script>
 </body>
