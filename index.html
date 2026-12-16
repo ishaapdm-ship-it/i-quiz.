@@ -2048,6 +2048,20 @@ function jsonResponse(obj) {
             appState.historyLogs = data.history.filter(h => h.mode !== "UNLOCKED");
           }
 
+          // Sync AI Exams, Exam Results, Language Lab Progress & Student PINs from Google Sheet
+          if (Array.isArray(data.aiExams)) {
+            appState.aiExams = data.aiExams;
+          }
+          if (Array.isArray(data.examResults)) {
+            appState.examResults = data.examResults;
+          }
+          if (Array.isArray(data.langProgress)) {
+            appState.langProgress = data.langProgress;
+          }
+          if (data.studentPins && typeof data.studentPins === "object") {
+            appState.studentPins = data.studentPins;
+          }
+
           setSyncStatus("ok", "Cloud Synced");
           try { saveLocalState(); } catch (e) { console.warn("saveLocalState:", e); }
           try { refreshAllViews(); } catch (e) { console.warn("refreshAllViews:", e); }
@@ -3680,6 +3694,18 @@ Ans: C`;
       if (b3) b3.textContent = `${counts["Book Test"]} Tests`;
     }
 
+    function formatExamDateShort(val) {
+      if (!val) return "";
+      const s = String(val);
+      if (s.includes("GMT") || s.includes("Standard Time")) {
+        const d = new Date(s);
+        if (!isNaN(d.getTime())) {
+          return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+        }
+      }
+      return s;
+    }
+
     function renderStudentSmartTests() {
       const listEl = document.getElementById("studentSmartTestsList");
       const badgeEl = document.getElementById("studentLockedClassBadge");
@@ -3722,7 +3748,7 @@ Ans: C`;
               <div class="flex flex-wrap items-center gap-1.5">
                 ${modeBadge}
                 <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold">${escapeHtml(ex.classLevel)}</span>
-                <span class="text-[11px] text-slate-500 font-semibold">${escapeHtml(ex.dateStr)}</span>
+                <span class="text-[11px] text-slate-500 font-semibold">${escapeHtml(formatExamDateShort(ex.dateStr))}</span>
               </div>
               <h4 class="font-extrabold text-sm sm:text-base text-slate-900 ml-text">${escapeHtml(ex.topic)}</h4>
               <div class="text-xs text-slate-500">
