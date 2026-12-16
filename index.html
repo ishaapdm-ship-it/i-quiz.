@@ -755,7 +755,7 @@
         <div class="flex flex-wrap items-center gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
           <div class="flex items-center gap-2">
             <span class="text-xs font-bold text-slate-600"><i class="fa-solid fa-calendar-week text-emerald-700 mr-1"></i>Week:</span>
-            <select id="lbWeekFilter" onchange="renderLeaderboardView()" class="px-3 py-1.5 rounded-xl border border-emerald-300 text-xs font-bold bg-emerald-50 text-emerald-900"></select>
+            <select id="lbWeekFilter" onchange="document.getElementById('lbScopeFilter').value='weekly';renderLeaderboardView()" class="px-3 py-1.5 rounded-xl border border-emerald-300 text-xs font-bold bg-emerald-50 text-emerald-900"></select>
           </div>
           <select id="lbScopeFilter" onchange="renderLeaderboardView()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800">
             <option value="today">Current Quiz Session</option>
@@ -914,8 +914,9 @@
               <i class="fa-solid fa-key mr-1"></i>Student PINs
             </button>
             <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold">
-            <i class="fa-solid fa-right-from-bracket mr-1"></i>Logout
-          </button>
+              <i class="fa-solid fa-right-from-bracket mr-1"></i>Logout
+            </button>
+          </div>
         </div>
 
         <!-- TAB 0A: GEMINI AI EXAM & QUESTION CREATOR -->
@@ -2849,7 +2850,7 @@ function jsonResponse(obj) {
       const sourceLogs =
         scope === "today"
           ? appState.sessionSubmissions.filter(s => String(s.quizSessionId) === appState.settings.quizSessionId && s.mode !== "UNLOCKED")
-          : appState.historyLogs.filter(h => h.dateStr >= getWeekStartDateStr() && h.mode !== "UNLOCKED");
+          : appState.historyLogs.filter(h => h.dateStr >= chosen[0] && h.dateStr <= chosen[1] && h.mode !== "UNLOCKED" && h.mode !== "IN_PROGRESS");
 
       const agg = new Map();
       sourceLogs.forEach(item => {
@@ -4080,7 +4081,7 @@ Ans: C`;
       if (!apiKey) {
         throw new Error("Gemini API Key missing! Go to Admin > Settings and save your Google AI Studio Key.");
       }
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
