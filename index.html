@@ -966,7 +966,7 @@
                 <input type="text" id="aiExamTopic" placeholder="e.g. Fiqh Chapter 3 - Zakat" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white ml-text" />
               </div>
 
-              <div class="grid grid-cols-3 gap-2">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">Exam Mode</label>
                   <select id="aiExamMode" onchange="onAiModeChange()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
@@ -976,13 +976,27 @@
                   </select>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Questions</label>
-                  <input type="number" id="aiExamCount" value="10" min="1" max="30" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white" />
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Total Marks (ഇഷ്ടമുള്ള മാർക്ക്)</label>
+                  <input type="number" id="aiTargetTotalMarks" value="50" step="0.5" min="1" max="500" class="w-full px-2.5 py-2 rounded-xl border border-indigo-300 text-xs font-extrabold bg-white text-indigo-900" />
                 </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Marks / Q</label>
-                  <input type="number" id="aiExamMarksPerQ" value="1" step="0.5" min="0.5" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white" />
+                <div id="aiMcqCountWrap">
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">MCQ Count</label>
+                  <input type="number" id="aiMcqCount" value="10" min="0" max="40" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white" />
                 </div>
+                <div id="aiEssayCountWrap">
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Essay Count</label>
+                  <input type="number" id="aiEssayCount" value="5" min="0" max="20" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white" />
+                </div>
+              </div>
+
+              <div class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200 flex flex-wrap items-center justify-between gap-2">
+                <label class="flex items-start gap-2 cursor-pointer flex-1 min-w-[220px]">
+                  <input type="checkbox" id="aiAntiCheatPool" class="mt-0.5 rounded text-amber-600 w-4 h-4" />
+                  <span class="text-[11px] font-bold text-amber-950 ml-text">
+                    🛡️ Anti-Cheat Question Variation (ഓരോ കുട്ടിക്കും വ്യത്യസ്ത ചോദ്യങ്ങൾ, ഒരേ പാറ്റേണും ഒരേ ആകെ മാർക്കും)
+                  </span>
+                </label>
+                <span class="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">2x Question Pool</span>
               </div>
 
               <div>
@@ -1016,12 +1030,18 @@
             <!-- Preview & Publish + Published Tests -->
             <div class="lg:col-span-7 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-base font-extrabold text-slate-900">
-                  Preview Questions (<span id="aiDraftCount">0</span>)
-                </h3>
-                <button id="btnPublishAIExam" onclick="publishAIExam()" class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow flex items-center gap-1.5">
-                  <i class="fa-solid fa-rocket"></i> Publish Test Live
-                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-base font-extrabold text-slate-900">
+                    Preview Questions (<span id="aiDraftCount">0</span>)
+                  </h3>
+                  <span id="aiDraftTotalMarksBadge" class="text-[11px] font-extrabold bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full">0 Marks</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="rebalanceDraftMarks()" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold">⚖️ Match Target Marks</button>
+                  <button id="btnPublishAIExam" onclick="publishAIExam()" class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow flex items-center gap-1.5">
+                    <i class="fa-solid fa-rocket"></i> Publish Test Live
+                  </button>
+                </div>
               </div>
 
               <div id="aiDraftQuestionsList" class="space-y-3 max-h-[360px] overflow-y-auto pr-1">
@@ -3826,9 +3846,49 @@ Ans: C`;
         console.warn("Lock pre-check error:", e);
       }
 
+      const seededHash = (str) => {
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      };
+      const seededShuffle = (arr, seedStr) => {
+        const copy = arr.slice();
+        let seed = seededHash(seedStr);
+        for (let i = copy.length - 1; i > 0; i--) {
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          const j = seed % (i + 1);
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      };
+      const shuffleMcqOptions = (q, seedStr) => {
+        if (!Array.isArray(q.options) || q.options.length < 2) return { ...q };
+        const indexed = q.options.map((opt, idx) => ({ opt, isCorrect: idx === Number(q.correctIndex) }));
+        const mixed = seededShuffle(indexed, seedStr);
+        return {
+          ...q,
+          options: mixed.map(x => x.opt),
+          correctIndex: Math.max(0, mixed.findIndex(x => x.isCorrect))
+        };
+      };
+
+      const poolCfg = (exam.questions && exam.questions[0] && exam.questions[0].poolConfig) ? exam.questions[0].poolConfig : null;
+      let studentQuestions = (exam.questions || []).map((q, i) => shuffleMcqOptions(q, `${selectedStudent.id}_${exam.testId}_opt_${i}`));
+      if (poolCfg && poolCfg.enabled) {
+        const allMcqs = studentQuestions.filter(q => Array.isArray(q.options) && q.options.length > 0);
+        const allEssays = studentQuestions.filter(q => !Array.isArray(q.options) || q.options.length === 0);
+        const pickedMcqs = seededShuffle(allMcqs, `${selectedStudent.id}_${exam.testId}_mcq`).slice(0, poolCfg.mcqCount || allMcqs.length);
+        const pickedEssays = seededShuffle(allEssays, `${selectedStudent.id}_${exam.testId}_essay`).slice(0, poolCfg.essayCount || allEssays.length);
+        studentQuestions = [...pickedMcqs, ...pickedEssays];
+      }
+      const studentExam = { ...exam, questions: studentQuestions };
+
       smartExamRuntime = {
         inProgress: true,
-        exam: exam,
+        exam: studentExam,
         student: selectedStudent,
         answers: {},
         remainingSeconds: (Number(exam.durationMinutes) || 15) * 60,
@@ -4192,6 +4252,100 @@ Ans: C`;
       }
     }
 
+    function onAiModeChange() {
+      const mode = document.getElementById("aiExamMode")?.value || "MCQ";
+      const mcqWrap = document.getElementById("aiMcqCountWrap");
+      const essayWrap = document.getElementById("aiEssayCountWrap");
+      const mcqInp = document.getElementById("aiMcqCount");
+      const essayInp = document.getElementById("aiEssayCount");
+      if (mode === "MCQ") {
+        if (mcqWrap) mcqWrap.classList.remove("opacity-40");
+        if (essayWrap) essayWrap.classList.add("opacity-40");
+        if (mcqInp && Number(mcqInp.value) === 0) mcqInp.value = 10;
+        if (essayInp) essayInp.value = 0;
+      } else if (mode === "DESCRIPTIVE") {
+        if (mcqWrap) mcqWrap.classList.add("opacity-40");
+        if (essayWrap) essayWrap.classList.remove("opacity-40");
+        if (mcqInp) mcqInp.value = 0;
+        if (essayInp && Number(essayInp.value) === 0) essayInp.value = 5;
+      } else {
+        if (mcqWrap) mcqWrap.classList.remove("opacity-40");
+        if (essayWrap) essayWrap.classList.remove("opacity-40");
+        if (mcqInp && Number(mcqInp.value) === 0) mcqInp.value = 10;
+        if (essayInp && Number(essayInp.value) === 0) essayInp.value = 5;
+      }
+    }
+
+    function distributeMarksAcrossDraft(questions, targetTotal, isPoolMode, perMcqCount, perEssayCount) {
+      if (!Array.isArray(questions) || questions.length === 0) return questions;
+      const target = Math.max(1, Number(targetTotal) || 50);
+      const mcqs = questions.filter(q => Array.isArray(q.options) && q.options.length > 0);
+      const essays = questions.filter(q => !Array.isArray(q.options) || q.options.length === 0);
+
+      if (isPoolMode) {
+        const useMcq = Math.min(mcqs.length, perMcqCount || mcqs.length);
+        const useEssay = Math.min(essays.length, perEssayCount || essays.length);
+        if (useMcq > 0 && useEssay > 0) {
+          const totalUnits = useMcq * 1 + useEssay * 3;
+          let mcqMark = Math.max(0.5, Math.round(((target * 1) / totalUnits) * 2) / 2);
+          let remForEssays = target - (mcqMark * useMcq);
+          if (remForEssays < useEssay * 0.5) {
+            mcqMark = Math.max(0.5, Math.floor((target / (useMcq + useEssay * 2)) * 2) / 2);
+            remForEssays = target - (mcqMark * useMcq);
+          }
+          const essayMark = Math.max(0.5, Math.round((remForEssays / useEssay) * 2) / 2);
+          mcqs.forEach(q => { q.marks = mcqMark; });
+          essays.forEach(q => { q.marks = essayMark; });
+        } else if (useMcq > 0) {
+          const m = Math.max(0.5, Math.round((target / useMcq) * 2) / 2);
+          mcqs.forEach(q => { q.marks = m; });
+        } else if (useEssay > 0) {
+          const m = Math.max(0.5, Math.round((target / useEssay) * 2) / 2);
+          essays.forEach(q => { q.marks = m; });
+        }
+        return questions;
+      }
+
+      let currentSum = questions.reduce((s, q) => s + (Number(q.marks) || 0), 0);
+      if (currentSum <= 0) {
+        questions.forEach(q => {
+          const isMcq = Array.isArray(q.options) && q.options.length > 0;
+          q.marks = isMcq ? 1 : 3;
+        });
+        currentSum = questions.reduce((s, q) => s + q.marks, 0);
+      }
+      const scale = target / currentSum;
+      questions.forEach(q => {
+        q.marks = Math.max(0.5, Math.round((Number(q.marks) * scale) * 2) / 2);
+      });
+      let newSum = questions.reduce((s, q) => s + q.marks, 0);
+      let diff = Math.round((target - newSum) * 2) / 2;
+      let guard = 0;
+      while (Math.abs(diff) >= 0.5 && guard < 200) {
+        const idx = (essays.length > 0 && diff > 0)
+          ? questions.findIndex(q => !Array.isArray(q.options) || q.options.length === 0)
+          : (guard % questions.length);
+        const step = diff > 0 ? 0.5 : -0.5;
+        if (questions[idx].marks + step >= 0.5) {
+          questions[idx].marks = Math.round((questions[idx].marks + step) * 2) / 2;
+          diff = Math.round((diff - step) * 2) / 2;
+        }
+        guard++;
+      }
+      return questions;
+    }
+
+    function rebalanceDraftMarks() {
+      if (aiDraftQuestions.length === 0) return;
+      const target = Number(document.getElementById("aiTargetTotalMarks")?.value) || 50;
+      const isPool = !!document.getElementById("aiAntiCheatPool")?.checked;
+      const mcqCount = Number(document.getElementById("aiMcqCount")?.value) || 0;
+      const essayCount = Number(document.getElementById("aiEssayCount")?.value) || 0;
+      distributeMarksAcrossDraft(aiDraftQuestions, target, isPool, mcqCount, essayCount);
+      renderAiDraftQuestions();
+      showToast(`Marks balanced to ${target}!`, "success");
+    }
+
     async function generateExamWithAI() {
       const topic = document.getElementById("aiExamTopic").value.trim();
       const lessonContent = document.getElementById("aiExamContent").value.trim();
@@ -4204,23 +4358,49 @@ Ans: C`;
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generating...`;
 
       const mode = document.getElementById("aiExamMode").value;
-      const numQ = Number(document.getElementById("aiExamCount").value) || 5;
-      const marksPerQ = Number(document.getElementById("aiExamMarksPerQ").value) || 1;
+      const targetTotal = Number(document.getElementById("aiTargetTotalMarks").value) || 50;
+      let mcqCount = Number(document.getElementById("aiMcqCount").value) || 0;
+      let essayCount = Number(document.getElementById("aiEssayCount").value) || 0;
+      if (mode === "MCQ") { mcqCount = Math.max(1, mcqCount || 10); essayCount = 0; }
+      else if (mode === "DESCRIPTIVE") { mcqCount = 0; essayCount = Math.max(1, essayCount || 5); }
+      else {
+        if (mcqCount + essayCount === 0) { mcqCount = 10; essayCount = 5; }
+      }
+
+      const isPool = !!document.getElementById("aiAntiCheatPool")?.checked;
+      const genMcq = isPool ? Math.min(40, mcqCount * 2) : mcqCount;
+      const genEssay = isPool ? Math.min(20, essayCount * 2) : essayCount;
       const classLevel = document.getElementById("aiExamClass").value;
 
-      const prompt = mode === "MCQ"
-        ? `You are an expert teacher at an Islamic & Academic Dawa Dars. Generate exactly ${numQ} Multiple Choice Questions (MCQ) for ${classLevel} on "${topic}". Match the language of the lesson content (Malayalam or English). Lesson Content:\n${lessonContent}\n\nReturn ONLY JSON: {"questions": [{"text": "...", "options": ["A","B","C","D"], "correctIndex": 0, "marks": ${marksPerQ}}]}`
-        : (mode === "MIXED"
-          ? `You are an expert teacher at an Islamic & Academic Dawa Dars. Generate exactly ${numQ} MIXED questions (roughly 60% MCQ with 4 options and 40% Descriptive/Essay questions) for ${classLevel} on "${topic}". Match the language of the lesson content (Malayalam or English). Lesson Content:\n${lessonContent}\n\nReturn ONLY JSON: {"questions": [{"text": "...", "options": ["A","B","C","D"], "correctIndex": 0, "marks": ${marksPerQ}}, {"text": "...", "keyPoints": "...", "marks": ${Math.max(2, marksPerQ * 2)}}]}`
-          : `You are an expert teacher at an Islamic & Academic Dawa Dars. Generate exactly ${numQ} Descriptive / Essay questions (each worth ${marksPerQ} marks) for ${classLevel} on "${topic}". Match the language of the lesson content (Malayalam or English). Lesson Content:\n${lessonContent}\n\nReturn ONLY JSON: {"questions": [{"text": "...", "keyPoints": "...", "marks": ${marksPerQ}}]}`);
+      const marksInstruction = isPool
+        ? `Assign consistent marks for MCQs and consistent higher marks for Essays so any random selection of ${mcqCount} MCQs + ${essayCount} Essays totals ${targetTotal} marks.`
+        : `Assign DIFFERENT / VARIABLE marks to individual questions based on difficulty and answer length (e.g., simpler questions lower marks, deeper essay questions higher marks) such that the SUM of ALL question marks equals EXACTLY ${targetTotal}.`;
+
+      const prompt = `You are an expert teacher at an Islamic & Academic Dawa Dars.
+Create an exam question set for ${classLevel} on "${topic}".
+Match the language of the Lesson Content (Malayalam or English).
+Generate EXACTLY:
+- ${genMcq} Multiple Choice Questions (MCQ with 4 options and "correctIndex": 0-3)
+- ${genEssay} Descriptive / Essay Questions (with "keyPoints" for grading)
+${marksInstruction}
+${isPool ? "Make sure all questions in the pool are distinct and non-repetitive so different students get different questions." : ""}
+
+Lesson Content:
+${lessonContent}
+
+Return ONLY valid JSON:
+{"questions": [
+  {"text": "...", "options": ["A","B","C","D"], "correctIndex": 0, "marks": 2},
+  {"text": "...", "keyPoints": "...", "marks": 8}
+]}`;
 
       try {
         const obj = await callGeminiDirectBrowser(prompt);
         const qArr = Array.isArray(obj) ? obj : (Array.isArray(obj?.questions) ? obj.questions : (Array.isArray(obj?.items) ? obj.items : null));
         if (qArr && qArr.length > 0) {
-          aiDraftQuestions = qArr;
+          aiDraftQuestions = distributeMarksAcrossDraft(qArr, targetTotal, isPool, mcqCount, essayCount);
           renderAiDraftQuestions();
-          showToast(`Gemini AI generated ${aiDraftQuestions.length} questions!`, "success");
+          showToast(`Gemini AI generated ${aiDraftQuestions.length} questions (${isPool ? 'Anti-Cheat Pool' : 'Target ' + targetTotal + ' Marks'})!`, "success");
         } else {
           showToast("AI returned unexpected format.", "error");
         }
@@ -4242,14 +4422,17 @@ Ans: C`;
       btn.disabled = true;
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Parsing &amp; Setting Answers...`;
 
-      const defaultMarks = Number(document.getElementById("aiExamMarksPerQ").value) || 1;
+      const targetTotal = Number(document.getElementById("aiTargetTotalMarks").value) || 50;
+      const isPool = !!document.getElementById("aiAntiCheatPool")?.checked;
+      const mcqCount = Number(document.getElementById("aiMcqCount")?.value) || 0;
+      const essayCount = Number(document.getElementById("aiEssayCount")?.value) || 0;
       const topic = document.getElementById("aiExamTopic").value.trim() || "General";
       const prompt = `You are an expert exam parser & teacher. Parse ALL questions from the pasted text below (in Malayalam, English, or Manglish).
 Rules:
 1. For each question, detect if it is MCQ (has multiple choice options) or Descriptive/Essay.
-2. If it is MCQ: output {"text": "...", "options": ["A","B","C","D"], "correctIndex": 0, "marks": ${defaultMarks}}. If the pasted text already marks the answer, use that correctIndex (0-3); otherwise determine the correct answer yourself!
-3. If it is Descriptive/Essay: output {"text": "...", "keyPoints": "...", "marks": ${Math.max(2, defaultMarks)}}. If the pasted text includes an answer, summarize it into keyPoints; otherwise generate accurate marking keyPoints yourself!
-4. If marks are specified per question in the text, use those marks; otherwise use ${defaultMarks} for MCQ and ${Math.max(2, defaultMarks)} for Descriptive.
+2. If it is MCQ: output {"text": "...", "options": ["A","B","C","D"], "correctIndex": 0, "marks": <number>}. If the pasted text already marks the answer, use that correctIndex (0-3); otherwise determine the correct answer yourself!
+3. If it is Descriptive/Essay: output {"text": "...", "keyPoints": "...", "marks": <number>}. If the pasted text includes an answer, summarize it into keyPoints; otherwise generate accurate marking keyPoints yourself!
+4. Marks: If marks are explicitly written per question in the text, use those exact marks. Otherwise assign varied/appropriate marks based on question depth so the total sums to ${targetTotal} marks.
 Topic: ${topic}
 Pasted Text:
 ${rawText}
@@ -4260,11 +4443,11 @@ Return ONLY valid JSON: {"questions": [...]}`;
         const obj = await callGeminiDirectBrowser(prompt);
         const qArr = Array.isArray(obj) ? obj : (Array.isArray(obj?.questions) ? obj.questions : (Array.isArray(obj?.items) ? obj.items : null));
         if (qArr && qArr.length > 0) {
-          aiDraftQuestions = qArr;
           const hasMcq = qArr.some(q => Array.isArray(q.options) && q.options.length > 0);
           const hasDesc = qArr.some(q => !Array.isArray(q.options) || q.options.length === 0);
           const modeEl = document.getElementById("aiExamMode");
           if (modeEl) modeEl.value = (hasMcq && hasDesc) ? "MIXED" : (hasMcq ? "MCQ" : "DESCRIPTIVE");
+          aiDraftQuestions = distributeMarksAcrossDraft(qArr, targetTotal, isPool, mcqCount, essayCount);
           renderAiDraftQuestions();
           showToast(`AI parsed ${qArr.length} questions with answers & marks!`, "success");
         } else {
@@ -4280,7 +4463,7 @@ Return ONLY valid JSON: {"questions": [...]}`;
 
     function addManualDraftQuestion(forcedType) {
       const mode = forcedType || document.getElementById("aiExamMode").value;
-      const marks = Number(document.getElementById("aiExamMarksPerQ").value) || (mode === "DESCRIPTIVE" ? 5 : 1);
+      const marks = mode === "DESCRIPTIVE" ? 5 : 2;
       if (mode === "DESCRIPTIVE") {
         aiDraftQuestions.push({ text: "New Descriptive Question", keyPoints: "Key points for full marks", marks: marks });
       } else {
@@ -4292,7 +4475,10 @@ Return ONLY valid JSON: {"questions": [...]}`;
     function renderAiDraftQuestions() {
       const wrap = document.getElementById("aiDraftQuestionsList");
       const countEl = document.getElementById("aiDraftCount");
+      const marksBadge = document.getElementById("aiDraftTotalMarksBadge");
       if (countEl) countEl.textContent = aiDraftQuestions.length;
+      const totalDraftMarks = aiDraftQuestions.reduce((s, q) => s + (Number(q.marks) || 0), 0);
+      if (marksBadge) marksBadge.textContent = `${Math.round(totalDraftMarks * 10) / 10} Marks`;
       if (!wrap) return;
 
       if (aiDraftQuestions.length === 0) {
@@ -4308,7 +4494,8 @@ Return ONLY valid JSON: {"questions": [...]}`;
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-extrabold text-indigo-700">Q${idx + 1} (Descriptive)</span>
                 <div class="flex items-center gap-2">
-                  <input type="number" step="0.5" value="${q.marks || 5}" onchange="aiDraftQuestions[${idx}].marks=Number(this.value)" class="w-16 px-2 py-1 rounded-lg border text-xs font-bold" />
+                  <span class="text-[10px] font-bold text-slate-500">Marks:</span>
+                  <input type="number" step="0.5" min="0.5" value="${q.marks || 5}" onchange="aiDraftQuestions[${idx}].marks=Number(this.value);renderAiDraftQuestions()" class="w-16 px-2 py-1 rounded-lg border text-xs font-bold text-center" />
                   <button onclick="aiDraftQuestions.splice(${idx},1);renderAiDraftQuestions()" class="text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button>
                 </div>
               </div>
@@ -4322,6 +4509,8 @@ Return ONLY valid JSON: {"questions": [...]}`;
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-extrabold text-emerald-700">Q${idx + 1} (MCQ)</span>
                 <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold text-slate-500">Marks:</span>
+                  <input type="number" step="0.5" min="0.5" value="${q.marks || 1}" onchange="aiDraftQuestions[${idx}].marks=Number(this.value);renderAiDraftQuestions()" class="w-14 px-2 py-1 rounded-lg border text-xs font-bold text-center" />
                   <select onchange="aiDraftQuestions[${idx}].correctIndex=Number(this.value)" class="px-2 py-1 rounded-lg border text-xs font-bold">
                     ${[0,1,2,3].map(i => `<option value="${i}" ${Number(q.correctIndex)===i?'selected':''}>Ans: ${['A','B','C','D'][i]}</option>`).join("")}
                   </select>
@@ -4346,7 +4535,32 @@ Return ONLY valid JSON: {"questions": [...]}`;
         return;
       }
       const topic = document.getElementById("aiExamTopic").value.trim() || "Untitled Test";
-      const totalMarks = aiDraftQuestions.reduce((acc, q) => acc + (Number(q.marks) || 1), 0);
+      const isPool = !!document.getElementById("aiAntiCheatPool")?.checked;
+      const reqMcq = Number(document.getElementById("aiMcqCount")?.value) || 0;
+      const reqEssay = Number(document.getElementById("aiEssayCount")?.value) || 0;
+
+      const mcqs = aiDraftQuestions.filter(q => Array.isArray(q.options) && q.options.length > 0);
+      const essays = aiDraftQuestions.filter(q => !Array.isArray(q.options) || q.options.length === 0);
+
+      let publishTotalMarks = aiDraftQuestions.reduce((acc, q) => acc + (Number(q.marks) || 1), 0);
+      const questionsToSave = aiDraftQuestions.map(q => ({ ...q }));
+
+      if (isPool && (mcqs.length > reqMcq || essays.length > reqEssay)) {
+        const takeMcq = Math.min(mcqs.length, reqMcq);
+        const takeEssay = Math.min(essays.length, reqEssay);
+        const sampleMcqMarks = mcqs.slice(0, takeMcq).reduce((s, q) => s + (Number(q.marks) || 1), 0);
+        const sampleEssayMarks = essays.slice(0, takeEssay).reduce((s, q) => s + (Number(q.marks) || 5), 0);
+        publishTotalMarks = Math.round((sampleMcqMarks + sampleEssayMarks) * 10) / 10;
+        questionsToSave[0].poolConfig = {
+          enabled: true,
+          mcqCount: takeMcq,
+          essayCount: takeEssay,
+          targetTotalMarks: publishTotalMarks
+        };
+      } else if (questionsToSave[0] && questionsToSave[0].poolConfig) {
+        delete questionsToSave[0].poolConfig;
+      }
+
       const examObj = {
         testId: "TST-" + Date.now(),
         category: document.getElementById("aiExamCategory").value,
@@ -4355,9 +4569,9 @@ Return ONLY valid JSON: {"questions": [...]}`;
         topic: topic,
         mode: document.getElementById("aiExamMode").value,
         durationMinutes: Number(document.getElementById("aiExamDuration").value) || 15,
-        totalMarks: totalMarks,
+        totalMarks: Math.round(publishTotalMarks * 10) / 10,
         lessonContent: document.getElementById("aiExamContent").value.trim(),
-        questions: aiDraftQuestions,
+        questions: questionsToSave,
         isActive: true
       };
 
