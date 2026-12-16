@@ -4096,7 +4096,25 @@ Ans: C`;
       }
       let out = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
       out = out.replace(/```json/gi, "").replace(/```/g, "").trim();
-      return JSON.parse(out);
+      try {
+        return JSON.parse(out);
+      } catch (parseErr) {
+        const firstBrace = out.indexOf("{");
+        const firstBracket = out.indexOf("[");
+        let startIdx = -1;
+        let endIdx = -1;
+        if (firstBracket !== -1 && (firstBrace === -1 || firstBracket < firstBrace)) {
+          startIdx = firstBracket;
+          endIdx = out.lastIndexOf("]");
+        } else if (firstBrace !== -1) {
+          startIdx = firstBrace;
+          endIdx = out.lastIndexOf("}");
+        }
+        if (startIdx !== -1 && endIdx > startIdx) {
+          return JSON.parse(out.slice(startIdx, endIdx + 1));
+        }
+        throw parseErr;
+      }
     }
 
     async function generateExamWithAI() {
@@ -4121,8 +4139,9 @@ Ans: C`;
 
       try {
         const obj = await callGeminiDirectBrowser(prompt);
-        if (Array.isArray(obj.questions)) {
-          aiDraftQuestions = obj.questions;
+        const qArr = Array.isArray(obj) ? obj : (Array.isArray(obj?.questions) ? obj.questions : (Array.isArray(obj?.items) ? obj.items : null));
+        if (qArr && qArr.length > 0) {
+          aiDraftQuestions = qArr;
           renderAiDraftQuestions();
           showToast(`Gemini AI generated ${aiDraftQuestions.length} questions!`, "success");
         } else {
@@ -4533,6 +4552,16 @@ Ans: C`;
           : "text-left p-5 rounded-2xl border-2 border-slate-200 bg-white text-slate-900 hover:border-slate-400 shadow-sm transition";
       });
 
+      const ws = document.getElementById("langWorkspaceCard");
+      if (ws) ws.classList.add("hidden");
+      const tw = document.getElementById("langTestWrap");
+      if (tw) tw.classList.add("hidden");
+      const tb = document.getElementById("langTestResultBanner");
+      if (tb) tb.classList.add("hidden");
+      const tr = document.getElementById("langTutorReply");
+      if (tr) tr.classList.add("hidden");
+      activeLangLessonData = null;
+
       const titleEl = document.getElementById("langRoadmapTitle");
       if (titleEl) titleEl.textContent = `${lang} — 60-Day Mastery Roadmap`;
 
@@ -4556,9 +4585,22 @@ Ans: C`;
       }).join("");
     }
 
+    function getTodayMasteredCount(studentId, lang) {
+      const today = getTodayDateStr();
+      return (appState.langProgress || []).filter(lp => {
+        if (lp.studentId !== studentId || lp.language !== lang || !lp.passed) return false;
+        return String(lp.updatedAt || "").slice(0, 10) === today;
+      }).length;
+    }
+
     function openLanguageDay(day) {
       if (!selectedStudent || !isStudentPinVerified) {
         showToast("ദയവായി Home പേജിൽ പോയി Student ID & PIN നൽകി Verify ചെയ്യുക!", "warning");
+        return;
+      }
+      const alreadyPassedThisDay = (appState.langProgress || []).some(lp => lp.studentId === selectedStudent.id && lp.language === activeLangTrack && Number(lp.day) === day && lp.passed);
+      if (!alreadyPassedThisDay && getTodayMasteredCount(selectedStudent.id, activeLangTrack) >= 3) {
+        showToast("ഇന്നത്തെ പരമാവധി 3 ലെവലുകൾ നിങ്ങൾ പൂർത്തിയാക്കി! അടുത്ത ലെവൽ നാളെ തുറക്കും.", "warning");
         return;
       }
       activeLangDay = day;
@@ -4593,11 +4635,12 @@ IMPORTANT: Every phrase/sentence MUST include:
 1. "target": the phrase in ${activeLangTrack}
 2. "pronunciationMl": clear Malayalam transliteration showing EXACTLY how to pronounce it in Malayalam script (especially essential for German and Arabic!)
 3. "meaningMl": Malayalam meaning
-Also include 5 test questions (3 MCQs + 2 short translation/sentence questions) to test mastery.
+Also include a short 4-line Mini Dialogue (conversation between two people A and B using today's lesson) with Malayalam pronunciation and meaning, plus 5 test questions (3 MCQs + 2 short translation/sentence questions) to test mastery.
 Return ONLY valid JSON:
 {
   "explanationMl": "2-3 sentence explanation in Malayalam",
   "items": [{"target": "...", "pronunciationMl": "...", "meaningMl": "..."}],
+  "dialogue": [{"speaker": "A", "target": "...", "pronunciationMl": "...", "meaningMl": "..."}],
   "testQuestions": [
     {"type": "MCQ", "question": "...", "options": ["A","B","C","D"], "correctIndex": 0},
     {"type": "TRANSLATE", "question": "Translate to ${activeLangTrack}: ...", "expectedAnswer": "..."}
@@ -4644,11 +4687,27 @@ Return ONLY valid JSON:
         </div>
       `).join("");
 
+      const dialogueHtml = Array.isArray(data.dialogue) && data.dialogue.length > 0 ? `
+        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+          <div class="text-xs font-extrabold text-amber-900 ml-text"><i class="fa-solid fa-comments mr-1"></i>Mini Dialogue (ചെറിയ സംഭാഷണം)</div>
+          ${data.dialogue.map(d => `
+            <div class="p-2.5 rounded-xl bg-white border border-amber-100 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-slate-900"><span class="text-amber-700">${escapeHtml(d.speaker || "A")}:</span> ${escapeHtml(d.target)}</div>
+                <div class="text-[11px] font-semibold text-indigo-700 ml-text">(${escapeHtml(d.pronunciationMl || "")}) &bull; ${escapeHtml(d.meaningMl || "")}</div>
+              </div>
+              <button onclick="speakLanguageText('${escapeHtml(d.target).replace(/'/g, "\'")}')" class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center shrink-0"><i class="fa-solid fa-volume-high text-xs"></i></button>
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
+
       wrap.innerHTML = `
         <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs sm:text-sm text-indigo-950 ml-text leading-relaxed">
           ${escapeHtml(data.explanationMl || "")}
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${itemsHtml}</div>
+        ${dialogueHtml}
       `;
 
       // Render Day Mastery Test
