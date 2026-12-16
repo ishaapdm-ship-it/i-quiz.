@@ -550,7 +550,7 @@
         </div>
         <div class="space-y-1">
           <span id="smartReceiptStatusBadge" class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">COMPLETED</span>
-          <h2 class="text-2xl font-extrabold text-slate-900 ml-text pt-1">പരീക്ഷ വിജയകരമായി സമർപ്പിച്ചു!</h2>
+          <h2 id="smartReceiptTitle" class="text-2xl font-extrabold text-slate-900 ml-text pt-1">പരീക്ഷ വിജയകരമായി സമർപ്പിച്ചു!</h2>
           <p id="smartReceiptStudentInfo" class="text-sm text-slate-600 font-medium"></p>
         </div>
 
@@ -972,6 +972,7 @@
                   <select id="aiExamMode" onchange="onAiModeChange()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
                     <option value="MCQ">MCQ</option>
                     <option value="DESCRIPTIVE">Descriptive / Essay</option>
+                    <option value="MIXED">Mixed (MCQ + Essay)</option>
                   </select>
                 </div>
                 <div>
@@ -989,12 +990,25 @@
                 <textarea id="aiExamContent" rows="6" placeholder="പാഠഭാഗത്തിലെ പ്രധാന നോട്ടുകൾ അല്ലെങ്കിൽ ടെക്സ്റ്റ് ഇവിടെ പേസ്റ്റ് ചെയ്യുക..." class="w-full p-3 rounded-xl border border-slate-300 text-xs bg-white ml-text"></textarea>
               </div>
 
-              <div class="flex flex-col sm:flex-row gap-2">
+              <div class="flex flex-wrap gap-2">
                 <button id="btnGenerateAI" onclick="generateExamWithAI()" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow flex items-center justify-center gap-1.5">
                   <i class="fa-solid fa-sparkles"></i> Generate with Gemini AI
                 </button>
-                <button onclick="addManualDraftQuestion()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
-                  <i class="fa-solid fa-plus"></i> Manual Q
+                <button onclick="addManualDraftQuestion('MCQ')" class="py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
+                  <i class="fa-solid fa-plus"></i> MCQ
+                </button>
+                <button onclick="addManualDraftQuestion('DESCRIPTIVE')" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
+                  <i class="fa-solid fa-plus"></i> Essay
+                </button>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+                <label class="block text-[11px] font-extrabold text-indigo-900 ml-text">
+                  <i class="fa-solid fa-paste mr-1"></i>Bulk Paste Questions (നിങ്ങൾ തയ്യാറാക്കിയ ചോദ്യങ്ങൾ ഇവിടെ പേസ്റ്റ് ചെയ്യുക)
+                </label>
+                <textarea id="aiBulkPasteInput" rows="4" placeholder="ചോദ്യങ്ങളും (ഉത്തരങ്ങളുണ്ടെങ്കിൽ അതും, മാർക്കും) ഇവിടെ പേസ്റ്റ് ചെയ്യുക. AI തന്നെ MCQ/Essay വേർതിരിച്ച് ഉത്തരവും മാർക്കും സെറ്റ് ചെയ്യും..." class="w-full p-2.5 rounded-xl border border-indigo-200 text-xs bg-white ml-text"></textarea>
+                <button id="btnParseBulkAI" onclick="parseBulkQuestionsWithAI()" class="w-full py-2 px-3 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-xs font-bold shadow flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Parse Bulk Questions &amp; Auto-Set Answers (AI)
                 </button>
               </div>
             </div>
@@ -2275,7 +2289,7 @@ function jsonResponse(obj) {
       document.getElementById("previewBatch").textContent = student.batch;
       const clsEl = document.getElementById("previewClassLevel");
       if (clsEl) clsEl.textContent = student.classLevel || "General";
-      isStudentPinVerified = false;
+      isStudentPinVerified = true;
       updateStudentPinUI();
 
       const streak = calculateStudentStreak(student.id);
@@ -2578,11 +2592,24 @@ function jsonResponse(obj) {
 
     function setupAntiCheatingListeners() {
       const handleViolation = () => {
+        const now = Date.now();
         if (activeExam.inProgress && !activeExam.submitting) {
+          if (activeExam.startTimeMs && (now - activeExam.startTimeMs) < 6000) return;
+          activeExam.warnings = (activeExam.warnings || 0) + 1;
+          if (activeExam.warnings === 1) {
+            showToast("⚠️ മുന്നറിയിപ്പ്: ടാബ്/ആപ്പ് മാറ്റരുത്! ഇനി മാറിയാൽ ക്വിസ് ലോക്ക് ആകും.", "warning");
+            return;
+          }
           showToast("🚫 Tab/App Switch Detected! Exam auto-locked.", "error");
           finalizeAndSubmitExam("LOCKED_VIOLATION (Tab Switch)");
         }
         if (smartExamRuntime.inProgress && !smartExamRuntime.submitting) {
+          if (smartExamRuntime.startTimeMs && (now - smartExamRuntime.startTimeMs) < 6000) return;
+          smartExamRuntime.warnings = (smartExamRuntime.warnings || 0) + 1;
+          if (smartExamRuntime.warnings === 1) {
+            showToast("⚠️ മുന്നറിയിപ്പ്: പരീക്ഷയ്ക്കിടെ ടാബ്/ആപ്പ് മാറ്റരുത്! ഇനി മാറിയാൽ പരീക്ഷ ലോക്ക് ആകും.", "warning");
+            return;
+          }
           showToast("🚫 Tab/App Switch Detected! Test auto-locked.", "error");
           finalizeAndSubmitSmartExam("LOCKED_VIOLATION");
         }
@@ -2590,12 +2617,6 @@ function jsonResponse(obj) {
 
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) handleViolation();
-      });
-
-      window.addEventListener("blur", () => {
-        setTimeout(() => {
-          if (document.hidden || !document.hasFocus()) handleViolation();
-        }, 200);
       });
 
       ["paste", "copy", "cut", "contextmenu"].forEach(evt => {
@@ -3711,9 +3732,9 @@ Ans: C`;
       const badgeEl = document.getElementById("studentLockedClassBadge");
       if (!listEl || currentPortalCategory === "Daily Quiz") return;
 
-      if (!selectedStudent || !isStudentPinVerified) {
-        if (badgeEl) badgeEl.innerHTML = `<i class="fa-solid fa-lock mr-1"></i>Verify Student ID &amp; PIN First`;
-        listEl.innerHTML = `<div class="p-5 text-center text-xs text-amber-800 bg-amber-50 rounded-2xl border border-amber-200 ml-text">സ്വന്തം ക്ലാസ്സിലെ പരീക്ഷകൾ കാണാൻ ദയവായി മുകളിൽ നിങ്ങളുടെ <strong>Student ID</strong> തിരഞ്ഞെടുത്ത് <strong>4-അക്ക PIN</strong> നൽകുക.</div>`;
+      if (!selectedStudent) {
+        if (badgeEl) badgeEl.innerHTML = `<i class="fa-solid fa-user-check mr-1"></i>Select Student ID First`;
+        listEl.innerHTML = `<div class="p-5 text-center text-xs text-amber-800 bg-amber-50 rounded-2xl border border-amber-200 ml-text">സ്വന്തം ക്ലാസ്സിലെ പരീക്ഷകൾ കാണാൻ ദയവായി മുകളിൽ നിങ്ങളുടെ <strong>Student ID</strong> തിരഞ്ഞെടുക്കുക.</div>`;
         return;
       }
 
@@ -3857,7 +3878,8 @@ Ans: C`;
       if (!wrap || !ex) return;
 
       wrap.innerHTML = ex.questions.map((q, idx) => {
-        if (ex.mode === "DESCRIPTIVE") {
+        const isMcqQ = Array.isArray(q.options) && q.options.length > 0;
+        if (!isMcqQ) {
           return `
             <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
               <div class="flex items-start justify-between gap-2">
@@ -3941,40 +3963,56 @@ Ans: C`;
       let maxMarks = Number(ex.totalMarks) || 10;
       let aiFeedback = "";
 
-      if (ex.mode === "MCQ") {
-        maxMarks = 0;
-        ex.questions.forEach((q, idx) => {
-          const qm = Number(q.marks) || 1;
-          maxMarks += qm;
+      maxMarks = 0;
+      let mcqScore = 0;
+      let mcqMax = 0;
+      const descQaList = [];
+      let descMax = 0;
+
+      ex.questions.forEach((q, idx) => {
+        const isMcqQ = Array.isArray(q.options) && q.options.length > 0;
+        const qm = Number(q.marks) || (isMcqQ ? 1 : 5);
+        maxMarks += qm;
+        if (isMcqQ) {
+          mcqMax += qm;
           if (smartExamRuntime.answers[idx] !== undefined && Number(smartExamRuntime.answers[idx]) === Number(q.correctIndex)) {
-            computedScore += qm;
+            mcqScore += qm;
           }
-        });
+        } else {
+          descMax += qm;
+          descQaList.push({
+            questionNumber: idx + 1,
+            question: q.text,
+            maxMarks: qm,
+            keyPoints: q.keyPoints || "",
+            studentAnswer: String(smartExamRuntime.answers[idx] || "").trim()
+          });
+        }
+      });
+
+      computedScore = mcqScore;
+
+      if (descQaList.length === 0) {
         aiFeedback = statusLabel === "LOCKED_VIOLATION"
           ? "Auto-locked due to tab/app switch violation. Partial MCQ score recorded."
           : `Auto-graded MCQ Exam (${computedScore} / ${maxMarks}).`;
       } else {
-        const hasText = Object.values(smartExamRuntime.answers).some(v => String(v || "").trim().length > 2);
+        const hasText = descQaList.some(item => item.studentAnswer.length > 2);
         if (!hasText) {
-          computedScore = 0;
-          aiFeedback = statusLabel === "LOCKED_VIOLATION" ? "Auto-locked due to tab/app switch violation." : "No written answer submitted.";
+          aiFeedback = statusLabel === "LOCKED_VIOLATION"
+            ? `Auto-locked due to tab/app switch violation. MCQ: ${mcqScore}/${mcqMax}.`
+            : (mcqMax > 0 ? `MCQ Score: ${mcqScore}/${mcqMax}. No descriptive answer submitted.` : "No written answer submitted.");
         } else {
           try {
-            const qaList = ex.questions.map((q, idx) => ({
-              questionNumber: idx + 1,
-              question: q.text,
-              maxMarks: Number(q.marks) || 5,
-              keyPoints: q.keyPoints || "",
-              studentAnswer: String(smartExamRuntime.answers[idx] || "").trim()
-            }));
-            const prompt = `You are a fair teacher grading a Descriptive/Essay exam. The student may write in English, Malayalam, or Manglish (Malayalam in English letters). Understand Manglish fluently and grade purely on conceptual accuracy and key points. Topic: ${ex.topic}\nLesson Content:\n${ex.lessonContent || ""}\nQuestions & Student Answers:\n${JSON.stringify(qaList)}\n\nReturn ONLY JSON: {"totalScore": 8.5, "feedback": "Concise 2-3 sentence constructive feedback."}`;
+            const prompt = `You are a fair teacher grading Descriptive/Essay questions. The student may write in English, Malayalam, or Manglish (Malayalam in English letters). Understand Manglish fluently and grade purely on conceptual accuracy and key points. Topic: ${ex.topic}\nLesson Content:\n${ex.lessonContent || ""}\nQuestions & Student Answers:\n${JSON.stringify(descQaList)}\n\nReturn ONLY JSON: {"totalScore": 8.5, "feedback": "Concise 2-3 sentence constructive feedback."}`;
             const gRes = await callGeminiDirectBrowser(prompt);
-            computedScore = Math.min(maxMarks, Math.round((Number(gRes.totalScore) || 0) * 10) / 10);
-            aiFeedback = String(gRes.feedback || "Graded by Gemini AI.");
+            const descScore = Math.min(descMax, Math.round((Number(gRes.totalScore) || 0) * 10) / 10);
+            computedScore = Math.min(maxMarks, Math.round((mcqScore + descScore) * 10) / 10);
+            const mcqPrefix = mcqMax > 0 ? `MCQ: ${mcqScore}/${mcqMax} | Essay: ${descScore}/${descMax}. ` : "";
+            aiFeedback = mcqPrefix + String(gRes.feedback || "Graded by Gemini AI.");
             if (statusLabel === "LOCKED_VIOLATION") aiFeedback = "[TAB SWITCH LOCKED] " + aiFeedback;
           } catch (err) {
-            computedScore = 0;
-            aiFeedback = "Pending Manual Review (" + (err.message || "AI Error") + ")";
+            aiFeedback = (mcqMax > 0 ? `MCQ: ${mcqScore}/${mcqMax}. ` : "") + "Essay Pending Review (" + (err.message || "AI Error") + ")";
           }
         }
       }
@@ -4018,7 +4056,18 @@ Ans: C`;
         btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span class="ml-text">പരീക്ഷ സമർപ്പിക്കുക (Submit Test)</span>`;
       }
 
-      document.getElementById("smartReceiptStatusBadge").textContent = statusLabel;
+      const srBadge = document.getElementById("smartReceiptStatusBadge");
+      const srTitle = document.getElementById("smartReceiptTitle");
+      if (srBadge) srBadge.textContent = statusLabel;
+      if (srTitle) {
+        if (String(statusLabel).includes("LOCKED_VIOLATION")) {
+          srTitle.textContent = "🚫 ടാബ് മാറ്റിയതിനാൽ പരീക്ഷ ലോക്ക് ആയി!";
+          srTitle.className = "text-2xl font-extrabold text-red-700 ml-text pt-1";
+        } else {
+          srTitle.textContent = "പരീക്ഷ വിജയകരമായി സമർപ്പിച്ചു!";
+          srTitle.className = "text-2xl font-extrabold text-slate-900 ml-text pt-1";
+        }
+      }
       document.getElementById("smartReceiptStudentInfo").textContent = `${st.name} (${st.id}) • ${ex.topic}`;
       document.getElementById("smartReceiptScoreText").textContent = `${computedScore} / ${maxMarks}`;
       document.getElementById("smartReceiptTimeText").textContent = formatDurationSeconds(elapsedSec);
@@ -4161,7 +4210,9 @@ Ans: C`;
 
       const prompt = mode === "MCQ"
         ? `You are an expert teacher at an Islamic & Academic Dawa Dars. Generate exactly ${numQ} Multiple Choice Questions (MCQ) for ${classLevel} on "${topic}". Match the language of the lesson content (Malayalam or English). Lesson Content:\n${lessonContent}\n\nReturn ONLY JSON: {"questions": [{"text": "...", "options": ["A","B","C","D"], "correctIndex": 0, "marks": ${marksPerQ}}]}`
-        : `You are an expert teacher at an Islamic & Academic Dawa Dars. Generate exactly ${numQ} Descriptive / Essay questions (each worth ${marksPerQ} marks) for ${classLevel} on "${topic}". Match the language of the lesson content (Malayalam or English). Lesson Content:\n${lessonContent}\n\nReturn ONLY JSON: {"questions": [{"text": "...", "keyPoints": "...", "marks": ${marksPerQ}}]}`;
+        : (mode === "MIXED"
+          ? `You are an expert teacher at an Islamic & Academic Dawa Dars. Generate exactly ${numQ} MIXED questions (roughly 60% MCQ with 4 options and 40% Descriptive/Essay questions) for ${classLevel} on "${topic}". Match the language of the lesson content (Malayalam or English). Lesson Content:\n${lessonContent}\n\nReturn ONLY JSON: {"questions": [{"text": "...", "options": ["A","B","C","D"], "correctIndex": 0, "marks": ${marksPerQ}}, {"text": "...", "keyPoints": "...", "marks": ${Math.max(2, marksPerQ * 2)}}]}`
+          : `You are an expert teacher at an Islamic & Academic Dawa Dars. Generate exactly ${numQ} Descriptive / Essay questions (each worth ${marksPerQ} marks) for ${classLevel} on "${topic}". Match the language of the lesson content (Malayalam or English). Lesson Content:\n${lessonContent}\n\nReturn ONLY JSON: {"questions": [{"text": "...", "keyPoints": "...", "marks": ${marksPerQ}}]}`);
 
       try {
         const obj = await callGeminiDirectBrowser(prompt);
@@ -4181,8 +4232,54 @@ Ans: C`;
       }
     }
 
-    function addManualDraftQuestion() {
-      const mode = document.getElementById("aiExamMode").value;
+    async function parseBulkQuestionsWithAI() {
+      const rawText = (document.getElementById("aiBulkPasteInput").value || "").trim();
+      if (!rawText) {
+        showToast("ദയവായി ചോദ്യങ്ങൾ Bulk Paste ബോക്സിൽ പേസ്റ്റ് ചെയ്യുക!", "warning");
+        return;
+      }
+      const btn = document.getElementById("btnParseBulkAI");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Parsing &amp; Setting Answers...`;
+
+      const defaultMarks = Number(document.getElementById("aiExamMarksPerQ").value) || 1;
+      const topic = document.getElementById("aiExamTopic").value.trim() || "General";
+      const prompt = `You are an expert exam parser & teacher. Parse ALL questions from the pasted text below (in Malayalam, English, or Manglish).
+Rules:
+1. For each question, detect if it is MCQ (has multiple choice options) or Descriptive/Essay.
+2. If it is MCQ: output {"text": "...", "options": ["A","B","C","D"], "correctIndex": 0, "marks": ${defaultMarks}}. If the pasted text already marks the answer, use that correctIndex (0-3); otherwise determine the correct answer yourself!
+3. If it is Descriptive/Essay: output {"text": "...", "keyPoints": "...", "marks": ${Math.max(2, defaultMarks)}}. If the pasted text includes an answer, summarize it into keyPoints; otherwise generate accurate marking keyPoints yourself!
+4. If marks are specified per question in the text, use those marks; otherwise use ${defaultMarks} for MCQ and ${Math.max(2, defaultMarks)} for Descriptive.
+Topic: ${topic}
+Pasted Text:
+${rawText}
+
+Return ONLY valid JSON: {"questions": [...]}`;
+
+      try {
+        const obj = await callGeminiDirectBrowser(prompt);
+        const qArr = Array.isArray(obj) ? obj : (Array.isArray(obj?.questions) ? obj.questions : (Array.isArray(obj?.items) ? obj.items : null));
+        if (qArr && qArr.length > 0) {
+          aiDraftQuestions = qArr;
+          const hasMcq = qArr.some(q => Array.isArray(q.options) && q.options.length > 0);
+          const hasDesc = qArr.some(q => !Array.isArray(q.options) || q.options.length === 0);
+          const modeEl = document.getElementById("aiExamMode");
+          if (modeEl) modeEl.value = (hasMcq && hasDesc) ? "MIXED" : (hasMcq ? "MCQ" : "DESCRIPTIVE");
+          renderAiDraftQuestions();
+          showToast(`AI parsed ${qArr.length} questions with answers & marks!`, "success");
+        } else {
+          showToast("Could not parse questions from pasted text.", "error");
+        }
+      } catch (e) {
+        showToast(e.message || "Bulk AI parsing failed.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> Parse Bulk Questions &amp; Auto-Set Answers (AI)`;
+      }
+    }
+
+    function addManualDraftQuestion(forcedType) {
+      const mode = forcedType || document.getElementById("aiExamMode").value;
       const marks = Number(document.getElementById("aiExamMarksPerQ").value) || (mode === "DESCRIPTIVE" ? 5 : 1);
       if (mode === "DESCRIPTIVE") {
         aiDraftQuestions.push({ text: "New Descriptive Question", keyPoints: "Key points for full marks", marks: marks });
@@ -4203,9 +4300,9 @@ Ans: C`;
         return;
       }
 
-      const mode = document.getElementById("aiExamMode").value;
       wrap.innerHTML = aiDraftQuestions.map((q, idx) => {
-        if (mode === "DESCRIPTIVE" || !q.options) {
+        const isDesc = !Array.isArray(q.options) || q.options.length === 0;
+        if (isDesc) {
           return `
             <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
               <div class="flex items-center justify-between gap-2">
@@ -4647,7 +4744,9 @@ Ans: C`;
           return;
         } catch (e) {}
       }
-      document.getElementById("langLessonContent").innerHTML = `<div class="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-dashed border-slate-300 ml-text">"Load AI Lesson &amp; Audio" ബട്ടൺ അമർത്തി Day ${day} പാഠം തുറക്കുക.</div>`;
+      document.getElementById("langLessonContent").innerHTML = `<div class="p-6 text-center text-xs text-indigo-700 bg-indigo-50/70 rounded-2xl border border-indigo-200 ml-text"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Day ${day} പാഠം AI വഴി തയ്യാറാക്കുന്നു...</div>`;
+      if (ws) ws.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      loadLanguageDayLesson();
     }
 
     async function loadLanguageDayLesson() {
