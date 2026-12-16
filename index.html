@@ -1184,16 +1184,16 @@ Ans: C"
               <h3 class="text-base font-bold text-slate-900">Exam Configuration</h3>
               <div>
                 <label class="block text-xs font-bold text-slate-600 mb-1">Quiz Title</label>
-                <input type="text" id="settingQuizTitle" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+                <input type="text" id="settingQuizTitle" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white text-slate-900" />
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
                   <label class="block text-xs font-bold text-slate-600 mb-1">Duration (Minutes)</label>
-                  <input type="number" id="settingDuration" min="1" max="60" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
+                  <input type="number" id="settingDuration" min="1" max="180" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white text-slate-900" />
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-slate-600 mb-1">Exam Status</label>
-                  <select id="settingIsActive" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
+                  <select id="settingIsActive" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white text-slate-900">
                     <option value="true">ACTIVE (Open)</option>
                     <option value="false">INACTIVE (Closed)</option>
                   </select>
@@ -2047,12 +2047,10 @@ function jsonResponse(obj) {
             appState.historyLogs = data.history.filter(h => h.mode !== "UNLOCKED");
           }
 
-          saveLocalState();
-          refreshAllViews();
-          if (selectedStudent) {
-            renderStudentPreviewCard(selectedStudent);
-          }
           setSyncStatus("ok", "Cloud Synced");
+          try { saveLocalState(); } catch (e) { console.warn("saveLocalState:", e); }
+          try { refreshAllViews(); } catch (e) { console.warn("refreshAllViews:", e); }
+          try { if (selectedStudent) renderStudentPreviewCard(selectedStudent); } catch (e) { console.warn("preview:", e); }
           if (showNotification) {
             showToast(`Synced ${appState.questions.length} questions & ${appState.sessionSubmissions.length} live locks from Google Sheet!`, "success");
           }
@@ -2062,7 +2060,7 @@ function jsonResponse(obj) {
         console.warn("Cloud sync warning:", err);
         setSyncStatus("error", "Offline / Retry");
         if (showNotification) {
-          showToast("Could not connect to Google Sheet. Check internet or script permissions.", "error");
+          showToast("Sync Error: " + (err && err.message ? err.message : "Could not connect to Google Sheet."), "error");
         }
       }
       return false;
