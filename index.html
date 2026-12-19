@@ -61,6 +61,27 @@
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #answerSheetModal, #answerSheetModal * { visibility: visible !important; }
+      #answerSheetModal {
+        position: static !important;
+        inset: auto !important;
+        background: white !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      #answerSheetCard {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        border-radius: 0 !important;
+      }
+      .no-print { display: none !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-emerald-200 selection:text-emerald-950">
@@ -729,6 +750,7 @@
                 <th class="py-3 px-4">Category &amp; Topic</th>
                 <th class="py-3 px-4 text-right">Score / Total</th>
                 <th class="py-3 px-4">AI Feedback</th>
+                <th class="py-3 px-4 text-right">Paper</th>
               </tr>
             </thead>
             <tbody id="testResultsTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
@@ -2589,21 +2611,21 @@ function jsonResponse(obj) {
     // ==================== COUNTDOWN TIMER & ANTI-CHEATING ====================
     function startExamCountdown() {
       if (activeExam.timerInterval) clearInterval(activeExam.timerInterval);
-      updateTimerDisplay();
-
-      activeExam.timerInterval = setInterval(() => {
+      activeExam.endTimeMs = Date.now() + (Math.max(1, Number(activeExam.remainingSeconds) || 300) * 1000);
+      const tickDailyTimer = () => {
         if (!activeExam.inProgress) {
           clearInterval(activeExam.timerInterval);
           return;
         }
-        activeExam.remainingSeconds--;
+        activeExam.remainingSeconds = Math.max(0, Math.ceil((activeExam.endTimeMs - Date.now()) / 1000));
         updateTimerDisplay();
-
         if (activeExam.remainingSeconds <= 0) {
           clearInterval(activeExam.timerInterval);
           finalizeAndSubmitExam("Time Expired (Auto-Submitted)");
         }
-      }, 1000);
+      };
+      tickDailyTimer();
+      activeExam.timerInterval = setInterval(tickDailyTimer, 500);
     }
 
     function updateTimerDisplay() {
@@ -2755,13 +2777,28 @@ function jsonResponse(obj) {
       return `${sat.getFullYear()}-${String(sat.getMonth() + 1).padStart(2, "0")}-${String(sat.getDate()).padStart(2, "0")}`;
     }
 
+    function normalizeDateYMD(val) {
+      if (!val) return "";
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      if (/^\d{4}-\d{2}-\d{2}T/.test(s)) return s.slice(0, 10);
+      const parsed = new Date(s);
+      if (!isNaN(parsed.getTime())) {
+        return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, "0")}-${String(parsed.getDate()).padStart(2, "0")}`;
+      }
+      return s;
+    }
+
     function getWeekBoundsForDate(dateStr) {
-      const parts = String(dateStr).split("-");
-      const d = parts.length === 3 ? new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])) : new Date();
+      const clean = normalizeDateYMD(dateStr);
+      const parts = String(clean).split("-");
+      const d = (parts.length === 3 && !isNaN(Number(parts[0])))
+        ? new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]))
+        : new Date();
       const day = d.getDay();
-      const diffToSunday = -(day === 6 ? 0 : day + 1);
+      const diffToSat = -(day === 6 ? 0 : day + 1);
       const start = new Date(d);
-      start.setDate(d.getDate() + diffToSunday);
+      start.setDate(d.getDate() + diffToSat);
       const end = new Date(start);
       end.setDate(start.getDate() + 6);
       const fmt = dt => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
@@ -2773,8 +2810,9 @@ function jsonResponse(obj) {
       const weekMap = new Map();
       weekMap.set(current.weekStart, { weekStart: current.weekStart, weekEnd: current.weekEnd, label: `This Week (${current.weekStart} to ${current.weekEnd})` });
       appState.historyLogs.forEach(log => {
-        if (!log.dateStr || log.mode === "UNLOCKED" || log.mode === "IN_PROGRESS") return;
-        const wb = getWeekBoundsForDate(log.dateStr);
+        const cleanDate = normalizeDateYMD(log.dateStr);
+        if (!cleanDate || log.mode === "UNLOCKED" || log.mode === "IN_PROGRESS") return;
+        const wb = getWeekBoundsForDate(cleanDate);
         if (!weekMap.has(wb.weekStart)) {
           weekMap.set(wb.weekStart, { weekStart: wb.weekStart, weekEnd: wb.weekEnd, label: `${wb.weekStart} to ${wb.weekEnd}` });
         }
@@ -2801,7 +2839,8 @@ function jsonResponse(obj) {
         });
 
         appState.historyLogs.forEach(log => {
-          if (log.category === cat && log.mode !== "UNLOCKED" && log.mode !== "IN_PROGRESS" && log.dateStr >= weekStart && log.dateStr <= weekEnd) {
+          const cleanDate = normalizeDateYMD(log.dateStr);
+          if (log.category === cat && log.mode !== "UNLOCKED" && log.mode !== "IN_PROGRESS" && cleanDate >= weekStart && cleanDate <= weekEnd) {
             const entry = studentTotals.get(String(log.studentId).toUpperCase());
             if (entry) {
               entry.totalScore += Number(log.score) || 0;
@@ -3915,15 +3954,21 @@ Ans: C`;
       document.getElementById("smartExamStudentName").textContent = selectedStudent.name;
       document.getElementById("smartExamTopicMeta").textContent = `${exam.category} • ${exam.topic} (${exam.classLevel})`;
       renderSmartExamQuestions();
-      updateSmartTimerDisplay();
-      smartExamRuntime.timerInterval = setInterval(() => {
-        smartExamRuntime.remainingSeconds--;
+      smartExamRuntime.endTimeMs = smartExamRuntime.startTimeMs + (smartExamRuntime.totalSeconds * 1000);
+      const tickSmartTimer = () => {
+        if (!smartExamRuntime.inProgress) {
+          clearInterval(smartExamRuntime.timerInterval);
+          return;
+        }
+        smartExamRuntime.remainingSeconds = Math.max(0, Math.ceil((smartExamRuntime.endTimeMs - Date.now()) / 1000));
         updateSmartTimerDisplay();
         if (smartExamRuntime.remainingSeconds <= 0) {
           clearInterval(smartExamRuntime.timerInterval);
           finalizeAndSubmitSmartExam("TIME_UP");
         }
-      }, 1000);
+      };
+      tickSmartTimer();
+      smartExamRuntime.timerInterval = setInterval(tickSmartTimer, 500);
 
       navigateTo("smartExam");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -4109,7 +4154,36 @@ Ans: C`;
           timeTakenSeconds: elapsedSec,
           submittedAtFormatted: format12HourClock(new Date()),
           status: statusLabel,
-          answers: smartExamRuntime.answers,
+          answers: {
+            raw: smartExamRuntime.answers,
+            items: (ex.questions || []).map((q, idx) => {
+              const isMcqQ = Array.isArray(q.options) && q.options.length > 0;
+              const rawAns = smartExamRuntime.answers[idx];
+              if (isMcqQ) {
+                const letters = ["A", "B", "C", "D"];
+                const selIdx = (rawAns !== undefined && rawAns !== null && rawAns !== "") ? Number(rawAns) : -1;
+                const corIdx = Number(q.correctIndex);
+                return {
+                  qNum: idx + 1,
+                  type: "MCQ",
+                  text: q.text || "",
+                  marks: Number(q.marks) || 1,
+                  studentAnswer: selIdx >= 0 && q.options[selIdx] !== undefined ? `${letters[selIdx] || selIdx}. ${q.options[selIdx]}` : "(Not Answered)",
+                  correctAnswer: q.options[corIdx] !== undefined ? `${letters[corIdx] || corIdx}. ${q.options[corIdx]}` : "",
+                  isCorrect: selIdx === corIdx
+                };
+              } else {
+                return {
+                  qNum: idx + 1,
+                  type: "DESCRIPTIVE",
+                  text: q.text || "",
+                  marks: Number(q.marks) || 5,
+                  studentAnswer: String(rawAns || "").trim() || "(Not Answered)",
+                  keyPoints: q.keyPoints || ""
+                };
+              }
+            })
+          },
           aiFeedback: aiFeedback
         }
       };
@@ -4167,13 +4241,13 @@ Ans: C`;
       }).slice().reverse();
 
       if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">No test results found yet.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">No test results found yet.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = rows.map(r => `
         <tr class="hover:bg-slate-50">
-          <td class="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">${escapeHtml(r.dateStr)}</td>
+          <td class="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">${escapeHtml(normalizeDateYMD(r.dateStr))}</td>
           <td class="py-3 px-4">
             <div class="font-bold text-slate-900">${escapeHtml(r.name)}</div>
             <div class="text-[11px] text-slate-500">${escapeHtml(r.studentId)} &bull; ${escapeHtml(r.classLevel)}</div>
@@ -4184,6 +4258,11 @@ Ans: C`;
           </td>
           <td class="py-3 px-4 text-right font-extrabold text-emerald-700 whitespace-nowrap">${r.score} / ${r.maxMarks}</td>
           <td class="py-3 px-4 text-xs text-slate-600 max-w-xs ml-text">${escapeHtml(r.aiFeedback)}</td>
+          <td class="py-3 px-4 text-right whitespace-nowrap">
+            <button type="button" onclick="openAnswerSheetModal('${escapeHtml(r.testId)}', '${escapeHtml(r.studentId)}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold transition">
+              <i class="fa-solid fa-file-lines mr-1"></i>View / Print
+            </button>
+          </td>
         </tr>
       `).join("");
     }
@@ -4672,7 +4751,7 @@ Return ONLY valid JSON: {"questions": [...]}`;
         <tr class="hover:bg-slate-50">
           <td class="py-3 px-3">
             <div class="font-bold text-slate-800 ml-text">${escapeHtml(r.topic)}</div>
-            <div class="text-[11px] text-slate-500">${escapeHtml(r.dateStr)} &bull; ${escapeHtml(r.category)}</div>
+            <div class="text-[11px] text-slate-500">${escapeHtml(normalizeDateYMD(r.dateStr))} &bull; ${escapeHtml(r.category)}</div>
           </td>
           <td class="py-3 px-3">
             <div class="font-bold text-slate-900">${escapeHtml(r.name)}</div>
@@ -4682,6 +4761,7 @@ Return ONLY valid JSON: {"questions": [...]}`;
           <td class="py-3 px-3 font-extrabold text-indigo-700">${r.score} / ${r.maxMarks}</td>
           <td class="py-3 px-3 text-xs text-slate-600 max-w-xs ml-text">${escapeHtml(r.aiFeedback)}</td>
           <td class="py-3 px-3 text-right space-x-1 whitespace-nowrap">
+            <button type="button" onclick="openAnswerSheetModal('${escapeHtml(r.testId)}', '${escapeHtml(r.studentId)}')" title="View / Print Answer Sheet" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold"><i class="fa-solid fa-print"></i></button>
             <button onclick="openEditSmartMarkModal('${escapeHtml(r.testId)}', '${escapeHtml(r.studentId)}', ${r.score}, ${r.maxMarks})" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold"><i class="fa-solid fa-pen"></i></button>
             <button onclick="allowSmartReattempt('${escapeHtml(r.testId)}', '${escapeHtml(r.studentId)}')" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold"><i class="fa-solid fa-unlock"></i></button>
           </td>
@@ -5397,6 +5477,181 @@ Return ONLY valid JSON:
     });
 
     updateManglishButtonsUI();
+
+    // =========================================================
+    // PRINTABLE ANSWER SHEET MODAL (VIEW / PRINT PDF)
+    // =========================================================
+    function closeAnswerSheetModal() {
+      const m = document.getElementById("answerSheetModal");
+      if (m) m.classList.add("hidden");
+    }
+
+    function openAnswerSheetModal(testId, studentId) {
+      const r = (appState.examResults || []).find(x => String(x.testId) === String(testId) && String(x.studentId) === String(studentId));
+      if (!r) {
+        showToast("Result record not found.", "error");
+        return;
+      }
+
+      // Build printable Q&A items from rich answers.items OR legacy index map
+      let parsedAns = r.answers;
+      if (typeof parsedAns === "string") {
+        try { parsedAns = JSON.parse(parsedAns); } catch (e) { parsedAns = {}; }
+      }
+      let items = [];
+      if (parsedAns && Array.isArray(parsedAns.items) && parsedAns.items.length > 0) {
+        items = parsedAns.items;
+      } else {
+        const rawMap = (parsedAns && parsedAns.raw) ? parsedAns.raw : (parsedAns && typeof parsedAns === "object" ? parsedAns : {});
+        const exam = (appState.aiExams || []).find(e => String(e.testId) === String(testId));
+        if (exam && Array.isArray(exam.questions) && exam.questions.length > 0) {
+          const letters = ["A", "B", "C", "D"];
+          // Reconstruct deterministic order if poolConfig was enabled
+          const seededHash = (str) => {
+            let h = 2166136261 >>> 0;
+            for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+            return h >>> 0;
+          };
+          const seededShuffle = (arr, seedStr) => {
+            const copy = arr.slice();
+            let seed = seededHash(seedStr);
+            for (let i = copy.length - 1; i > 0; i--) {
+              seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+              const j = seed % (i + 1);
+              [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+          };
+          const shuffleMcqOptions = (q, seedStr) => {
+            if (!Array.isArray(q.options) || q.options.length < 2) return { ...q };
+            const indexed = q.options.map((opt, idx) => ({ opt, isCorrect: idx === Number(q.correctIndex) }));
+            const mixed = seededShuffle(indexed, seedStr);
+            return { ...q, options: mixed.map(x => x.opt), correctIndex: Math.max(0, mixed.findIndex(x => x.isCorrect)) };
+          };
+          const poolCfg = (exam.questions[0] && exam.questions[0].poolConfig) ? exam.questions[0].poolConfig : null;
+          let qs = exam.questions.map((q, i) => shuffleMcqOptions(q, `${studentId}_${exam.testId}_opt_${i}`));
+          if (poolCfg && poolCfg.enabled) {
+            const mcqs = qs.filter(q => Array.isArray(q.options) && q.options.length > 0);
+            const essays = qs.filter(q => !Array.isArray(q.options) || q.options.length === 0);
+            qs = [
+              ...seededShuffle(mcqs, `${studentId}_${exam.testId}_mcq`).slice(0, poolCfg.mcqCount || mcqs.length),
+              ...seededShuffle(essays, `${studentId}_${exam.testId}_essay`).slice(0, poolCfg.essayCount || essays.length)
+            ];
+          }
+          items = qs.map((q, idx) => {
+            const isMcqQ = Array.isArray(q.options) && q.options.length > 0;
+            const rawVal = rawMap[idx] !== undefined ? rawMap[idx] : rawMap[String(idx)];
+            if (isMcqQ) {
+              const selIdx = (rawVal !== undefined && rawVal !== null && rawVal !== "") ? Number(rawVal) : -1;
+              const corIdx = Number(q.correctIndex);
+              return {
+                qNum: idx + 1,
+                type: "MCQ",
+                text: q.text || "",
+                marks: Number(q.marks) || 1,
+                studentAnswer: selIdx >= 0 && q.options[selIdx] !== undefined ? `${letters[selIdx] || selIdx}. ${q.options[selIdx]}` : "(Not Answered)",
+                correctAnswer: q.options[corIdx] !== undefined ? `${letters[corIdx] || corIdx}. ${q.options[corIdx]}` : "",
+                isCorrect: selIdx === corIdx
+              };
+            } else {
+              return {
+                qNum: idx + 1,
+                type: "DESCRIPTIVE",
+                text: q.text || "",
+                marks: Number(q.marks) || 5,
+                studentAnswer: String(rawVal || "").trim() || "(Not Answered)",
+                keyPoints: q.keyPoints || ""
+              };
+            }
+          });
+        } else {
+          Object.keys(rawMap || {}).forEach((k) => {
+            items.push({
+              qNum: Number(k) + 1,
+              type: "RESPONSE",
+              text: `Question ${Number(k) + 1}`,
+              marks: "",
+              studentAnswer: String(rawMap[k] ?? "")
+            });
+          });
+        }
+      }
+
+      const itemsHtml = items.length === 0
+        ? `<div class="p-4 rounded-xl bg-slate-50 text-slate-500 text-xs text-center">No written answer data found for this attempt.</div>`
+        : items.map(it => {
+            const isMcq = it.type === "MCQ";
+            const badge = isMcq
+              ? (it.isCorrect
+                  ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">✓ Correct</span>`
+                  : `<span class="px-2 py-0.5 rounded bg-red-100 text-red-700 text-[10px] font-bold">✗ Incorrect</span>`)
+              : `<span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-bold">Essay / Descriptive</span>`;
+            return `
+              <div class="p-3.5 rounded-2xl border border-slate-200 bg-white space-y-1.5 break-inside-avoid">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="font-bold text-slate-900 text-xs sm:text-sm ml-text">
+                    <span class="font-extrabold text-indigo-700 mr-1">Q${it.qNum}.</span> ${escapeHtml(it.text || "")}
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${badge}
+                    ${it.marks ? `<span class="text-[10px] font-bold text-slate-500">[${it.marks} M]</span>` : ""}
+                  </div>
+                </div>
+                <div class="text-xs sm:text-sm bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 ml-text whitespace-pre-wrap">
+                  <span class="font-bold text-slate-600 text-[11px] block mb-0.5">Student Answer:</span>
+                  <span class="text-slate-900">${escapeHtml(it.studentAnswer || "(Not Answered)")}</span>
+                </div>
+                ${isMcq && !it.isCorrect && it.correctAnswer ? `<div class="text-[11px] text-emerald-800 font-bold ml-text">✓ Correct Answer: ${escapeHtml(it.correctAnswer)}</div>` : ""}
+                ${!isMcq && it.keyPoints ? `<div class="text-[11px] text-slate-500 ml-text"><b>Key Points:</b> ${escapeHtml(it.keyPoints)}</div>` : ""}
+              </div>
+            `;
+          }).join("");
+
+      const body = document.getElementById("answerSheetBody");
+      body.innerHTML = `
+        <div class="text-center border-b-2 border-slate-900 pb-3 space-y-0.5">
+          <div class="text-lg font-extrabold text-slate-900">Isha-athussunna Dawa Dars</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">i-Quest Evaluated Answer Sheet</div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <div><div class="text-[10px] text-slate-500 font-bold uppercase">Student</div><div class="font-extrabold text-slate-900">${escapeHtml(r.name)} (${escapeHtml(r.studentId)})</div></div>
+          <div><div class="text-[10px] text-slate-500 font-bold uppercase">Class / Team</div><div class="font-bold text-slate-800">${escapeHtml(r.classLevel || "")} ${r.team ? "• " + escapeHtml(r.team) : ""}</div></div>
+          <div><div class="text-[10px] text-slate-500 font-bold uppercase">Exam &amp; Date</div><div class="font-bold text-slate-800 ml-text">${escapeHtml(r.topic)} (${escapeHtml(r.dateStr)})</div></div>
+          <div><div class="text-[10px] text-slate-500 font-bold uppercase">Score Awarded</div><div class="text-base font-black text-emerald-700">${r.score} / ${r.maxMarks}</div></div>
+        </div>
+        <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-950 ml-text">
+          <div class="font-extrabold uppercase text-[10px] text-indigo-700 mb-0.5">Gemini AI Evaluation Feedback</div>
+          ${escapeHtml(r.aiFeedback || "—")}
+        </div>
+        <div class="space-y-2.5">${itemsHtml}</div>
+        <div class="pt-4 mt-4 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+          <span>Status: <b>${escapeHtml(r.status || "COMPLETED")}</b></span>
+          <span>Teacher Signature: ___________________</span>
+        </div>
+      `;
+
+      document.getElementById("answerSheetModal").classList.remove("hidden");
+    }
+
   </script>
+
+  <!-- ==================== PRINTABLE ANSWER SHEET MODAL ==================== -->
+  <div id="answerSheetModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div id="answerSheetCard" class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-8 space-y-5">
+      <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+        <h3 class="text-base font-extrabold text-slate-900"><i class="fa-solid fa-file-pdf text-indigo-600 mr-2"></i>Student Answer Sheet (View / Print PDF)</h3>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow flex items-center gap-1.5">
+            <i class="fa-solid fa-print"></i> Print / Save PDF
+          </button>
+          <button type="button" onclick="closeAnswerSheetModal()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+            Close ✕
+          </button>
+        </div>
+      </div>
+      <div id="answerSheetBody" class="space-y-4"></div>
+    </div>
+  </div>
+
 </body>
 </html>
